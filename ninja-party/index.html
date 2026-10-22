@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ninja Party</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="screen-modeselect" class="screen active">
+  <div class="card modeselect-card">
+    <p class="collection-tag">NINJA PARTY</p>
+    <h1 class="title">🥋 NINJA PARTY</h1>
+    <p class="subtitle">Dos modalidades, una misma colección. Elige con quién luchar.</p>
+    <div class="mode-grid">
+      <button id="modeRabbit" class="mode-card" type="button">
+        <span class="mode-emoji">🐰🥕</span>
+        <span class="mode-name">Rabbit Ninja</span>
+        <span class="mode-desc">Salas cerradas: derrota oleadas y vence al jefe de cada una de las 20 salas.</span>
+      </button>
+      <a id="modeEnemy" class="mode-card" href="../ninja-enemy/index.html">
+        <span class="mode-emoji">🥷</span>
+        <span class="mode-name">Ninja Enemy</span>
+        <span class="mode-desc">Beat 'em up 2.5D con scroll: cruza 10 callejones hasta el Maestro Sombra.</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="screen-menu" class="screen">
+  <div class="card menu-card">
+    <button id="btnBackToHub" class="btn-back-hub" type="button">← Ninja Party</button>
+    <p class="collection-tag">NINJA PARTY</p>
+    <h1 class="title">🐰🥕 RABBIT NINJA</h1>
+    <p class="subtitle">Quedas encerrada en cada sala con los malos. Derrota las oleadas de enemigos y vence al jefe final antes de que se abra la puerta hacia el siguiente nivel.</p>
+
+    <div id="levelList" class="level-list"></div>
+
+    <div class="menu-buttons">
+      <button id="btnInstructions" class="btn btn-secondary">Instrucciones</button>
+      <button id="btnSettings" class="btn btn-secondary">Ajustes</button>
+      <button id="btnMuteQuick" class="btn btn-secondary">Sonido: ON</button>
+    </div>
+
+    <p class="wip-note">20 salas de combate en 5 zonas, cada una con su propio jefe. Tu progreso se guarda en este navegador.</p>
+  </div>
+</div>
+
+<div id="screen-game" class="screen">
+  <div class="progress-track">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+  <div class="game-hud">
+    <div class="hud-left">
+      <span id="hudLevelName">1-1</span>
+      <span id="hudHearts">❤️❤️❤️❤️❤️</span>
+    </div>
+    <div class="hud-right">
+      <span id="hudScore">🥕 0</span>
+      <span id="hudTime">⏱️ 0:00</span>
+      <button id="btnPause" class="btn btn-icon" aria-label="Pausa">⏸</button>
+      <button id="btnMenuFromGame" class="btn btn-icon" aria-label="Menú">✕</button>
+    </div>
+  </div>
+  <p id="hudPhase" class="hud-phase">⚔️ Oleada 1/2</p>
+  <div id="bossBar" class="boss-bar">
+    <span id="bossName" class="boss-name"></span>
+    <div class="boss-hp-track"><div id="bossHpFill" class="boss-hp-fill"></div></div>
+  </div>
+  <div class="canvas-wrap">
+    <canvas id="gameCanvas" width="800" height="480"></canvas>
+    <div id="flashOverlay" class="flash-overlay"></div>
+    <div id="waveToast" class="wave-toast"></div>
+
+    <div class="touch-only touch-move">
+      <button id="btnTouchLeft" class="touch-btn" type="button" aria-label="Izquierda">◀</button>
+      <button id="btnTouchRight" class="touch-btn" type="button" aria-label="Derecha">▶</button>
+    </div>
+    <div class="touch-only touch-actions">
+      <button id="btnTouchShuriken" class="touch-btn touch-btn-small" type="button" aria-label="Lanzar shuriken">⭐</button>
+      <button id="btnTouchKatana" class="touch-btn touch-btn-small" type="button" aria-label="Katana">🗡️</button>
+      <button id="btnTouchJump" class="touch-btn touch-btn-jump" type="button" aria-label="Saltar">⤴️</button>
+    </div>
+  </div>
+  <p class="touch-hint">◀▶ mover · ⤴️ saltar (doble salto) · 🗡️ katana · ⭐ shuriken</p>
+</div>
+
+<div id="screen-pause" class="screen overlay-screen">
+  <div class="card">
+    <h2>PAUSA</h2>
+    <div class="stack-buttons">
+      <button id="btnResume" class="btn btn-primary">Reanudar</button>
+      <button id="btnRestartLevel" class="btn btn-secondary">Reiniciar nivel</button>
+      <button id="btnPauseInstructions" class="btn btn-secondary">Instrucciones</button>
+      <button id="btnPauseMenu" class="btn btn-secondary">Menú</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-levelcomplete" class="screen overlay-screen">
+  <div class="card">
+    <h2>🎋 ¡Nivel superado!</h2>
+    <p id="lcScore" class="lc-stat"></p>
+    <p id="lcTime" class="lc-stat"></p>
+    <p id="lcRecord" class="lc-record" style="display:none;">🏆 ¡Nuevo récord!</p>
+    <div class="stack-buttons">
+      <button id="btnRetryLevel" class="btn btn-secondary">Repetir nivel</button>
+      <button id="btnNextLevel" class="btn btn-primary">Siguiente nivel</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-gameover" class="screen overlay-screen">
+  <div class="card">
+    <h2>💥 Te han atrapado</h2>
+    <p id="goInfo" class="lc-stat"></p>
+    <div class="stack-buttons">
+      <button id="btnRetryFromOver" class="btn btn-primary">Reintentar nivel</button>
+      <button id="btnOverMenu" class="btn btn-secondary">Menú</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-victory" class="screen overlay-screen">
+  <div class="card">
+    <h2>🥕🏯 ¡RABBIT NINJA completado! 🏯🥕</h2>
+    <p class="lc-stat">Has cruzado los 20 niveles y liberado la Fortaleza del Shogún.</p>
+    <p id="vicScore" class="lc-stat"></p>
+    <div class="stack-buttons">
+      <button id="btnVictoryMenu" class="btn btn-primary">Volver al menú</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-settings" class="screen overlay-screen">
+  <div class="card">
+    <h2>Ajustes</h2>
+    <label class="setting-row">
+      <span>Volumen</span>
+      <input type="range" id="volumeRange" min="0" max="100" value="60">
+    </label>
+    <div class="stack-buttons">
+      <button id="btnToggleSound" class="btn btn-secondary">Sonido: ON</button>
+      <button id="btnToggleVibration" class="btn btn-secondary">Vibración: ON</button>
+      <button id="btnCloseSettings" class="btn btn-primary">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-instructions" class="screen overlay-screen">
+  <div class="card">
+    <h2>Instrucciones</h2>
+    <ol class="instructions-list">
+      <li>Eres una <strong>coneja ninja</strong> encerrada en una sala de combate. Muévete con <strong>← →</strong> y salta con <strong>↑</strong> (doble salto en el aire).</li>
+      <li>Corta con tu <strong>katana de zanahoria</strong> pulsando <strong>Espacio</strong>.</li>
+      <li>Lanza <strong>estrellas ninja de zanahoria</strong> a distancia con la tecla <strong>D</strong> (tienen una breve recarga).</li>
+      <li><strong>En móvil/táctil:</strong> usa los botones ◀ ▶ para moverte, ⤴️ para saltar, 🗡️ para la katana y ⭐ para el shuriken.</li>
+      <li>Cada sala tiene <strong>oleadas de enemigos</strong> (sombras, tanukis blindados, cuervos shinobi) que debes derrotar antes de que aparezca el <strong>jefe final</strong>.</li>
+      <li>Los jefes tienen mucha vida, atacan con patrones variados (cargas, ondas de choque, lluvias de proyectiles, pinchos, teletransporte...) y se vuelven más agresivos por debajo de la mitad de su vida. Observa el aviso antes de cada ataque para esquivarlo.</li>
+      <li>La <strong>puerta torii</strong> permanece cerrada hasta que derrotas al jefe: solo entonces se abre y puedes cruzarla para superar el nivel.</li>
+      <li>Recoge <strong>zanahorias</strong> (algunas caen de los enemigos derrotados) y golpea los <strong>farolillos</strong> desde abajo para sumar puntos.</li>
+      <li>Si te quedas sin vidas, repites la sala desde el principio.</li>
+      <li>Hay <strong>20 salas</strong> en 5 zonas, cada una con su propio jefe. Se guarda tu progreso y tu mejor puntuación/tiempo por nivel.</li>
+    </ol>
+    <button id="btnCloseInstructions" class="btn btn-primary">Entendido</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/rendering.js"></script>
+<script src="js/input.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
