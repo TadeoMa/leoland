@@ -144,6 +144,9 @@
     hudLevelName: document.getElementById('hudLevelName'),
     hudHearts: document.getElementById('hudHearts'),
     hudScore: document.getElementById('hudScore'),
+    weaponBar: document.getElementById('weaponBar'),
+    touchSwitch: document.getElementById('touchSwitch'),
+    pauseWeaponList: document.getElementById('pauseWeaponList'),
     btnPause: document.getElementById('btnPause'),
     btnMenuFromGame: document.getElementById('btnMenuFromGame'),
     flashOverlay: document.getElementById('flashOverlay'),
@@ -174,11 +177,66 @@
   };
 
   // ============================================================
-  //  ESTADO DE PARTIDA
+  //  ESTADO DE PARTIDA Y MODOS DE PISTOLA
   // ============================================================
   let game = null;
   let running = false;
   let lastFrame = 0;
+
+  const GUN_MODES = [
+    { id: 'single',  req: 'single',  name: 'Bola Simple',       shortName: 'Bola',      icon: '🔴', keyNum: 1, desc: '1 proyectil frontal directo' },
+    { id: 'double',  req: 'double',  name: 'Disparo Doble',     shortName: 'Doble',     icon: '♊', keyNum: 2, desc: '2 proyectiles paralelos' },
+    { id: 'beam',    req: 'beam',    name: 'Rayo Láser',        shortName: 'Rayo',      icon: '⚡', keyNum: 3, desc: 'Rayo perforante instantáneo' },
+    { id: 'triple',  req: 'triple',  name: 'Disparo Triple',    shortName: 'Triple',    icon: '🔱', keyNum: 4, desc: '3 proyectiles en abanico' },
+    { id: 'wall',    req: 'wall',    name: 'Muro de Fuego',     shortName: 'Muro',      icon: '🛡️', keyNum: 5, desc: 'Columna de llamas defensiva' },
+    { id: 'quad',    req: 'quad',    name: 'Disparo Cuádruple', shortName: 'Cuádruple', icon: '💥', keyNum: 6, desc: '4 proyectiles en abanico ancho' },
+    { id: 'inferno', req: 'inferno', name: 'Lanzallamas',       shortName: 'Llamas',    icon: '🔥', keyNum: 7, desc: 'Chorro continuo de fuego demoledor' },
+  ];
+
+  function isGunUnlocked(gunReq, level) {
+    const idx = ABILITIES.findIndex(a => a.key === gunReq);
+    return idx > -1 && idx < level;
+  }
+
+  function getUnlockedGuns(level) {
+    const lvl = level || (game ? game.level : 1);
+    return GUN_MODES.filter(gm => isGunUnlocked(gm.req, lvl));
+  }
+
+  function setGunMode(gunId, playSound = true) {
+    if (!game) return;
+    const unlocked = getUnlockedGuns(game.level);
+    const found = unlocked.find(g => g.id === gunId);
+    if (!found) return;
+    if (game.selectedGunMode !== found.id) {
+      if (game.wall) game.wall = null;
+      game.selectedGunMode = found.id;
+      localStorage.setItem('fireland_preferred_gun', found.id);
+      if (playSound) audio.weaponSwitch();
+      renderWeaponBar();
+      showAbilityToast('Pistola: ' + found.name);
+    }
+  }
+
+  function selectGunSlot(num) {
+    if (!game) return;
+    const targetGun = GUN_MODES[num - 1];
+    if (!targetGun) return;
+    const unlocked = getUnlockedGuns(game.level);
+    if (unlocked.some(g => g.id === targetGun.id)) {
+      setGunMode(targetGun.id);
+    }
+  }
+
+  function cycleGunMode(delta) {
+    if (!game) return;
+    const unlocked = getUnlockedGuns(game.level);
+    if (unlocked.length <= 1) return;
+    const curIdx = unlocked.findIndex(g => g.id === game.selectedGunMode);
+    let nextIdx = (curIdx + delta) % unlocked.length;
+    if (nextIdx < 0) nextIdx += unlocked.length;
+    setGunMode(unlocked[nextIdx].id);
+  }
 
   function has(key) {
     // Durante el nivel N tienes las mejoras 1..N.
@@ -189,9 +247,26 @@
   function newGame(level) {
     const cfg = levelConfig(level);
     const hp = startHp(level);
+
+    const unlockedGuns = getUnlockedGuns(level);
+    const currentLevelAbility = ABILITIES[level - 1].key;
+    const isGunUnlock = GUN_MODES.some(gm => gm.req === currentLevelAbility);
+    const savedGun = localStorage.getItem('fireland_preferred_gun');
+
+    let initialGun = 'single';
+    if (isGunUnlock) {
+      initialGun = currentLevelAbility;
+      localStorage.setItem('fireland_preferred_gun', initialGun);
+    } else if (savedGun && unlockedGuns.some(g => g.id === savedGun)) {
+      initialGun = savedGun;
+    } else if (unlockedGuns.length > 0) {
+      initialGun = unlockedGuns[unlockedGuns.length - 1].id;
+    }
+
     game = {
       level,
       cfg,
+      selectedGunMode: initialGun,
       t: 0,
       elapsed: 0,
       player: { y: H / 2, targetY: H / 2, hp, maxHp: hp, iFrames: 0 },
@@ -259,6 +334,17 @@
     if (k === ' ' || k === 'spacebar') game.fireSrc.key = true;
     game.keys.add(k === 'spacebar' ? ' ' : k);
     if (k === 'p' && screens.game.classList.contains('active')) togglePause();
+
+    // Selección de modo de pistola con teclas 1-7 y Q/E
+    if (screens.game.classList.contains('active') && (game.state === 'play' || paused)) {
+      if (['1', '2', '3', '4', '5', '6', '7'].includes(k)) {
+        selectGunSlot(parseInt(k, 10));
+      } else if (k === 'q') {
+        cycleGunMode(-1);
+      } else if (k === 'e') {
+        cycleGunMode(1);
+      }
+    }
   });
   window.addEventListener('keyup', e => {
     if (!game) return;
@@ -345,6 +431,15 @@
     touchFire.addEventListener('pointerleave', fireOff);
   }
 
+  const touchSwitch = document.getElementById('touchSwitch');
+  if (touchSwitch) {
+    touchSwitch.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      try { touchSwitch.setPointerCapture(e.pointerId); } catch (_) {}
+      cycleGunMode(1);
+    });
+  }
+
   // ---- Aviso de girar el móvil en vertical ----
   const portraitMq = window.matchMedia('(orientation: portrait)');
   function checkOrientation() {
@@ -411,14 +506,18 @@
     if (has('sungod')) g.fury = Math.max(g.fury, 0.15);
 
     // --- disparo ---
-    const wallEnabled = has('wall') && !has('inferno'); // el lanzallamas sustituye al muro
+    const isWallMode = g.selectedGunMode === 'wall';
     if (g.firing) {
       g.spaceHeld += dt;
-      if (wallEnabled) handleWall(dt);
-      if (!g.wall) tryShoot();
+      if (isWallMode) {
+        handleWall(dt);
+      } else {
+        if (g.wall) g.wall = null;
+        tryShoot();
+      }
     } else {
       g.spaceHeld = 0;
-      if (g.wall) { g.wall = null; if (!has('bigwall')) g.wallCooldown = 3; }
+      if (g.wall) { g.wall = null; if (!has('bigwall')) g.wallCooldown = 1.5; }
     }
     if (g.wallCooldown > 0) g.wallCooldown -= dt;
     if (g.wall) {
@@ -429,7 +528,7 @@
       for (const en of g.enemies) {
         if (en.type !== 'elite' && Math.abs(en.x - wx) < wide && Math.abs(en.y - p.y) < tall) damageEnemy(en, 75 * dt, false, has('slow'), has('stun'));
       }
-      if (!has('bigwall') && g.spaceHeld > 2.4) { g.wall = null; g.wallCooldown = 3; }
+      if (!has('bigwall') && g.spaceHeld > 3.0) { g.wall = null; g.wallCooldown = 1.5; }
     }
 
     // --- escudo ---
@@ -531,16 +630,16 @@
 
   // ---- Disparo ----
   function fireCooldown() {
-    let cd = has('beam') ? 0.5 : 0.36;
+    let cd = (game && game.selectedGunMode === 'beam') ? 0.5 : 0.36;
     if (has('rapid')) cd *= 0.55;
-    if (game.fury > 0) cd *= 0.5;
+    if (game && game.fury > 0) cd *= 0.5;
     if (has('sungod')) cd *= 0.7;
     return cd;
   }
   function dmgBase() {
-    let d = has('beam') ? 16 : 12;
+    let d = (game && game.selectedGunMode === 'beam') ? 16 : 12;
     if (has('power')) d *= 1.8;
-    if (game.fury > 0) d *= 2;
+    if (game && game.fury > 0) d *= 2;
     if (has('sungod')) d *= 1.6;
     return d;
   }
@@ -560,7 +659,8 @@
 
   function tryShoot() {
     const g = game;
-    if (has('inferno')) { infernoStream(); return; }   // el lanzallamas sustituye al disparo normal
+    const mode = g.selectedGunMode || 'single';
+    if (mode === 'inferno') { infernoStream(); return; }
     if (g.t - g.lastShot < fireCooldown()) return;
     g.lastShot = g.t;
     g.shotCount++;
@@ -568,18 +668,26 @@
     const d = dmgBase();
     const opts = shotOpts();
 
-    if (has('beam')) {
+    if (mode === 'beam') {
       let angles = [0];
       if (has('splitbeam')) angles = [-0.26, 0, 0.26];
       if (has('beamsweep')) angles = [-0.5, -0.28, -0.1, 0.1, 0.28, 0.5];
       for (const a of angles) g.projectiles.push(makeBeam(px, py, a, d, opts));
       audio.beam();
-    } else {
-      let angles = [0];
-      if (has('double')) angles = [-0.06, 0.06];
-      if (has('triple')) angles = [-0.22, 0, 0.22];
-      if (has('quad')) angles = [-0.3, -0.1, 0.1, 0.3];
+    } else if (mode === 'quad') {
+      const angles = [-0.3, -0.1, 0.1, 0.3];
       for (const a of angles) g.projectiles.push(makeBall(px, py, a, 9, d, opts));
+      audio.shoot();
+    } else if (mode === 'triple') {
+      const angles = [-0.22, 0, 0.22];
+      for (const a of angles) g.projectiles.push(makeBall(px, py, a, 9, d, opts));
+      audio.shoot();
+    } else if (mode === 'double') {
+      const angles = [-0.06, 0.06];
+      for (const a of angles) g.projectiles.push(makeBall(px, py, a, 9, d, opts));
+      audio.shoot();
+    } else { // 'single'
+      g.projectiles.push(makeBall(px, py, 0, 9, d, opts));
       audio.shoot();
     }
 
@@ -616,7 +724,7 @@
   function handleWall(dt) {
     const g = game;
     const noCd = has('bigwall');
-    if (g.spaceHeld > 0.35 && !g.wall && (noCd || g.wallCooldown <= 0)) {
+    if (!g.wall && (noCd || g.wallCooldown <= 0)) {
       g.wall = { t: 0 };
       audio.beam();
     }
@@ -1364,21 +1472,75 @@
     // cuerpo de la pistola
     ctx.fillStyle = g.fury > 0 ? '#ff3d00' : '#37474f';
     roundRect(-18, -12, 24, 24, 5); ctx.fill();
-    // cañón
-    ctx.fillStyle = '#546e7a';
-    ctx.fillRect(2, -6, 26, 12);
+
+    // cañón según modo de pistola
+    const mode = g.selectedGunMode || 'single';
+    if (mode === 'beam') {
+      ctx.fillStyle = '#00acc1';
+      ctx.fillRect(2, -7, 28, 14);
+      ctx.fillStyle = '#e0f7fa';
+      ctx.fillRect(4, -3, 24, 6);
+    } else if (mode === 'inferno') {
+      ctx.fillStyle = '#d84315';
+      ctx.fillRect(2, -9, 24, 18);
+      ctx.fillStyle = '#ff8a65';
+      ctx.fillRect(24, -11, 6, 22);
+    } else if (mode === 'wall') {
+      ctx.fillStyle = '#ff6f00';
+      ctx.fillRect(2, -7, 26, 14);
+      ctx.strokeStyle = '#ffd54f';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(18, -12, 6, 24);
+    } else if (mode === 'quad') {
+      ctx.fillStyle = '#455a64';
+      ctx.fillRect(2, -9, 26, 6);
+      ctx.fillRect(2, 3, 26, 6);
+      ctx.fillStyle = '#ff7043';
+      ctx.fillRect(20, -11, 8, 22);
+    } else if (mode === 'triple') {
+      ctx.fillStyle = '#546e7a';
+      ctx.fillRect(2, -8, 26, 16);
+      ctx.fillStyle = '#ffab40';
+      ctx.fillRect(22, -10, 6, 20);
+    } else if (mode === 'double') {
+      ctx.fillStyle = '#546e7a';
+      ctx.fillRect(2, -7, 26, 5);
+      ctx.fillRect(2, 2, 26, 5);
+    } else {
+      ctx.fillStyle = '#546e7a';
+      ctx.fillRect(2, -6, 26, 12);
+    }
+
     // empuñadura
     ctx.fillStyle = '#263238';
     ctx.fillRect(-14, 8, 10, 16);
 
-    // llama en la boca
-    const fl = 6 + Math.sin(g.t * 40) * 3;
-    const grd = ctx.createRadialGradient(30, 0, 1, 30, 0, 16 + fl);
-    grd.addColorStop(0, '#fff3c4');
-    grd.addColorStop(0.4, '#ffb300');
-    grd.addColorStop(1, 'rgba(255,87,34,0)');
-    ctx.fillStyle = grd;
-    ctx.beginPath(); ctx.arc(30, 0, 16 + fl, 0, 7); ctx.fill();
+    // llama o efecto en la boca según modo
+    if (mode === 'beam') {
+      const fl = 4 + Math.sin(g.t * 35) * 2;
+      const grd = ctx.createRadialGradient(30, 0, 1, 30, 0, 12 + fl);
+      grd.addColorStop(0, '#ffffff');
+      grd.addColorStop(0.4, '#26c6da');
+      grd.addColorStop(1, 'rgba(0,172,193,0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath(); ctx.arc(30, 0, 12 + fl, 0, 7); ctx.fill();
+    } else if (mode === 'inferno') {
+      const fl = 8 + Math.sin(g.t * 50) * 4;
+      const grd = ctx.createRadialGradient(30, 0, 2, 30, 0, 20 + fl);
+      grd.addColorStop(0, '#fff');
+      grd.addColorStop(0.3, '#ff7043');
+      grd.addColorStop(1, 'rgba(216,67,21,0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath(); ctx.arc(30, 0, 20 + fl, 0, 7); ctx.fill();
+    } else {
+      const fl = 6 + Math.sin(g.t * 40) * 3;
+      const grd = ctx.createRadialGradient(30, 0, 1, 30, 0, 16 + fl);
+      grd.addColorStop(0, '#fff3c4');
+      grd.addColorStop(0.4, '#ffb300');
+      grd.addColorStop(1, 'rgba(255,87,34,0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath(); ctx.arc(30, 0, 16 + fl, 0, 7); ctx.fill();
+    }
 
     ctx.restore();
   }
@@ -1487,6 +1649,7 @@
     showScreen('game');
     el.hudLevelName.textContent = 'Nivel ' + level;
     el.progressFill.style.width = '0%';
+    renderWeaponBar();
     showAbilityToast('Mejora activa: ' + ABILITIES[level - 1].name);
     startLoop();
     checkOrientation(); // si el móvil está en vertical, pausa hasta que gire
@@ -1571,6 +1734,71 @@
     }
   }
 
+  function renderWeaponBar() {
+    const wb = el.weaponBar;
+    if (!wb || !game) return;
+    const unlocked = getUnlockedGuns(game.level);
+    wb.innerHTML = '';
+
+    unlocked.forEach(gun => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'weapon-btn' + (gun.id === game.selectedGunMode ? ' active' : '');
+      btn.setAttribute('aria-label', gun.name);
+      btn.setAttribute('title', `${gun.name} (Tecla ${gun.keyNum}): ${gun.desc}`);
+
+      const keySpan = document.createElement('span');
+      keySpan.className = 'wb-key';
+      keySpan.textContent = gun.keyNum;
+
+      const iconSpan = document.createElement('span');
+      iconSpan.className = 'wb-icon';
+      iconSpan.textContent = gun.icon;
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'wb-name';
+      nameSpan.textContent = gun.shortName || gun.name;
+
+      btn.appendChild(keySpan);
+      btn.appendChild(iconSpan);
+      btn.appendChild(nameSpan);
+
+      btn.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        setGunMode(gun.id);
+      });
+
+      wb.appendChild(btn);
+    });
+
+    if (el.touchSwitch) {
+      const curGun = GUN_MODES.find(g => g.id === game.selectedGunMode);
+      if (curGun) {
+        el.touchSwitch.innerHTML = `<span class="ts-icon">${curGun.icon}</span>`;
+      }
+    }
+
+    renderPauseWeapons();
+  }
+
+  function renderPauseWeapons() {
+    const pw = el.pauseWeaponList;
+    if (!pw || !game) return;
+    const unlocked = getUnlockedGuns(game.level);
+    pw.innerHTML = '';
+    unlocked.forEach(gun => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pause-gun-btn' + (gun.id === game.selectedGunMode ? ' active' : '');
+      btn.innerHTML = `<span class="pg-icon">${gun.icon}</span> <div class="pg-info"><strong>${gun.name} (Tecla ${gun.keyNum})</strong> <small>${gun.desc}</small></div>`;
+      btn.addEventListener('click', () => {
+        setGunMode(gun.id);
+      });
+      pw.appendChild(btn);
+    });
+  }
+
   function refreshSoundButtons() {
     el.btnMute.textContent = 'Sonido: ' + (audio.enabled ? 'ON' : 'OFF');
     el.btnToggleSound.textContent = 'Sonido: ' + (audio.enabled ? 'ON' : 'OFF');
@@ -1582,8 +1810,14 @@
   function togglePause() {
     if (!game || game.state !== 'play') return;
     paused = !paused;
-    if (paused) { stopLoop(); showOverlay('pause'); }
-    else { hideOverlay('pause'); startLoop(); }
+    if (paused) {
+      stopLoop();
+      showOverlay('pause');
+      renderPauseWeapons();
+    } else {
+      hideOverlay('pause');
+      startLoop();
+    }
   }
 
   function flash() {

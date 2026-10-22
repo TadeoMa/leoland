@@ -99,6 +99,10 @@ class AudioManager {
     this.vibrate(120);
   }
 
+  weaponSwitch() {
+    this.tone({ freq: 880, startFreq: 440, duration: 0.08, type: 'triangle', gain: 0.15 });
+  }
+
   levelComplete() {
     const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((freq, i) => {

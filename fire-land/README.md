@@ -26,10 +26,15 @@ Minijuego del hub [LeoLand](../index.html). HTML5 + CSS3 + JavaScript vanilla, s
    - **Teclado:** Espacio
    - **Ratón:** clic
    - **Táctil:** botón **🔥** abajo a la derecha (puedes mover y disparar con dos dedos a la vez); o toca directamente el campo para mover y disparar con una mano
-5. **P** o el botón ⏸ para pausar. En móvil el juego se pausa solo si giras a vertical (juega en horizontal).
-6. Destruye la cuota de robots del nivel (barra superior). **Ningún robot puede llegar a tu cuartel general** (el muro del borde izquierdo): si uno lo alcanza, pierdes al instante aunque te sobren vidas.
-7. Si un robot choca contigo porque te has interpuesto, solo pierdes 1 vida y el robot se destruye.
-8. Si te funden (sin vidas) o cae tu base, repites el nivel; tu progreso de niveles no se pierde.
+5. **Selector de pistolas:** No estás obligado a usar un arma fija. Puedes cambiar libremente entre cualquier modo de pistola que hayas desbloqueado:
+   - **Teclado:** números **1 al 7**, o teclas **Q** (anterior) y **E** (siguiente)
+   - **Ratón / Pantalla:** haz clic o toca los botones de arma en la barra superior del HUD
+   - **Táctil (móvil):** pulsa el botón **🔄** situado sobre el botón de fuego para alternar armas rápidamente con el pulgar derecho
+   - **Pausa:** también puedes cambiar tu pistola en el menú de pausa
+6. **P** o el botón ⏸ para pausar. En móvil el juego se pausa solo si giras a vertical (juega en horizontal).
+7. Destruye la cuota de robots del nivel (barra superior). **Ningún robot puede llegar a tu cuartel general** (el muro del borde izquierdo): si uno lo alcanza, pierdes al instante aunque te sobren vidas.
+8. Si un robot choca contigo porque te has interpuesto, solo pierdes 1 vida y el robot se destruye.
+9. Si te funden (sin vidas) o cae tu base, repites el nivel; tu progreso de niveles no se pierde.
 
 Truco: toca el título del menú 5 veces para desbloquear todos los niveles.
 
@@ -88,7 +93,7 @@ Truco: toca el título del menú 5 veces para desbloquear todos los niveles.
 | 49 | Núcleo inestable | Con 2 vidas o menos, furia permanente. |
 | 50 | Dios del Sol | Barridos solares automáticos, todo al máximo y regeneras vida. |
 
-Las mejoras son **acumulativas**: en el nivel N tienes las mejoras 1…N. Algunas mejoras posteriores (rayo, lanzallamas) sustituyen tu disparo principal, pero conservas todo lo automático (drones, meteoros, torreta, orbe, aura…).
+Las mejoras son **acumulativas**: en el nivel N tienes las mejoras 1…N. Además, **puedes seleccionar libremente tu modo de pistola principal** entre todas las desbloqueadas (Bola simple, Disparo doble, Rayo láser, Disparo triple, Muro de fuego, Disparo cuádruple, Lanzallamas) en cualquier momento, conservando siempre todas las mejoras pasivas y automáticas (drones, meteoros, torreta, orbe, aura, rebotes, napalm…).
 
 ## 🤖 Enemigos
 
