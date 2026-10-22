@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ajedrez LeoLand 👑 - El Juego de Reyes</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon" />
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="site-header">
+    <div class="header-left">
+      <a href="../index.html" class="btn-back" title="Volver al portal principal de LeoLand">
+        <span>←</span> <span class="btn-text">LeoLand</span>
+      </a>
+      <h1 class="game-title">
+        <span class="crown-icon">👑</span> <span class="title-text">AJEDREZ LEOLAND</span>
+      </h1>
+    </div>
+    <div class="header-right">
+      <button id="btn-profile-top" class="btn-profile-top" type="button" title="Seleccionar o editar perfil de jugador (sin contraseña)">
+        <span id="profile-avatar-top">👑</span> <span id="profile-name-top" class="btn-text">Leo</span> <span id="profile-age-top" class="profile-age-pill btn-text">8 años</span>
+      </button>
+      <button id="btn-history-top" class="btn-history-top" type="button" title="Ver y repasar todas tus partidas guardadas">
+        <span>📜</span> <span class="btn-text">Mis Partidas</span>
+      </button>
+      <button id="btn-puzzles-top" class="btn-puzzles-top" type="button" title="Problemas de Jaque Mate por Niveles y Reto Diario">
+        <span>🧩</span> <span class="btn-text">Problemas</span>
+      </button>
+      <button id="btn-academy-top" class="btn-academy-top" type="button" title="Aprende y repite los movimientos con el Rey Stickman">
+        <span>🎓</span> <span class="btn-text">Academia</span>
+      </button>
+      <button id="btn-sound-toggle" class="btn-sound-toggle" type="button" title="Activar o desactivar sonido">
+        <span id="sound-icon">🔊</span> <span id="sound-text" class="btn-text">Sonido: ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Barra de Controles: Botón Empezar, Oponente, Modos de Reglas, Dificultad y Edad -->
+  <div class="control-bar">
+    <!-- Botón Destacado de Empezar Partida -->
+    <button id="btn-start-game" class="btn btn-start-game" type="button" title="Iniciar o reiniciar la partida">
+      ▶️ ¡EMPEZAR PARTIDA!
+    </button>
+
+    <div class="control-group">
+      <label class="control-label" for="opponent-select">Partida contra:</label>
+      <select id="opponent-select" class="custom-select">
+        <option value="ai_fixed">🤖 Máquina (Nivel Fijo)</option>
+        <option value="ai_adaptive">📈 Máquina (Nivel Adaptativo)</option>
+        <option value="two_players">👥 2 Jugadores (Misma pantalla)</option>
+        <option value="age_mode">🎂 Modo según mi Edad</option>
+      </select>
+    </div>
+
+    <!-- Selector de Color: Blancas, Negras o Aleatorio -->
+    <div class="control-group" id="color-control-group">
+      <label class="control-label" for="color-select">Tus piezas:</label>
+      <select id="color-select" class="custom-select" style="min-width: 140px; font-weight: 700;">
+        <option value="w" selected>⚪ Blancas (Mueves 1º)</option>
+        <option value="b">⚫ Negras (Mueve 2º)</option>
+        <option value="random">🎲 Al azar (50/50)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label" for="mode-select">Reglas:</label>
+      <select id="mode-select" class="custom-select">
+        <option value="normal">1. ⚔️ Normal (Combate Total / Sin Tablas)</option>
+        <option value="draws_allowed">2. ⚖️ Normal Clásico (Con Tablas y Ahogados)</option>
+        <option value="custom_placement">3. 🧩 Colocación Libre (Coloca tus piezas)</option>
+      </select>
+    </div>
+
+    <!-- Selector de Dificultad (para Modo Máquina) -->
+    <div class="control-group" id="difficulty-group">
+      <label class="control-label" for="difficulty-select">Nivel de IA:</label>
+      <select id="difficulty-select" class="custom-select">
+        <option value="1">1. 🐣 ¿De qué va este rollo?</option>
+        <option value="2">2. 🌱 Súper fácil</option>
+        <option value="3">3. ⭐ Fácil</option>
+        <option value="4">4. ⚔️ Difícil</option>
+        <option value="5">5. 🛡️ Súper difícil</option>
+        <option value="6">6. 🔥 Híper difícil</option>
+        <option value="7">7. ⚡ Nivel Club / Avanzado</option>
+        <option value="8">8. 💀 Maestro Implacable</option>
+        <option value="9">9. 👑 Campeón Experto</option>
+      </select>
+
+      <span id="adaptive-badge" class="adaptive-badge" style="display:none;">📈 Adaptativo</span>
+    </div>
+
+    <!-- Selector Directo de Edad y Cumpleaños (SIEMPRE VISIBLE) -->
+    <div class="control-group" id="age-control-group">
+      <label class="control-label" for="age-select">🎂 Tu Edad:</label>
+      <select id="age-select" class="custom-select" style="min-width: 140px; font-weight: 700;">
+        <option value="4">4 años (Nivel 1 🐣)</option>
+        <option value="5">5 años (Nivel 1 🐣)</option>
+        <option value="6">6 años (Nivel 2 🌱)</option>
+        <option value="7">7 años (Nivel 2 🌱)</option>
+        <option value="8" selected>8 años (Nivel 3 ⭐)</option>
+        <option value="9">9 años (Nivel 3 ⭐)</option>
+        <option value="10">10 años (Nivel 4 ⚔️)</option>
+        <option value="11">11 años (Nivel 4 ⚔️)</option>
+        <option value="12">12 años (Nivel 5 🛡️)</option>
+        <option value="13">13 años (Nivel 5 🛡️)</option>
+        <option value="14">14 años (Nivel 6 🔥)</option>
+        <option value="15">15 años (Nivel 7 ⚡)</option>
+        <option value="16">16+ años (Nivel 8 💀)</option>
+        <option value="18">Pro (Nivel 9 👑)</option>
+      </select>
+      <button id="btn-birthday-modal" class="btn-age-mode" type="button" title="Configura tu mes de cumpleaños para sumar +1 año automáticamente">
+        📅 Mes Cumpleaños
+      </button>
+    </div>
+
+    <!-- Interruptor para auto-girar tablero en modo 2 jugadores -->
+    <label id="autoflip-container" class="autoflip-container" title="Girar el tablero automáticamente al cambiar de turno">
+      <input type="checkbox" id="check-autoflip" />
+      <span>🔄 Auto-girar turno</span>
+    </label>
+
+    <!-- Ficherito para Guardar Modos de Juego Predeterminados -->
+    <div class="save-modes-ficherito" id="save-modes-ficherito" title="Ficha para guardar los modos de juego seleccionados">
+      <button id="btn-save-game-modes" class="btn btn-save-modes" type="button" title="Guarda los modos seleccionados para que al abrir el juego siempre empiece así">
+        💾 Guardar Modos de Juego
+      </button>
+      <div class="saved-modes-info">
+        <span id="saved-modes-status" class="saved-modes-status is-saved">⭐ Modos Guardados</span>
+        <button id="btn-restore-saved-modes" class="btn-restore-modes" type="button" title="Restablecer a mis modos guardados" style="display:none;">
+          ↩️ Restaurar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal del Juego -->
+  <main class="game-container">
+    
+    <!-- Columna del Tablero -->
+    <div id="board-wrapper" class="board-wrapper">
+
+      <!-- Banner de Bienvenida / Tutorial Opcional (No bloquea la pantalla) -->
+      <div id="welcome-tutorial-banner" class="puzzle-banner active" style="display:none; border-color:var(--color-gold); margin-bottom:8px;">
+        <div class="puzzle-banner-header">
+          <span style="font-size:13px; color:#fff; font-weight:700;">
+            👑 ¿Quieres que el Rey Stickman te explique cómo se mueven las piezas?
+          </span>
+          <div style="display:flex; gap:6px;">
+            <button id="btn-banner-academy" class="btn btn-warning" style="font-size:11px; padding:5px 10px;">🎓 Ver Explicaciones</button>
+            <button id="btn-banner-skip" class="btn btn-secondary" style="font-size:11px; padding:5px 10px;">✕ No, ya sé jugar</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Banner de Problema de Ajedrez Activo -->
+      <div id="puzzle-banner" class="puzzle-banner">
+        <div class="puzzle-banner-header">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="puzzle-badge" class="puzzle-badge">MATE EN 1</span>
+            <span id="puzzle-title-text" class="puzzle-title-text">El Beso de la Muerte</span>
+          </div>
+          <div class="puzzle-btn-bar">
+            <button id="btn-puzzle-hint" class="btn btn-secondary">💡 Pista</button>
+            <button id="btn-puzzle-retry" class="btn btn-secondary">🔄 Reintentar</button>
+            <button id="btn-puzzle-modal" class="btn btn-primary">📋 Problemas</button>
+            <button id="btn-puzzle-exit" class="btn btn-warning">❌ Salir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ficha Jugador 2 (Negras / IA o Jugador 2) -->
+      <div id="player-card-black" class="player-card">
+        <div class="player-info">
+          <div class="player-avatar" id="black-avatar-icon">🤖</div>
+          <div class="player-meta">
+            <span class="player-name" id="black-name-text">Rival (Negras)</span>
+            <span class="player-role" id="black-role-text">Inteligencia Artificial</span>
+          </div>
+        </div>
+        <div id="white-captured" class="player-captured" title="Piezas capturadas a las blancas"></div>
+      </div>
+
+      <!-- Tablero de Ajedrez -->
+      <div class="board-frame">
+        <div id="chessboard" class="chessboard"></div>
+      </div>
+
+      <!-- Ficha Jugador 1 (Blancas / Tú o Jugador 1) -->
+      <div id="player-card-white" class="player-card bottom-card active-turn">
+        <div class="player-info">
+          <div class="player-avatar" id="white-avatar-icon">👑</div>
+          <div class="player-meta">
+            <span class="player-name" id="white-name-text">Tú (Blancas)</span>
+            <span class="player-role" id="white-role-text">Jugador 1</span>
+          </div>
+        </div>
+        <div id="black-captured" class="player-captured" title="Piezas capturadas a las negras"></div>
+      </div>
+
+      <!-- Panel de Modo 3: Colocación Libre -->
+      <div id="placement-panel" class="placement-panel">
+        <div class="placement-header">
+          <div>
+            <span class="placement-title">Reserva de Tropas Blancas:</span>
+            <div style="font-size:11px; color:#bdc3c7; margin-top:2px;">Coloca tus tropas blancas en las 3 primeras filas; la IA desplegará automáticamente su ejército rival.</div>
+          </div>
+          <div class="placement-actions">
+            <button id="btn-random-placement" class="btn btn-secondary" style="font-size:11px; padding:6px 10px;">🎲 Aleatorio</button>
+            <button id="btn-clear-placement" class="btn btn-secondary" style="font-size:11px; padding:6px 10px;">🗑️ Limpiar</button>
+          </div>
+        </div>
+        <div id="piece-tray" class="piece-tray"></div>
+        <button id="btn-start-custom-battle" class="btn btn-success btn-full" style="padding:10px; font-size:14px;">
+          ⚔️ ¡A la Batalla con esta Formación!
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Columna Lateral: Stickman Consejero y Acciones -->
+    <aside class="sidebar-panel">
+
+      <!-- Tarjeta del Rey Stickman interactivo en partida -->
+      <div class="stickman-companion-card">
+        <div id="companion-avatar" class="companion-avatar"></div>
+        <div class="companion-speech">
+          <div class="companion-name">EL REY STICKMAN 👑</div>
+          <div id="companion-text" class="companion-text">
+            ¡Hola! ¡Estoy aquí para animarte y vigilar cada jugada! ¡Mueve con valor!
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="action-buttons-grid">
+        <button id="btn-undo" class="btn btn-secondary" title="Deshacer la última jugada">
+          ↩️ Deshacer
+        </button>
+        <button id="btn-hint" class="btn btn-secondary" title="Pide un consejo al Rey Stickman">
+          💡 Pista Real
+        </button>
+        <button id="btn-flip" class="btn btn-secondary" title="Girar la perspectiva del tablero">
+          🔄 Girar Tablero
+        </button>
+        <button id="btn-restart" class="btn btn-warning" title="Reiniciar la partida actual">
+          🔁 Reiniciar
+        </button>
+        <button id="btn-draw" class="btn btn-primary btn-full" style="display:none;" title="Proponer tablas al rival (solo en modo clásico)">
+          🤝 Proponer Tablas
+        </button>
+      </div>
+
+      <!-- Estado y Registro de Movimientos -->
+      <div class="status-box">
+        <div class="status-header">
+          <span>Estado del Juego</span>
+          <span style="font-size:11px; color:#2ecc71;">EN DIRECTO</span>
+        </div>
+        <div id="status-message" class="status-message">
+          Partida lista. ¡Juegan las Blancas!
+        </div>
+        <div id="moves-log" class="moves-history-log"></div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="sound.js"></script>
+  <script src="chess-pieces.js"></script>
+  <script src="chess-engine.js"></script>
+  <script src="ai.js"></script>
+  <script src="profile-system.js"></script>
+  <script src="age-system.js"></script>
+  <script src="game-modes.js"></script>
+  <script src="puzzles.js"></script>
+  <script src="stickman.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

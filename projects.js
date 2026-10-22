@@ -42,6 +42,12 @@ const projects = [
     enable: true
   },
   {
+    nombre: "Ajedrez LeoLand",
+    imagen: "img/projects/ajedrez.svg",
+    enlace: "ajedrez/index.html",
+    enable: true
+  },
+  {
     nombre: "Tu Piano",
     imagen: "img/projects/tu-piano.svg",
     enlace: "tu-piano/index.html",
