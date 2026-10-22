@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ninja Enemy</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="screen-menu" class="screen active">
+  <div class="card menu-card">
+    <a href="../ninja-party/index.html" class="btn-back-hub" style="display:block;margin:0 0 10px;color:#3B4CCB;font-weight:700;font-size:0.8rem;text-decoration:none;">← Ninja Party</a>
+    <p class="collection-tag">NINJA ENEMY</p>
+    <h1 class="title">🥷 NINJA ENEMY</h1>
+    <p class="subtitle">Un beat 'em up 2.5D al estilo tortugas ninja: avanza por largos callejones en perspectiva combinando katana, estrellas ninja, cuchillas y puños cargados que lanzan a los rivales por los aires, hasta enfrentar a 4 jefes distintos. 10 niveles.</p>
+
+    <div class="character-select">
+      <p class="character-label">Color del ninja</p>
+      <div class="color-swatches">
+        <button class="swatch" data-color="gray" style="background:#54545c" aria-label="Gris"></button>
+        <button class="swatch" data-color="blue" style="background:#243447" aria-label="Azul"></button>
+        <button class="swatch" data-color="pink" style="background:#8a3d63" aria-label="Rosa"></button>
+        <button class="swatch" data-color="purple" style="background:#3d2c63" aria-label="Morado"></button>
+      </div>
+    </div>
+
+    <div id="levelList" class="level-list"></div>
+
+    <div class="menu-buttons">
+      <button id="btnInstructions" class="btn btn-secondary">Instrucciones</button>
+      <button id="btnSettings" class="btn btn-secondary">Ajustes</button>
+      <button id="btnMuteQuick" class="btn btn-secondary">Sonido: ON</button>
+    </div>
+
+    <p class="wip-note">10 niveles largos de dificultad creciente y un jefe final. Tu progreso se guarda en este navegador.</p>
+  </div>
+</div>
+
+<div id="screen-game" class="screen">
+  <div class="progress-track">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+  <div class="game-hud">
+    <div class="hud-left">
+      <span id="hudLevelName">1</span>
+      <span id="hudHearts">❤️❤️❤️</span>
+    </div>
+    <div class="hud-right">
+      <span id="hudScore">⭐ 0</span>
+      <span id="hudTime">⏱️ 0:00</span>
+      <button id="btnPause" class="btn btn-icon" aria-label="Pausa">⏸</button>
+      <button id="btnMenuFromGame" class="btn btn-icon" aria-label="Menú">✕</button>
+    </div>
+  </div>
+  <div class="canvas-wrap">
+    <canvas id="gameCanvas" width="800" height="480"></canvas>
+    <div id="flashOverlay" class="flash-overlay"></div>
+    <div id="gameToast" class="game-toast"></div>
+
+    <div class="touch-only touch-dpad">
+      <button id="btnTouchUp" class="touch-btn dpad-up" type="button" aria-label="Arriba">▲</button>
+      <button id="btnTouchLeft" class="touch-btn dpad-left" type="button" aria-label="Izquierda">◀</button>
+      <button id="btnTouchRight" class="touch-btn dpad-right" type="button" aria-label="Derecha">▶</button>
+      <button id="btnTouchDown" class="touch-btn dpad-down" type="button" aria-label="Abajo">▼</button>
+    </div>
+    <div class="touch-only touch-actions">
+      <button id="btnTouchKatana" class="touch-btn touch-btn-atk atk-katana" type="button" aria-label="Katana">🗡️</button>
+      <button id="btnTouchShuriken" class="touch-btn touch-btn-atk atk-shuriken" type="button" aria-label="Lanzar shuriken">⭐</button>
+      <button id="btnTouchBlade" class="touch-btn touch-btn-atk atk-blade" type="button" aria-label="Cuchillas ninja">🔪</button>
+      <button id="btnTouchPunch" class="touch-btn touch-btn-atk atk-punch" type="button" aria-label="Puños cargados">👊</button>
+    </div>
+  </div>
+  <p class="touch-hint">▲▼◀▶ mover · 🗡️ katana · ⭐ shuriken · 🔪 cuchillas · 👊 mantener y soltar = puño que lanza por los aires</p>
+</div>
+
+<div id="screen-pause" class="screen overlay-screen">
+  <div class="card">
+    <h2>PAUSA</h2>
+    <div class="stack-buttons">
+      <button id="btnResume" class="btn btn-primary">Reanudar</button>
+      <button id="btnRestartLevel" class="btn btn-secondary">Reiniciar nivel</button>
+      <button id="btnPauseInstructions" class="btn btn-secondary">Instrucciones</button>
+      <button id="btnPauseMenu" class="btn btn-secondary">Menú</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-levelcomplete" class="screen overlay-screen">
+  <div class="card">
+    <h2>🚪 ¡Nivel superado!</h2>
+    <p id="lcScore" class="lc-stat"></p>
+    <p id="lcTime" class="lc-stat"></p>
+    <p id="lcRecord" class="lc-record" style="display:none;">🏆 ¡Nuevo récord!</p>
+    <div class="stack-buttons">
+      <button id="btnRetryLevel" class="btn btn-secondary">Repetir nivel</button>
+      <button id="btnNextLevel" class="btn btn-primary">Siguiente nivel</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-gameover" class="screen overlay-screen">
+  <div class="card">
+    <h2>💥 Te han derrotado</h2>
+    <p id="goInfo" class="lc-stat"></p>
+    <div class="stack-buttons">
+      <button id="btnRetryFromOver" class="btn btn-primary">Reintentar nivel</button>
+      <button id="btnOverMenu" class="btn btn-secondary">Menú</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-victory" class="screen overlay-screen">
+  <div class="card">
+    <h2>🥷🏆 ¡NINJA ENEMY completado! 🏆🥷</h2>
+    <p class="lc-stat">Has derrotado al Maestro Sombra y limpiado los 10 niveles.</p>
+    <p id="vicScore" class="lc-stat"></p>
+    <div class="stack-buttons">
+      <button id="btnVictoryMenu" class="btn btn-primary">Volver al menú</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-settings" class="screen overlay-screen">
+  <div class="card">
+    <h2>Ajustes</h2>
+    <label class="setting-row">
+      <span>Volumen</span>
+      <input type="range" id="volumeRange" min="0" max="100" value="60">
+    </label>
+    <div class="stack-buttons">
+      <button id="btnToggleSound" class="btn btn-secondary">Sonido: ON</button>
+      <button id="btnToggleVibration" class="btn btn-secondary">Vibración: ON</button>
+      <button id="btnCloseSettings" class="btn btn-primary">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-instructions" class="screen overlay-screen">
+  <div class="card">
+    <h2>Instrucciones</h2>
+    <ol class="instructions-list">
+      <li>Ninja Enemy es un <strong>beat 'em up 2.5D</strong> al estilo tortugas ninja: avanzas por un callejón largo con scroll, pudiendo moverte también arriba/abajo dentro de esa franja de profundidad. Usa <strong>↑ ↓ ← →</strong> (o A/S para izquierda y abajo).</li>
+      <li><strong>Espacio</strong>: corta con la <strong>katana</strong>, un golpe cuerpo a cuerpo de alcance medio.</li>
+      <li><strong>E</strong>: lanza <strong>estrellas ninja (shurikens)</strong> a distancia (con una breve recarga).</li>
+      <li><strong>T</strong>: usa las <strong>cuchillas ninja</strong>, como la katana pero más cortas y más dañinas, puro cuerpo a cuerpo.</li>
+      <li><strong>W</strong>: <strong>carga los puños</strong> manteniendo pulsado. Al soltar, golpeas al enemigo y lo <strong>lanzas por los aires</strong>; cuanto más tiempo cargues, más lejos vuela.</li>
+      <li><strong>En móvil/táctil:</strong> usa la cruz direccional ▲▼◀▶ para moverte, 🗡️ katana, ⭐ shuriken, 🔪 cuchillas y 👊 mantener pulsado para cargar el puño y soltar para golpear.</li>
+      <li>Elige el <strong>color de tu ninja</strong> (gris, azul, rosa o morado) desde el menú principal.</li>
+      <li>El camino se corta con una <strong>barrera</strong> cada cierto tramo: aparece una oleada de rivales y no puedes avanzar más allá hasta derrotarlos a todos, igual que en los clásicos arcade de ninjas.</li>
+      <li>Corta las <strong>cajas de madera</strong> con la katana o rómpelas con un shuriken para ganar puntos.</li>
+      <li>Recoge las <strong>monedas</strong> caminando sobre ellas.</li>
+      <li>Evita el contacto directo con los enemigos y sus estrellas: si te tocan, pierdes una vida y quedas invencible unos instantes.</li>
+      <li>Si te quedas sin vidas, repites el nivel. Llega al <strong>final del callejón</strong> tras limpiar todas las oleadas para superarlo.</li>
+      <li>Hay <strong>10 niveles largos</strong>. Los niveles 3, 6 y 9 terminan con un jefe propio (Ronin de Acero, Kunoichi Veneno y Titán Blindado) y el nivel 10 con el enfrentamiento final contra el <strong>Maestro Sombra</strong>. Se guarda tu progreso y tu mejor puntuación/tiempo por nivel.</li>
+    </ol>
+    <button id="btnCloseInstructions" class="btn btn-primary">Entendido</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/rendering.js"></script>
+<script src="js/input.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

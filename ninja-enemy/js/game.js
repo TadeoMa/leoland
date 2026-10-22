@@ -1,0 +1,303 @@
+// ==========================================
+// NINJA ENEMY — PANTALLAS Y BUCLE PRINCIPAL
+// ==========================================
+(function () {
+  'use strict';
+
+  const audioMgr = new AudioManager();
+  window.audio = audioMgr;
+
+  // ---- Persistencia ----
+  const store = {
+    getUnlocked() {
+      const v = parseInt(localStorage.getItem('ninjaenemy_unlocked'), 10);
+      return isNaN(v) ? 1 : Math.min(Math.max(v, 1), TOTAL_LEVELS);
+    },
+    setUnlocked(v) {
+      const cur = store.getUnlocked();
+      if (v > cur) localStorage.setItem('ninjaenemy_unlocked', String(Math.min(v, TOTAL_LEVELS)));
+    },
+    getBestScore(n) {
+      const v = parseInt(localStorage.getItem('ninjaenemy_best_score_' + n), 10);
+      return isNaN(v) ? 0 : v;
+    },
+    setBestScore(n, v) {
+      if (v > store.getBestScore(n)) { localStorage.setItem('ninjaenemy_best_score_' + n, String(v)); return true; }
+      return false;
+    },
+    getBestTime(n) {
+      const v = parseFloat(localStorage.getItem('ninjaenemy_best_time_' + n));
+      return isNaN(v) ? 0 : v;
+    },
+    setBestTime(n, v) {
+      const cur = store.getBestTime(n);
+      if (!cur || v < cur) { localStorage.setItem('ninjaenemy_best_time_' + n, String(v)); return true; }
+      return false;
+    },
+    loadSettings() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('ninjaenemy_settings'));
+        if (raw) Object.assign(settings, raw);
+      } catch (e) { /* valores por defecto */ }
+    },
+    saveSettings() {
+      localStorage.setItem('ninjaenemy_settings', JSON.stringify(settings));
+    },
+  };
+
+  // ---- Pantallas ----
+  const screens = {};
+  ['menu', 'game', 'pause', 'levelcomplete', 'gameover', 'victory', 'settings', 'instructions']
+    .forEach(id => screens[id] = document.getElementById('screen-' + id));
+
+  function showScreen(id) {
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    screens[id].classList.add('active');
+    document.body.classList.toggle('in-game', id === 'game');
+  }
+  function showOverlay(id) { screens[id].classList.add('active'); }
+  function hideOverlay(id) { screens[id].classList.remove('active'); }
+
+  // ---- Referencias DOM ----
+  const el = {
+    levelList: document.getElementById('levelList'),
+    btnInstructions: document.getElementById('btnInstructions'),
+    btnSettings: document.getElementById('btnSettings'),
+    btnMuteQuick: document.getElementById('btnMuteQuick'),
+    progressFill: document.getElementById('progressFill'),
+    hudLevelName: document.getElementById('hudLevelName'),
+    hudHearts: document.getElementById('hudHearts'),
+    hudScore: document.getElementById('hudScore'),
+    hudTime: document.getElementById('hudTime'),
+    toast: document.getElementById('gameToast'),
+    btnPause: document.getElementById('btnPause'),
+    btnMenuFromGame: document.getElementById('btnMenuFromGame'),
+    flashOverlay: document.getElementById('flashOverlay'),
+    btnResume: document.getElementById('btnResume'),
+    btnRestartLevel: document.getElementById('btnRestartLevel'),
+    btnPauseInstructions: document.getElementById('btnPauseInstructions'),
+    btnPauseMenu: document.getElementById('btnPauseMenu'),
+    lcScore: document.getElementById('lcScore'),
+    lcTime: document.getElementById('lcTime'),
+    lcRecord: document.getElementById('lcRecord'),
+    btnRetryLevel: document.getElementById('btnRetryLevel'),
+    btnNextLevel: document.getElementById('btnNextLevel'),
+    goInfo: document.getElementById('goInfo'),
+    btnRetryFromOver: document.getElementById('btnRetryFromOver'),
+    btnOverMenu: document.getElementById('btnOverMenu'),
+    vicScore: document.getElementById('vicScore'),
+    btnVictoryMenu: document.getElementById('btnVictoryMenu'),
+    volumeRange: document.getElementById('volumeRange'),
+    btnToggleSound: document.getElementById('btnToggleSound'),
+    btnToggleVibration: document.getElementById('btnToggleVibration'),
+    btnCloseSettings: document.getElementById('btnCloseSettings'),
+    btnCloseInstructions: document.getElementById('btnCloseInstructions'),
+    colorSwatches: document.querySelectorAll('.swatch'),
+  };
+
+  let toastTimer = null;
+  function showToast(text) {
+    el.toast.textContent = text;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove('show'), 1500);
+  }
+  window.showToast = showToast;
+
+  // ---- Menú: lista de niveles ----
+  function renderLevelList() {
+    const unlocked = store.getUnlocked();
+    el.levelList.innerHTML = '';
+    LEVEL_META.forEach((m, i) => {
+      const isUnlocked = i < unlocked;
+      const item = document.createElement('div');
+      item.className = 'level-item' + (isUnlocked ? '' : ' locked');
+      const best = store.getBestScore(i);
+      const bossIcon = m.isFinalBoss ? ' 💀' : (m.isBoss ? ' 👹' : '');
+      item.innerHTML = `<span class="level-num">${i + 1}${bossIcon} ${isUnlocked ? '' : '🔒'}</span>
+        <span class="level-ability">${m.name}</span>
+        <span class="level-best">${best ? '⭐ ' + best : (isUnlocked ? 'Sin jugar' : '')}</span>`;
+      if (isUnlocked) item.onclick = () => { audioMgr.play('click'); startLevel(i); };
+      el.levelList.appendChild(item);
+    });
+  }
+
+  // ---- Flujo de niveles ----
+  function startLevel(idx) {
+    currentLevel = idx;
+    frameCount = 0;
+    animFrame = 0;
+    score = 0;
+    lives = MAX_LIVES;
+    levelStartTime = performance.now();
+
+    buildLevel(idx);
+    initEntities(idx);
+    updateHUD();
+    el.hudLevelName.textContent = `${idx + 1}. ${LEVEL_META[idx].name}`;
+    let startMsg = '➡️ ¡Avanza y limpia el camino!';
+    if (LEVEL_META[idx].isFinalBoss) startMsg = '⚔️ ¡Nivel final! Avanza hacia el jefe';
+    else if (LEVEL_META[idx].isBoss) startMsg = '👹 ¡Un jefe te espera al final!';
+    showToast(startMsg);
+
+    gameState = 'game';
+    showScreen('game');
+  }
+
+  function togglePause() {
+    if (gameState !== 'game') return;
+    gameState = 'pause';
+    showOverlay('pause');
+  }
+
+  function resumeGame() {
+    hideOverlay('pause');
+    gameState = 'game';
+  }
+
+  function restartLevel() {
+    hideOverlay('pause');
+    startLevel(currentLevel);
+  }
+
+  function backToMenu() {
+    ['pause', 'levelcomplete', 'gameover', 'victory', 'settings', 'instructions'].forEach(hideOverlay);
+    gameState = 'menu';
+    renderLevelList();
+    showScreen('menu');
+  }
+
+  function triggerGameOver() {
+    gameState = 'gameover';
+    el.goInfo.textContent = `⭐ Puntos: ${score} · ${currentLevel + 1}. ${LEVEL_META[currentLevel].name}`;
+    audioMgr.play('gameover');
+    showOverlay('gameover');
+  }
+
+  function completeLevel() {
+    if (gameState !== 'game') return;
+    const idx = currentLevel;
+    const timeSec = (performance.now() - levelStartTime) / 1000;
+    const newBestScore = store.setBestScore(idx, score);
+    const newBestTime = store.setBestTime(idx, timeSec);
+    store.setUnlocked(idx + 2);
+
+    audioMgr.play('levelcomplete');
+    audioMgr.vibrate([40, 30, 40]);
+
+    if (idx >= TOTAL_LEVELS - 1) {
+      gameState = 'victory';
+      el.vicScore.textContent = `⭐ Puntos en la última partida: ${score}`;
+      showOverlay('victory');
+      return;
+    }
+
+    gameState = 'levelcomplete';
+    el.lcScore.textContent = `⭐ Puntos: ${score}`;
+    el.lcTime.textContent = `⏱️ Tiempo: ${formatTime(timeSec)}`;
+    el.lcRecord.style.display = (newBestScore || newBestTime) ? 'block' : 'none';
+    showOverlay('levelcomplete');
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  }
+
+  function flashDamage() {
+    el.flashOverlay.classList.add('show');
+    setTimeout(() => el.flashOverlay.classList.remove('show'), 90);
+  }
+
+  function updateHUD() {
+    el.hudHearts.textContent = '❤️'.repeat(Math.max(0, lives));
+    el.hudScore.textContent = `⭐ ${score}`;
+    if (gameState === 'game') {
+      const pct = Math.min(100, Math.max(0, (player.x / levelEndX) * 100));
+      el.progressFill.style.width = pct + '%';
+    }
+  }
+
+  // ---- Bucle principal ----
+  function gameLoop() {
+    if (gameState === 'game') {
+      frameCount++;
+      if (frameCount % 8 === 0) animFrame++;
+
+      updatePlayer();
+      updateZones();
+      updateEnemies();
+      updateBoss();
+      updateShurikens();
+      updateParticles();
+      checkWin();
+      render();
+      updateHUD();
+
+      const t = (performance.now() - levelStartTime) / 1000;
+      el.hudTime.textContent = `⏱️ ${formatTime(t)}`;
+    }
+    requestAnimationFrame(gameLoop);
+  }
+
+  // ---- Ajustes ----
+  function applySettingsToUI() {
+    el.volumeRange.value = settings.volume;
+    el.btnToggleSound.textContent = 'Sonido: ' + (settings.sound ? 'ON' : 'OFF');
+    el.btnToggleVibration.textContent = 'Vibración: ' + (settings.vibration ? 'ON' : 'OFF');
+    el.btnMuteQuick.textContent = 'Sonido: ' + (settings.sound ? 'ON' : 'OFF');
+    el.colorSwatches.forEach(btn => btn.classList.toggle('selected', btn.dataset.color === settings.ninjaColor));
+  }
+
+  // ---- Selector de color del ninja ----
+  el.colorSwatches.forEach(btn => {
+    btn.onclick = () => {
+      settings.ninjaColor = btn.dataset.color;
+      store.saveSettings();
+      applySettingsToUI();
+      audioMgr.play('click');
+    };
+  });
+
+  // ---- Eventos UI ----
+  el.btnInstructions.onclick = () => showOverlay('instructions');
+  el.btnSettings.onclick = () => showOverlay('settings');
+  el.btnMuteQuick.onclick = () => { settings.sound = !settings.sound; store.saveSettings(); applySettingsToUI(); };
+
+  el.btnPause.onclick = togglePause;
+  el.btnMenuFromGame.onclick = () => { gameState = 'menu'; backToMenu(); };
+
+  el.btnResume.onclick = resumeGame;
+  el.btnRestartLevel.onclick = restartLevel;
+  el.btnPauseInstructions.onclick = () => showOverlay('instructions');
+  el.btnPauseMenu.onclick = backToMenu;
+
+  el.btnRetryLevel.onclick = () => { hideOverlay('levelcomplete'); startLevel(currentLevel); };
+  el.btnNextLevel.onclick = () => { hideOverlay('levelcomplete'); startLevel(currentLevel + 1); };
+
+  el.btnRetryFromOver.onclick = () => { hideOverlay('gameover'); startLevel(currentLevel); };
+  el.btnOverMenu.onclick = () => { hideOverlay('gameover'); backToMenu(); };
+
+  el.btnVictoryMenu.onclick = () => { hideOverlay('victory'); backToMenu(); };
+
+  el.volumeRange.oninput = () => { settings.volume = parseInt(el.volumeRange.value, 10); store.saveSettings(); };
+  el.btnToggleSound.onclick = () => { settings.sound = !settings.sound; store.saveSettings(); applySettingsToUI(); };
+  el.btnToggleVibration.onclick = () => { settings.vibration = !settings.vibration; store.saveSettings(); applySettingsToUI(); };
+  el.btnCloseSettings.onclick = () => { hideOverlay('settings'); };
+  el.btnCloseInstructions.onclick = () => { hideOverlay('instructions'); };
+
+  window.togglePause = togglePause;
+  window.completeLevel = completeLevel;
+  window.triggerGameOver = triggerGameOver;
+  window.flashDamage = flashDamage;
+  window.updateHUD = updateHUD;
+
+  // ---- Inicio ----
+  store.loadSettings();
+  applySettingsToUI();
+  renderLevelList();
+  setupTouchControls();
+  showScreen('menu');
+  requestAnimationFrame(gameLoop);
+})();
