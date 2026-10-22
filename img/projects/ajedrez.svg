@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="189" viewBox="0 0 370 189">
+  <defs>
+    <linearGradient id="chessBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e272e"/>
+      <stop offset="50%" style="stop-color:#2c3e50"/>
+      <stop offset="100%" style="stop-color:#141c22"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd700"/>
+      <stop offset="100%" style="stop-color:#f39c12"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <rect width="370" height="189" fill="url(#chessBg)" rx="10"/>
+
+  <!-- Tablero en perspectiva / suelo de casillas -->
+  <g transform="translate(160, 65) skewX(-24) scale(1, 0.55)">
+    <!-- Fila 1 -->
+    <rect x="0" y="0" width="30" height="30" fill="#f0d9b5" />
+    <rect x="30" y="0" width="30" height="30" fill="#b58863" />
+    <rect x="60" y="0" width="30" height="30" fill="#f0d9b5" />
+    <rect x="90" y="0" width="30" height="30" fill="#b58863" />
+    <rect x="120" y="0" width="30" height="30" fill="#f0d9b5" />
+    <!-- Fila 2 -->
+    <rect x="0" y="30" width="30" height="30" fill="#b58863" />
+    <rect x="30" y="30" width="30" height="30" fill="#f0d9b5" />
+    <rect x="60" y="30" width="30" height="30" fill="#b58863" />
+    <rect x="90" y="30" width="30" height="30" fill="#f0d9b5" />
+    <rect x="120" y="30" width="30" height="30" fill="#b58863" />
+    <!-- Fila 3 -->
+    <rect x="0" y="60" width="30" height="30" fill="#f0d9b5" />
+    <rect x="30" y="60" width="30" height="30" fill="#b58863" />
+    <rect x="60" y="60" width="30" height="30" fill="#f0d9b5" />
+    <rect x="90" y="60" width="30" height="30" fill="#b58863" />
+    <rect x="120" y="60" width="30" height="30" fill="#f0d9b5" />
+    <!-- Fila 4 -->
+    <rect x="0" y="90" width="30" height="30" fill="#b58863" />
+    <rect x="30" y="90" width="30" height="30" fill="#f0d9b5" />
+    <rect x="60" y="90" width="30" height="30" fill="#b58863" />
+    <rect x="90" y="90" width="30" height="30" fill="#f0d9b5" />
+    <rect x="120" y="90" width="30" height="30" fill="#b58863" />
+  </g>
+
+  <!-- Rey de ajedrez gigante en 3D -->
+  <g transform="translate(230, 45)" filter="url(#shadow)">
+    <!-- Base -->
+    <ellipse cx="40" cy="100" rx="26" ry="7" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>
+    <path d="M 18 98 L 24 75 L 56 75 L 62 98 Z" fill="#ffffff" stroke="#bdc3c7" stroke-width="1.5"/>
+    <ellipse cx="40" cy="74" rx="17" ry="4" fill="#ecf0f1"/>
+    <!-- Cuerpo -->
+    <path d="M 27 73 Q 32 45 25 35 L 55 35 Q 48 45 53 73 Z" fill="#ffffff" stroke="#bdc3c7" stroke-width="1.5"/>
+    <!-- Cuello y cabeza -->
+    <ellipse cx="40" cy="35" rx="18" ry="4" fill="#ecf0f1"/>
+    <circle cx="40" cy="24" r="13" fill="#ffffff" stroke="#bdc3c7" stroke-width="1.5"/>
+    <!-- Cruz superior -->
+    <rect x="38" y="4" width="4" height="12" fill="url(#goldGrad)" rx="1"/>
+    <rect x="34" y="7" width="12" height="4" fill="url(#goldGrad)" rx="1"/>
+  </g>
+
+  <!-- Stickman con Corona (El Rey Stickman) -->
+  <g transform="translate(45, 25)">
+    <!-- Capa roja -->
+    <path d="M 40 68 C 25 90, 20 115, 28 128 C 45 132, 75 132, 92 128 C 100 115, 95 90, 80 68 Z" 
+          fill="#c0392b" stroke="#781e15" stroke-width="2"/>
+    <path d="M 28 124 Q 60 135 92 124 L 90 129 Q 60 140 30 129 Z" fill="#ffffff"/>
+
+    <!-- Piernas -->
+    <line x1="60" y1="105" x2="45" y2="140" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="60" y1="105" x2="75" y2="140" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Tronco -->
+    <line x1="60" y1="60" x2="60" y2="105" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Brazo izquierdo saludando -->
+    <line x1="60" y1="72" x2="30" y2="50" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <!-- Brazo derecho con cetro -->
+    <line x1="60" y1="72" x2="88" y2="82" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <line x1="88" y1="82" x2="96" y2="45" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="97" cy="42" r="5" fill="#ffd700"/>
+
+    <!-- Cabeza -->
+    <circle cx="60" cy="50" r="16" fill="#fffdf0" stroke="#ffffff" stroke-width="3"/>
+    <!-- Ojos felices -->
+    <circle cx="54" cy="46" r="3" fill="#1a1a1a"/>
+    <circle cx="66" cy="46" r="3" fill="#1a1a1a"/>
+    <circle cx="55" cy="45" r="1" fill="#ffffff"/>
+    <circle cx="67" cy="45" r="1" fill="#ffffff"/>
+    <!-- Sonrisa -->
+    <path d="M 52 56 Q 60 64 68 56" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+    <!-- Corona Dorada con Gemas -->
+    <path d="M 44 38 L 44 31 L 52 35 L 60 25 L 68 35 L 76 31 L 76 38 Z" fill="url(#goldGrad)" stroke="#b8860b" stroke-width="1.5"/>
+    <circle cx="46" cy="31" r="2" fill="#e74c3c"/>
+    <circle cx="60" cy="25" r="2.5" fill="#3498db"/>
+    <circle cx="74" cy="31" r="2" fill="#2ecc71"/>
+  </g>
+
+  <!-- Bocadillo de diálogo del Stickman -->
+  <g transform="translate(100, 18)" filter="url(#shadow)">
+    <rect x="0" y="0" width="130" height="34" rx="8" fill="#ffffff"/>
+    <polygon points="-6,15 0,10 0,20" fill="#ffffff"/>
+    <text x="10" y="21" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#1a1a1a">¡Haz esto: Juega! 👑</text>
+  </g>
+
+  <!-- Título Inferior -->
+  <text x="20" y="174" font-family="Segoe UI, sans-serif" font-size="17" font-weight="900" fill="#ffd700" stroke="#1a1a1a" stroke-width="0.8">👑 AJEDREZ LEOLAND</text>
+</svg>
+

@@ -346,6 +346,62 @@ const FOOD_TYPES = {
       { label: 'Debilidad', value: 'El remolino no vuelve al morir, y los pinchos que ha movido se quedan donde cayeron hasta que salgas del nivel y vuelvas a entrar' }
     ]
   },
+  gyozaPink: {
+    id: 'gyozaPink',
+    name: 'Gyoza rosa',
+    icon: '🥟',
+    shape: 'gyoza',
+    speedMultiplier: 1,
+    jumpMultiplier: 1,
+    canAccelerate: false,
+    canWhirlwind: true,
+    whirlwindCharges: 1,
+    whirlwindDuration: 14,
+    hasFace: true,
+    bodyColor: '#FFB8D2',
+    topColor: '#D84B75',
+    foldColor: 'rgba(216, 75, 117, 0.65)',
+    outlineColor: 'rgba(180, 50, 90, 0.35)',
+    baseShadowColor: 'rgba(140, 30, 60, 0.35)',
+    whirlwindColor1: 'rgba(255, 182, 193, 0.95)',
+    whirlwindColor2: 'rgba(255, 105, 180, 0.9)',
+    whirlwindBannerColor: 'rgba(216, 75, 117, 0.88)',
+    desc: 'Una empanadilla gyoza rosada con un toque dulce y floral. Pulsa D (o el botón 🌪️ en pantalla) para desatar un remolino rosa durante 14 segundos: los pinchos del suelo que se acerquen salen volando y caen más adelante. ¡Consíguela superando el Nivel 16!',
+    stats: [
+      { label: 'Velocidad', value: 'Normal' },
+      { label: 'Salto', value: 'Normal' },
+      { label: 'Habilidad especial', value: 'Remolino rosa de 14 s (tecla D o botón 🌪️) que hace salir volando los pinchos: 1 vez' },
+      { label: 'Desbloqueo', value: 'Supera el Nivel 16 · Ventisca rosa' }
+    ]
+  },
+  gyozaGreen: {
+    id: 'gyozaGreen',
+    name: 'Gyoza verde',
+    icon: '🥟',
+    shape: 'gyoza',
+    speedMultiplier: 1,
+    jumpMultiplier: 1,
+    canAccelerate: false,
+    canWhirlwind: true,
+    whirlwindCharges: 1,
+    whirlwindDuration: 18,
+    hasFace: true,
+    bodyColor: '#B6E89B',
+    topColor: '#4A7C2E',
+    foldColor: 'rgba(50, 110, 40, 0.65)',
+    outlineColor: 'rgba(40, 90, 30, 0.35)',
+    baseShadowColor: 'rgba(30, 70, 20, 0.35)',
+    whirlwindColor1: 'rgba(182, 232, 155, 0.95)',
+    whirlwindColor2: 'rgba(74, 124, 46, 0.9)',
+    whirlwindBannerColor: 'rgba(60, 140, 70, 0.88)',
+    desc: 'Una empanadilla gyoza verde elaborada con espinacas y finas hierbas. Pulsa D (o el botón 🌪️ en pantalla) para desatar un remolino esmeralda durante 18 segundos que despeja los pinchos del camino. ¡Consíguela superando el Nivel 17!',
+    stats: [
+      { label: 'Velocidad', value: 'Normal' },
+      { label: 'Salto', value: 'Normal' },
+      { label: 'Habilidad especial', value: 'Remolino verde de 18 s (tecla D o botón 🌪️) que hace salir volando los pinchos: 1 vez' },
+      { label: 'Desbloqueo', value: 'Supera el Nivel 17 · Ventisca verde' }
+    ]
+  },
   teriyakiRice: {
     id: 'teriyakiRice',
     name: 'Arroz con pollo teriyaki',
@@ -1796,6 +1852,208 @@ const LEVELS = [
     // su vez vienen de los Niveles 7 y 10, en un orden nuevo y con dos tramos
     // repetidos, separados siempre por 420px de suelo llano. Validado con una
     // simulación física completa a 60 y 120 fps para todo el roster.
+    obstacles: [
+      { x: 560, type: 'spike' },
+      { x: 860, type: 'spike' },
+      { x: 1180, type: 'gap', width: 100 },
+      { x: 1570, type: 'bigspike' },
+      { x: 1890, type: 'enemy' },
+      { x: 1954, type: 'enemy' },
+      { x: 2414, type: 'ceilspike' },
+      { x: 2804, type: 'gap', width: 100 },
+      { x: 3194, type: 'enemy' },
+      { x: 3258, type: 'enemy' },
+      { x: 3322, type: 'enemy' },
+      { x: 3652, type: 'spike' },
+      { x: 3952, type: 'bigspike' },
+      { x: 4272, type: 'gap', width: 110 },
+      { x: 4802, type: 'spike' },
+      { x: 5062, type: 'spike' },
+      { x: 5392, type: 'ceilspike' },
+      { x: 5782, type: 'gap', width: 100 },
+      { x: 6172, type: 'bigspike' },
+      { x: 6642, type: 'enemy' },
+      { x: 6706, type: 'enemy' },
+      { x: 6770, type: 'enemy' },
+      { x: 6834, type: 'enemy' },
+      { x: 6898, type: 'enemy' },
+      { x: 7358, type: 'bigspike' },
+      { x: 7758, type: 'platform' },
+      { x: 8238, type: 'spike' },
+      { x: 8618, type: 'bigspike' },
+      { x: 8910, type: 'spike' },
+      { x: 9159, type: 'spike' },
+      { x: 9509, type: 'bigspike' },
+      { x: 9790, type: 'spike' },
+      { x: 10240, type: 'enemy' },
+      { x: 10304, type: 'enemy' },
+      { x: 10368, type: 'enemy' },
+      { x: 10698, type: 'spike' },
+      { x: 10958, type: 'spike' },
+      { x: 11278, type: 'gap', width: 90 },
+      { x: 11658, type: 'bigspike' },
+      { x: 11958, type: 'bigspike' },
+      { x: 12428, type: 'gap', width: 90 },
+      { x: 12818, type: 'ceilspike' },
+      { x: 13208, type: 'gap', width: 100 },
+      { x: 13608, type: 'ceilspike' },
+      { x: 13998, type: 'bigspike' },
+      { x: 14468, type: 'enemy' },
+      { x: 14532, type: 'enemy' },
+      { x: 14596, type: 'enemy' },
+      { x: 14660, type: 'enemy' },
+      { x: 14970, type: 'spike' },
+      { x: 15230, type: 'spike' },
+      { x: 15490, type: 'bigspike' },
+      { x: 15840, type: 'ceilspike' },
+      { x: 16230, type: 'bigspike' },
+      { x: 16550, type: 'gap', width: 90 },
+      { x: 17060, type: 'ceilspike' },
+      { x: 17450, type: 'spike' },
+      { x: 17742, type: 'gap', width: 110 },
+      { x: 18152, type: 'bigspike' },
+      { x: 18426, type: 'spike' },
+      { x: 18714, type: 'enemy' },
+      { x: 18778, type: 'enemy' },
+      { x: 19238, type: 'enemy' },
+      { x: 19302, type: 'enemy' },
+      { x: 19632, type: 'spike' },
+      { x: 19892, type: 'spike' },
+      { x: 20152, type: 'spike' },
+      { x: 20452, type: 'bigspike' },
+      { x: 20752, type: 'gap', width: 100 },
+      { x: 21102, type: 'bigspike' },
+      { x: 21572, type: 'spike' },
+      { x: 21832, type: 'spike' },
+      { x: 22162, type: 'ceilspike' },
+      { x: 22552, type: 'gap', width: 100 },
+      { x: 22942, type: 'bigspike' },
+      { x: 23412, type: 'enemy' },
+      { x: 23476, type: 'enemy' },
+      { x: 23540, type: 'enemy' },
+      { x: 23604, type: 'enemy' },
+      { x: 23668, type: 'enemy' },
+      { x: 24128, type: 'bigspike' },
+      { x: 24528, type: 'platform' },
+      { x: 25008, type: 'spike' },
+      { x: 25388, type: 'bigspike' },
+      { x: 25680, type: 'spike' },
+      { x: 25929, type: 'spike' },
+      { x: 26279, type: 'bigspike' },
+      { x: 26560, type: 'spike' }
+    ]
+  },
+  {
+    id: 'level16',
+    name: 'Nivel 16 · Ventisca rosa',
+    baseScrollSpeed: 330,
+    length: 27240,
+    unlocksFood: 'gyozaPink',
+    theme: 'snow',
+    goalColor: '#FF69B4',
+    // Mismo recorrido que el Nivel 15 (el nivel de la gyoza), con temática de nieve.
+    // Superarlo desbloquea la Gyoza rosa.
+    obstacles: [
+      { x: 560, type: 'spike' },
+      { x: 860, type: 'spike' },
+      { x: 1180, type: 'gap', width: 100 },
+      { x: 1570, type: 'bigspike' },
+      { x: 1890, type: 'enemy' },
+      { x: 1954, type: 'enemy' },
+      { x: 2414, type: 'ceilspike' },
+      { x: 2804, type: 'gap', width: 100 },
+      { x: 3194, type: 'enemy' },
+      { x: 3258, type: 'enemy' },
+      { x: 3322, type: 'enemy' },
+      { x: 3652, type: 'spike' },
+      { x: 3952, type: 'bigspike' },
+      { x: 4272, type: 'gap', width: 110 },
+      { x: 4802, type: 'spike' },
+      { x: 5062, type: 'spike' },
+      { x: 5392, type: 'ceilspike' },
+      { x: 5782, type: 'gap', width: 100 },
+      { x: 6172, type: 'bigspike' },
+      { x: 6642, type: 'enemy' },
+      { x: 6706, type: 'enemy' },
+      { x: 6770, type: 'enemy' },
+      { x: 6834, type: 'enemy' },
+      { x: 6898, type: 'enemy' },
+      { x: 7358, type: 'bigspike' },
+      { x: 7758, type: 'platform' },
+      { x: 8238, type: 'spike' },
+      { x: 8618, type: 'bigspike' },
+      { x: 8910, type: 'spike' },
+      { x: 9159, type: 'spike' },
+      { x: 9509, type: 'bigspike' },
+      { x: 9790, type: 'spike' },
+      { x: 10240, type: 'enemy' },
+      { x: 10304, type: 'enemy' },
+      { x: 10368, type: 'enemy' },
+      { x: 10698, type: 'spike' },
+      { x: 10958, type: 'spike' },
+      { x: 11278, type: 'gap', width: 90 },
+      { x: 11658, type: 'bigspike' },
+      { x: 11958, type: 'bigspike' },
+      { x: 12428, type: 'gap', width: 90 },
+      { x: 12818, type: 'ceilspike' },
+      { x: 13208, type: 'gap', width: 100 },
+      { x: 13608, type: 'ceilspike' },
+      { x: 13998, type: 'bigspike' },
+      { x: 14468, type: 'enemy' },
+      { x: 14532, type: 'enemy' },
+      { x: 14596, type: 'enemy' },
+      { x: 14660, type: 'enemy' },
+      { x: 14970, type: 'spike' },
+      { x: 15230, type: 'spike' },
+      { x: 15490, type: 'bigspike' },
+      { x: 15840, type: 'ceilspike' },
+      { x: 16230, type: 'bigspike' },
+      { x: 16550, type: 'gap', width: 90 },
+      { x: 17060, type: 'ceilspike' },
+      { x: 17450, type: 'spike' },
+      { x: 17742, type: 'gap', width: 110 },
+      { x: 18152, type: 'bigspike' },
+      { x: 18426, type: 'spike' },
+      { x: 18714, type: 'enemy' },
+      { x: 18778, type: 'enemy' },
+      { x: 19238, type: 'enemy' },
+      { x: 19302, type: 'enemy' },
+      { x: 19632, type: 'spike' },
+      { x: 19892, type: 'spike' },
+      { x: 20152, type: 'spike' },
+      { x: 20452, type: 'bigspike' },
+      { x: 20752, type: 'gap', width: 100 },
+      { x: 21102, type: 'bigspike' },
+      { x: 21572, type: 'spike' },
+      { x: 21832, type: 'spike' },
+      { x: 22162, type: 'ceilspike' },
+      { x: 22552, type: 'gap', width: 100 },
+      { x: 22942, type: 'bigspike' },
+      { x: 23412, type: 'enemy' },
+      { x: 23476, type: 'enemy' },
+      { x: 23540, type: 'enemy' },
+      { x: 23604, type: 'enemy' },
+      { x: 23668, type: 'enemy' },
+      { x: 24128, type: 'bigspike' },
+      { x: 24528, type: 'platform' },
+      { x: 25008, type: 'spike' },
+      { x: 25388, type: 'bigspike' },
+      { x: 25680, type: 'spike' },
+      { x: 25929, type: 'spike' },
+      { x: 26279, type: 'bigspike' },
+      { x: 26560, type: 'spike' }
+    ]
+  },
+  {
+    id: 'level17',
+    name: 'Nivel 17 · Ventisca verde',
+    baseScrollSpeed: 330,
+    length: 27240,
+    unlocksFood: 'gyozaGreen',
+    theme: 'snow',
+    goalColor: '#2ECC71',
+    // Mismo recorrido que el Nivel 15 (el nivel de la gyoza), con temática de nieve.
+    // Superarlo desbloquea la Gyoza verde.
     obstacles: [
       { x: 560, type: 'spike' },
       { x: 860, type: 'spike' },
@@ -5087,12 +5345,14 @@ class SushiDashGame {
 
   drawWhirlwindBanner() {
     const ctx = this.ctx;
+    const food = this.currentLevel && this.currentLevel.food;
+    const bannerColor = (food && food.whirlwindBannerColor) || 'rgba(91, 110, 140, 0.88)';
     ctx.save();
     ctx.textAlign = 'center';
     ctx.font = 'bold 16px Segoe UI, sans-serif';
     const text = `🌪️ REMOLINO · ${Math.ceil(this.whirlwindTimeLeft)}s`;
     const w = ctx.measureText(text).width + 28;
-    ctx.fillStyle = 'rgba(91, 110, 140, 0.88)';
+    ctx.fillStyle = bannerColor;
     ctx.beginPath();
     ctx.roundRect(LOGICAL_W / 2 - w / 2, 14, w, 32, 16);
     ctx.fill();
@@ -5108,6 +5368,7 @@ class SushiDashGame {
   drawWhirlwindPlayer() {
     const ctx = this.ctx;
     const nowSec = performance.now() / 1000;
+    const food = this.currentLevel && this.currentLevel.food;
     const cx = PLAYER_SCREEN_X + PLAYER_SIZE / 2;
     const bottom = this.player.y + PLAYER_SIZE;
     const fading = this.whirlwindTimeLeft < 2 && Math.floor(nowSec * 8) % 2 === 0;
@@ -5120,7 +5381,9 @@ class SushiDashGame {
       const ry = bottom - 4 - f * 62;
       const rw = 8 + f * 34;
       const offset = Math.sin(nowSec * 9 + i * 0.9) * (3 + f * 5);
-      ctx.strokeStyle = i % 2 === 0 ? 'rgba(210,225,240,0.95)' : 'rgba(150,170,195,0.9)';
+      ctx.strokeStyle = i % 2 === 0
+        ? ((food && food.whirlwindColor1) || 'rgba(210,225,240,0.95)')
+        : ((food && food.whirlwindColor2) || 'rgba(150,170,195,0.9)');
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.ellipse(cx + offset, ry, rw, 4 + f * 3, 0, nowSec * 6 + i, nowSec * 6 + i + Math.PI * 1.5);
@@ -6016,7 +6279,7 @@ class SushiDashGame {
     ctx.quadraticCurveTo(cx, baseY + size * 0.08, cx - halfW, baseY);
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = 'rgba(120,80,40,0.25)';
+    ctx.strokeStyle = food.outlineColor || 'rgba(120,80,40,0.25)';
     ctx.lineWidth = 1;
     ctx.stroke();
 
@@ -6027,14 +6290,14 @@ class SushiDashGame {
     ctx.beginPath();
     ctx.ellipse(cx, baseY + size * 0.02, halfW, size * 0.09, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = 'rgba(120,60,20,0.35)';
+    ctx.fillStyle = food.baseShadowColor || 'rgba(120,60,20,0.35)';
     ctx.beginPath();
     ctx.ellipse(cx, baseY + size * 0.05, halfW * 0.8, size * 0.05, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
     // pliegues del cierre, a lo largo del borde superior
-    ctx.strokeStyle = 'rgba(170,130,80,0.6)';
+    ctx.strokeStyle = food.foldColor || 'rgba(170,130,80,0.6)';
     ctx.lineWidth = size * 0.025;
     ctx.lineCap = 'round';
     // (puntos sobre la propia curva de Bézier del borde, un poco hacia dentro)

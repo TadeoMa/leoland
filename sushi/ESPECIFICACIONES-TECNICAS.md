@@ -30,6 +30,8 @@
 | Tempura | Completar Nivel 13 | Normal | Normal | Sí, pero de otro tipo: **planea** en el aire hasta 3s manteniendo `D` (ver nota) |
 | Fideos rápidos | Completar Nivel 14 | +30% (más rápido que el Ramen) | Un poco más bajo (`jumpMultiplier` 0.94) y da una vuelta completa en el aire al saltar | No (su habilidad es la misma que la del Ramen, eliminar el próximo obstáculo con `D` o el botón 🍜, pero hasta 4 veces por partida en vez de 3) |
 | Gyoza | Completar Nivel 15 | Normal | Normal | No (su habilidad es otra: remolino de 10 s con `D` o el botón 🌪️ que hace salir volando a los pinchos del suelo; 1 sola vez, y no se recupera al morir) |
+| Gyoza rosa | Completar Nivel 16 | Normal | Normal | No (remolino rosa de 14 s con `D` o el botón 🌪️ que hace salir volando a los pinchos del suelo; 1 sola vez, y no se recupera al morir) |
+| Gyoza verde | Completar Nivel 17 | Normal | Normal | No (remolino verde de 18 s con `D` o el botón 🌪️ que hace salir volando a los pinchos del suelo; 1 sola vez, y no se recupera al morir) |
 
 Notas:
 - La Bola de arroz no tiene ninguna ventaja/desventaja mecánica: es un desbloqueo cosmético, sin habilidad especial (el usuario no pidió ninguna al describirla).
@@ -235,7 +237,7 @@ El botón se generalizó a un único botón de habilidad multipropósito (`updat
 - Sistema de puntuación (de momento solo se mide tiempo e intentos, sin fórmula de puntuación).
 - Arte definitivo de los personajes y obstáculos (de momento son formas geométricas simples dibujadas en canvas, sin sprites ilustrados).
 - Pantalla de ajustes completa (volumen deslizante, etc. — de momento solo hay un botón de silenciar).
-- Número total de niveles y personajes (roster actual: 12 niveles de campaña + 2 eventos, 12 personajes).
+- Número total de niveles y personajes (roster actual: 17 niveles de campaña + 4 eventos, 19 personajes).
 - Si tras el Nivel 10 conviene seguir la progresión lineal o abrir el juego a rejugar niveles con distintos personajes como contenido principal.
 
 ---
