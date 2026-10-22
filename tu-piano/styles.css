@@ -1,0 +1,1712 @@
+/* ============================================================
+   TU PIANO — Estilos Profesionales y Teclas Brillantes
+   ============================================================ */
+
+:root {
+  --bg-deep: #0d0814;
+  --bg-surface: #171122;
+  --bg-panel: #211931;
+  --bg-card: #2b2040;
+  --text-main: #f5f2fb;
+  --text-muted: #a69bb8;
+  --accent-gold: #ffb300;
+  --accent-cyan: #00e5ff;
+  --accent-pink: #ff2a85;
+  --accent-green: #00e676;
+  --key-white-bg: linear-gradient(to bottom, #ffffff 0%, #f7f5f2 85%, #eae5de 100%);
+  --key-white-press: linear-gradient(to bottom, #eae5de 0%, #d8d2c8 100%);
+  --key-black-bg: linear-gradient(to bottom, #322d3b 0%, #1a1721 70%, #0d0b12 100%);
+  --key-black-press: linear-gradient(to bottom, #231f2b 0%, #0d0b12 100%);
+  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-deep);
+  background-image: 
+    radial-gradient(ellipse at 50% -20%, rgba(124, 77, 255, 0.25) 0%, rgba(13, 8, 20, 0) 70%),
+    linear-gradient(180deg, #120b1c 0%, #08050d 100%);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* ============================================================
+   HEADER Y NAVEGACIÓN DE MODOS
+   ============================================================ */
+
+.piano-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: rgba(23, 17, 34, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex-wrap: wrap;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent-gold);
+  transform: translateX(-2px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.piano-icon {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 0 10px rgba(255, 179, 0, 0.5));
+}
+
+.piano-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  background: linear-gradient(135deg, #ffffff 20%, #ffe082 70%, #ffb300 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Selector de Modos */
+.mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(13, 8, 20, 0.7);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mode-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-tab-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mode-tab-btn.active {
+  background: linear-gradient(135deg, #7c4dff 0%, #651fff 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(101, 31, 255, 0.45);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.select-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-main);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.select-chip:hover {
+  border-color: var(--accent-gold);
+}
+
+.btn-icon-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-main);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-icon-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.btn-icon-pill.muted {
+  color: #ff5252;
+  border-color: rgba(255, 82, 82, 0.4);
+}
+
+/* ============================================================
+   PANELES DE CONTROL POR MODO
+   ============================================================ */
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 72px);
+  padding-bottom: 24px;
+}
+
+.mode-panel {
+  padding: 16px 24px 8px;
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.panel-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(33, 25, 49, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  flex-wrap: wrap;
+}
+
+.banner-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.banner-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.banner-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.banner-desc strong {
+  color: var(--text-main);
+}
+
+.btn-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--accent-gold);
+}
+
+.btn-pill.active {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #ff8f00 100%);
+  color: #120b1c;
+  border-color: #ffe082;
+  box-shadow: 0 4px 12px rgba(255, 179, 0, 0.35);
+}
+
+.octave-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.octave-indicator {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--accent-cyan);
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+}
+
+/* Quick Instrument Selector Bar in Banners */
+.quick-inst-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.qi-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.qi-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.qi-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.qi-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent-cyan);
+}
+
+.qi-btn.active {
+  background: linear-gradient(135deg, var(--accent-cyan) 0%, #00b0ff 100%);
+  color: #06111e;
+  border-color: #80d8ff;
+  font-weight: 800;
+  box-shadow: 0 2px 10px rgba(0, 229, 255, 0.35);
+}
+
+/* ============================================================
+   MODO INSTRUMENTOS — TARJETAS Y DRUM PADS
+   ============================================================ */
+
+.instruments-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.instrument-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.instrument-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(33, 25, 49, 0.75);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  color: var(--text-main);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+  transition: all 0.22s ease;
+  backdrop-filter: blur(8px);
+}
+
+.instrument-card:hover {
+  background: rgba(43, 32, 64, 0.9);
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.instrument-card.active {
+  background: linear-gradient(135deg, rgba(124, 77, 255, 0.25) 0%, rgba(255, 179, 0, 0.15) 100%);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 20px rgba(255, 179, 0, 0.25), inset 0 0 12px rgba(255, 179, 0, 0.1);
+}
+
+.ic-icon {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+}
+
+.ic-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ic-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ic-desc {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.ic-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent-cyan);
+}
+
+.instrument-card.active .ic-tag {
+  background: var(--accent-gold);
+  color: #120b1c;
+}
+
+/* SET DE BATERÍA (DRUM PADS) */
+.drum-kit-section {
+  background: linear-gradient(180deg, #1b1228 0%, #110b1a 100%);
+  border: 2px solid rgba(255, 42, 133, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drum-kit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dkh-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dk-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent-pink);
+}
+
+.dk-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.dk-desc strong {
+  color: var(--text-main);
+}
+
+.dk-live-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 42, 133, 0.2);
+  border: 1px solid rgba(255, 42, 133, 0.4);
+  color: #ff80ab;
+}
+
+.drum-pads-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .drum-pads-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.drum-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 12px;
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #2a1f3d 0%, #1d142b 100%);
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.drum-pad:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.drum-pad:active,
+.drum-pad.hit {
+  transform: scale(0.96);
+  box-shadow: 0 0 25px currentColor;
+  filter: brightness(1.35);
+}
+
+.dp-key {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: var(--accent-cyan);
+}
+
+.dp-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.dp-name {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.pad-kick { border-color: rgba(255, 42, 133, 0.4); color: #ff4081; }
+.pad-snare { border-color: rgba(255, 179, 0, 0.4); color: #ffb300; }
+.pad-hihat-closed { border-color: rgba(0, 229, 255, 0.4); color: #00e5ff; }
+.pad-hihat-open { border-color: rgba(0, 230, 118, 0.4); color: #00e676; }
+.pad-clap { border-color: rgba(179, 136, 255, 0.4); color: #b388ff; }
+.pad-tom-low { border-color: rgba(255, 112, 67, 0.4); color: #ff7043; }
+.pad-tom-high { border-color: rgba(255, 171, 64, 0.4); color: #ffab40; }
+.pad-crash { border-color: rgba(255, 215, 64, 0.4); color: #ffd740; }
+.pad-cowbell { border-color: rgba(128, 222, 234, 0.4); color: #80deea; }
+
+/* Filtros de Categoría de Canciones */
+.song-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.filter-chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+  border-color: var(--accent-gold);
+}
+
+.filter-chip.active {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, #ff8f00 100%);
+  color: #120b1c;
+  border-color: #ffe082;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(255, 179, 0, 0.35);
+}
+
+/* ============================================================
+   CONSOLA SINTETIZADOR — MODO PIANO ELÉCTRICO
+   ============================================================ */
+
+.synth-console {
+  background: linear-gradient(180deg, #1f182c 0%, #171122 100%);
+  border: 2px solid rgba(124, 77, 255, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.synth-top-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.led-display {
+  display: flex;
+  flex-direction: column;
+  background: #090510;
+  border: 2px solid #3d2b5c;
+  border-radius: 8px;
+  padding: 6px 12px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.led-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
+
+.led-subtag {
+  font-size: 0.65rem;
+  color: #ffb300;
+  letter-spacing: 0.5px;
+}
+
+.synth-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.synth-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.synth-select {
+  background: #2b2040;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: var(--text-main);
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.synth-select:focus {
+  border-color: var(--accent-cyan);
+}
+
+.btn-synth-toggle {
+  background: #2b2040;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: var(--text-main);
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-synth-toggle:hover {
+  background: #392b55;
+}
+
+.btn-synth-toggle.active {
+  background: linear-gradient(135deg, #00e5ff 0%, #00b0ff 100%);
+  color: #05141c;
+  border-color: #80d8ff;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+}
+
+.fx-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-synth-mini {
+  background: #2b2040;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: var(--text-muted);
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-synth-mini.active {
+  background: #ff2a85;
+  color: #fff;
+  border-color: #ff80ab;
+  box-shadow: 0 0 10px rgba(255, 42, 133, 0.5);
+}
+
+.octave-stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #090510;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid #3d2b5c;
+}
+
+.btn-step {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: #2b2040;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-step:hover {
+  background: #47356a;
+}
+
+.step-val {
+  min-width: 26px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--accent-gold);
+}
+
+.synth-slider {
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+  height: 6px;
+}
+
+/* Fila inferior de Herramientas */
+.synth-bottom-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tool-card {
+  background: rgba(9, 5, 16, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tool-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--text-main);
+  text-transform: uppercase;
+}
+
+.metro-led {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #332048;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.05s ease;
+}
+
+.metro-led.pulse {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.metro-led.accent {
+  background: #ff2a85;
+  box-shadow: 0 0 14px #ff2a85;
+}
+
+.tool-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--accent-gold);
+  min-width: 65px;
+}
+
+.synth-select-mini {
+  background: #2b2040;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+  outline: none;
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #00e5ff 0%, #00b0ff 100%);
+  color: #03141f;
+  border: none;
+}
+
+.btn-record {
+  background: linear-gradient(135deg, #ff1744 0%, #d50000 100%);
+  color: #fff;
+  border: none;
+}
+
+.btn-record.recording {
+  animation: recPulse 1s infinite alternate;
+}
+
+@keyframes recPulse {
+  from { box-shadow: 0 0 4px #ff1744; }
+  to { box-shadow: 0 0 16px #ff1744; background: #b71c1c; }
+}
+
+.rec-status {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.saved-recordings-dropdown {
+  flex: 1;
+}
+
+.rec-details {
+  position: relative;
+}
+
+.rec-summary {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.saved-rec-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  background: #171122;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 6px;
+  list-style: none;
+  max-height: 180px;
+  overflow-y: auto;
+  z-index: 30;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.saved-rec-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 4px;
+}
+
+.rec-name {
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rec-name small {
+  color: var(--text-muted);
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-play { background: #00e5ff; color: #000; font-weight: 700; }
+.btn-del { background: rgba(255, 82, 82, 0.2); color: #ff5252; }
+
+/* ============================================================
+   MODO CANCIONES: REPRODUCTOR Y GALERÍA
+   ============================================================ */
+
+.song-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(135deg, #2b1742 0%, #1a102b 100%);
+  border: 2px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(255, 179, 0, 0.2);
+  flex-wrap: wrap;
+}
+
+.sp-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.sp-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.sp-artist {
+  font-size: 0.8rem;
+  color: var(--accent-gold);
+}
+
+.sp-submodes {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-submode {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-submode.active {
+  background: #ffb300;
+  color: #120b1c;
+  border-color: #ffe082;
+  box-shadow: 0 0 10px rgba(255, 179, 0, 0.5);
+}
+
+.sp-center {
+  flex: 1;
+  text-align: center;
+}
+
+.sp-hint {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 6px 16px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.sp-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sp-score-block {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+}
+
+.sp-score-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.sp-score-num {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+
+.sp-combo {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #00e676;
+}
+
+/* Galería de Canciones */
+.songs-gallery-wrap {
+  margin-top: 10px;
+}
+
+.gallery-header {
+  margin-bottom: 14px;
+}
+
+.gallery-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.gallery-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.songs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  max-height: 48vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.song-card {
+  background: var(--bg-card);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.song-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.sc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sc-icon {
+  font-size: 1.6rem;
+}
+
+.sc-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.sc-artist {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sc-desc {
+  font-size: 0.8rem;
+  color: #c9bfdb;
+  line-height: 1.35;
+  flex: 1;
+}
+
+.sc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 0.75rem;
+}
+
+.sc-cat {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: #d1c4e9;
+  font-weight: 600;
+}
+
+.sc-badge-normal {
+  background: rgba(0, 230, 118, 0.15);
+  color: #00e676;
+  border: 1px solid rgba(0, 230, 118, 0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.68rem;
+}
+
+/* ============================================================
+   LIENZO DE CASCADA DE NOTAS (SYNTHESIA)
+   ============================================================ */
+
+.waterfall-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto 4px;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+#waterfallCanvas {
+  display: block;
+  width: 100%;
+  height: 160px;
+  background: #090510;
+  border: 2px solid #3d2b5c;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================================
+   EL PIANO INTERACTIVO (TECLADO FÍSICO)
+   ============================================================ */
+
+.piano-stage {
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.piano-frame {
+  background: #110c1a;
+  border: 3px solid #362252;
+  border-radius: 16px;
+  padding: 0 6px 14px;
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 2px 4px rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.wood-top-rim {
+  height: 18px;
+  background: linear-gradient(180deg, #2d183f 0%, #1e102b 100%);
+  position: relative;
+  border-bottom: 2px solid #000;
+}
+
+.felt-strip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: #b71c1c; /* Fieltro rojo clásico de piano acústico */
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.piano-bottom-lip {
+  height: 8px;
+  background: linear-gradient(180deg, #181124 0%, #0c0813 100%);
+  border-radius: 0 0 10px 10px;
+}
+
+.piano-keyboard {
+  display: flex;
+  position: relative;
+  background: #08050e;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+
+/* Modo Normal (10 Teclas Grandes) */
+.piano-keyboard.mode-normal {
+  gap: 4px;
+  justify-content: stretch;
+}
+
+.piano-keyboard.mode-normal .normal-key {
+  flex: 1;
+  min-width: 60px;
+  height: 250px;
+}
+
+/* Modo Completo (Teclado Cromático) */
+.full-keys-wrap {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  position: relative;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #7c4dff #171122;
+}
+
+.octave-group {
+  display: flex;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Teclas Blancas */
+.white-key {
+  background: var(--key-white-bg);
+  color: #2b2b2b;
+  border-radius: 0 0 8px 8px;
+  border: 1px solid #bfb7a8;
+  border-top: none;
+  box-shadow: 
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset -2px 0 3px rgba(0,0,0,0.06),
+    0 6px 10px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.05s ease, background 0.05s ease, box-shadow 0.05s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 12px;
+  width: 52px;
+  height: 240px;
+}
+
+.white-key:active,
+.white-key.active {
+  background: var(--key-white-press);
+  transform: translateY(4px);
+  box-shadow: 
+    inset 0 3px 6px rgba(0,0,0,0.25),
+    0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Teclas Negras */
+.black-key {
+  position: absolute;
+  top: 0;
+  width: 32px;
+  height: 145px;
+  background: var(--key-black-bg);
+  border: 1px solid #000;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset -1px -1px 3px rgba(255,255,255,0.1),
+    2px 5px 8px rgba(0, 0, 0, 0.7);
+  z-index: 3;
+  cursor: pointer;
+  transition: transform 0.05s ease, background 0.05s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10px;
+}
+
+.black-key:active,
+.black-key.active {
+  background: var(--key-black-press);
+  transform: translateY(3px);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Posiciones exactas de teclas negras sobre la octava */
+.octave-group .piano-key[data-note^="C#"],
+.octave-group .piano-key[data-note^="Db"] { left: 34px; }
+.octave-group .piano-key[data-note^="D#"],
+.octave-group .piano-key[data-note^="Eb"] { left: 88px; }
+.octave-group .piano-key[data-note^="F#"],
+.octave-group .piano-key[data-note^="Gb"] { left: 194px; }
+.octave-group .piano-key[data-note^="G#"],
+.octave-group .piano-key[data-note^="Ab"] { left: 247px; }
+.octave-group .piano-key[data-note^="A#"],
+.octave-group .piano-key[data-note^="Bb"] { left: 300px; }
+
+/* Teclas con Colores (Modo Normal) */
+.normal-key.has-color::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background-color: var(--key-color, #e53935);
+  border-radius: 0 0 7px 7px;
+  box-shadow: 0 0 8px var(--key-color, #e53935);
+}
+
+/* ============================================================
+   TECLAS BRILLANTES CON EL RITMO (RHYTHMIC GLOW)
+   ============================================================ */
+
+.piano-key.tutorial-target {
+  animation: rhythmKeyPulse 0.65s infinite alternate ease-in-out !important;
+  z-index: 10 !important;
+}
+
+.white-key.tutorial-target {
+  background: linear-gradient(to bottom, #fffde7 0%, #fff9c4 70%, #ffee58 100%) !important;
+  border-color: #ffd600 !important;
+  box-shadow: 
+    0 0 25px rgba(255, 214, 0, 0.9),
+    0 0 45px rgba(255, 179, 0, 0.6),
+    inset 0 0 15px rgba(255, 235, 59, 0.8) !important;
+}
+
+.black-key.tutorial-target {
+  background: linear-gradient(to bottom, #7c4dff 0%, #651fff 100%) !important;
+  border-color: #b388ff !important;
+  box-shadow: 
+    0 0 25px rgba(124, 77, 255, 0.9),
+    0 0 40px rgba(101, 31, 255, 0.7),
+    inset 0 0 10px rgba(179, 136, 255, 0.8) !important;
+}
+
+@keyframes rhythmKeyPulse {
+  0% {
+    transform: translateY(0);
+    filter: brightness(1.1);
+  }
+  100% {
+    transform: translateY(-4px);
+    filter: brightness(1.35) drop-shadow(0 0 12px rgba(255, 214, 0, 0.8));
+  }
+}
+
+/* Indicador de flecha rítmica sobre la tecla brillante */
+.piano-key.tutorial-target::after {
+  content: '▼';
+  position: absolute;
+  top: -24px;
+  font-size: 1.1rem;
+  color: #ffd600;
+  text-shadow: 0 0 8px #ffb300, 0 0 16px #ff6f00;
+  animation: rhythmArrowBounce 0.5s infinite alternate ease-in-out;
+}
+
+@keyframes rhythmArrowBounce {
+  0% { transform: translateY(0); opacity: 0.8; }
+  100% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Anticipación de la nota rítmica (aviso 350ms antes) */
+.piano-key.rhythm-anticipate {
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.75), inset 0 0 10px rgba(0, 229, 255, 0.5) !important;
+  border-color: var(--accent-cyan) !important;
+  transition: all 0.12s ease;
+  z-index: 8 !important;
+}
+
+/* Destello brillante de acierto perfecto al compás */
+.piano-key.hit-sparkle {
+  background: linear-gradient(to bottom, #b9f6ca 0%, #00e676 100%) !important;
+  box-shadow: 0 0 35px #00e676, 0 0 60px #b9f6ca, inset 0 0 15px #ffffff !important;
+  transform: translateY(4px) scale(0.98) !important;
+  transition: all 0.08s ease;
+}
+
+/* ============================================================
+   ETIQUETAS Y BADGES DE NOTAS
+   ============================================================ */
+
+.key-label-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.note-solfege {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #212121;
+}
+
+.black-key .note-solfege {
+  color: #fff;
+  font-size: 0.72rem;
+}
+
+.note-anglo {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #616161;
+}
+
+.black-key .note-anglo {
+  color: #b0bec5;
+  font-size: 0.65rem;
+}
+
+.note-pc {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #7c4dff;
+  background: rgba(124, 77, 255, 0.12);
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-top: 2px;
+}
+
+.black-key .note-pc {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffd54f;
+}
+
+/* Modos de visualización de etiquetas */
+.key-label-badge.show-all .note-solfege { display: block; font-size: 0.95rem; font-weight: 800; }
+.key-label-badge.show-all .note-anglo { display: none; }
+.key-label-badge.show-all .note-pc { display: block; }
+
+.key-label-badge.show-solfege .note-anglo,
+.key-label-badge.show-solfege .note-pc { display: none; }
+
+.key-label-badge.show-anglo .note-solfege,
+.key-label-badge.show-anglo .note-pc { display: none; }
+
+.key-label-badge.show-pckeys .note-solfege,
+.key-label-badge.show-pckeys .note-anglo { display: none; }
+
+.key-label-badge.show-none { display: none; }
+
+/* Texto flotante al acertar nota */
+.piano-floater {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 900;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: floatUp 0.75s forwards ease-out;
+  z-index: 40;
+}
+
+.piano-floater.hit-good {
+  background: rgba(0, 230, 118, 0.95);
+  color: #052613;
+  box-shadow: 0 0 14px #00e676;
+}
+
+.piano-floater.hit-miss {
+  background: rgba(255, 82, 82, 0.9);
+  color: #fff;
+  box-shadow: 0 0 10px #ff5252;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+  100% { opacity: 0; transform: translate(-50%, -40px) scale(1.1); }
+}
+
+.touch-hint {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+/* ============================================================
+   MODAL DE CANCIÓN COMPLETADA & CONFETI
+   ============================================================ */
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 5, 18, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex;
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-card {
+  background: linear-gradient(180deg, #2b1f42 0%, #171122 100%);
+  border: 2px solid var(--accent-gold);
+  border-radius: 24px;
+  padding: 32px 28px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 179, 0, 0.3);
+}
+
+.modal-trophy {
+  font-size: 3.5rem;
+  margin-bottom: 8px;
+  animation: trophyBob 1s infinite alternate ease-in-out;
+}
+
+@keyframes trophyBob {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-8px) scale(1.08); }
+}
+
+.modal-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.modal-song-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin: 4px 0 14px;
+}
+
+.modal-stars {
+  font-size: 2.2rem;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 10px rgba(255, 214, 0, 0.8));
+}
+
+.modal-stats {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 10px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #7c4dff 0%, #651fff 100%);
+  color: #fff;
+  border: none;
+}
+
+/* Partículas de Confeti */
+.confetti-particle {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  z-index: 120;
+  pointer-events: none;
+  animation: confettiFall 2.4s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN (MÓVIL Y TABLET)
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .piano-header {
+    padding: 10px 16px;
+  }
+  .mode-tab-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+  .white-key {
+    width: 44px;
+    height: 200px;
+  }
+  .black-key {
+    width: 27px;
+    height: 120px;
+  }
+  .piano-keyboard.mode-normal .normal-key {
+    height: 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mode-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+  }
+  .piano-title {
+    font-size: 1.2rem;
+  }
+  .white-key {
+    width: 38px;
+    height: 170px;
+  }
+  .black-key {
+    width: 23px;
+    height: 100px;
+  }
+  .piano-keyboard.mode-normal .normal-key {
+    min-width: 32px;
+    height: 170px;
+  }
+  .note-solfege {
+    font-size: 0.72rem;
+  }
+  .note-anglo, .note-pc {
+    font-size: 0.6rem;
+  }
+  .sp-submodes {
+    flex-wrap: wrap;
+  }
+}

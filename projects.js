@@ -41,6 +41,12 @@ const projects = [
     enlace: "fire-land/index.html",
     enable: true
   },
+  {
+    nombre: "Tu Piano",
+    imagen: "img/projects/tu-piano.svg",
+    enlace: "tu-piano/index.html",
+    enable: true
+  },
   // {
   //   nombre: "Juego Espacial",
   //   imagen: "img/projects/space.gif",

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tu Piano 🎹 — LeoLand</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ENCABEZADO SUPERIOR -->
+  <header class="piano-header">
+    <div class="header-left">
+      <a href="../index.html" class="btn-back" title="Volver al portal principal de LeoLand">
+        <span class="back-arrow">←</span>
+        <span class="back-text">LeoLand</span>
+      </a>
+      <div class="brand">
+        <span class="piano-icon">🎹</span>
+        <h1 class="piano-title">TU PIANO</h1>
+      </div>
+    </div>
+
+    <!-- Pestañas de Modo Principal -->
+    <nav class="mode-tabs" aria-label="Modos de juego">
+      <button class="mode-tab-btn active" data-mode="normal" title="Modo Normal: Teclado básico Do-Re-Mi con 10 notas naturales">
+        <span class="tab-icon">🟢</span>
+        <span class="tab-text">Modo Normal</span>
+      </button>
+      <button class="mode-tab-btn" data-mode="completo" title="Modo Completo: Teclado cromático completo con sostenidos y bemoles">
+        <span class="tab-icon">🔵</span>
+        <span class="tab-text">Modo Completo</span>
+      </button>
+      <button class="mode-tab-btn" data-mode="instruments" title="Modo Instrumentos: Flauta, Batería, Guitarra, Trompeta, Órgano...">
+        <span class="tab-icon">🎺</span>
+        <span class="tab-text">Modo Instrumentos</span>
+      </button>
+      <button class="mode-tab-btn" data-mode="songs" title="Aprende a tocar canciones famosas con teclas brillantes">
+        <span class="tab-icon">⭐</span>
+        <span class="tab-text">Aprender Canciones</span>
+      </button>
+    </nav>
+
+    <div class="header-right">
+      <div class="quick-opt">
+        <label for="labelSelect" class="sr-only">Etiquetas</label>
+        <select id="labelSelect" class="select-chip" title="Cambiar etiquetas en las teclas">
+          <option value="all" selected>Do - Re - Mi + Teclas PC</option>
+          <option value="solfege">Solo Do - Re - Mi</option>
+          <option value="anglo">Solo C - D - E</option>
+          <option value="pckeys">Solo Teclas PC</option>
+          <option value="none">Sin etiquetas</option>
+        </select>
+      </div>
+      <button id="btnMute" class="btn-icon-pill" title="Activar / Desactivar Sonido">🔊 Sonido: ON</button>
+    </div>
+  </header>
+
+  <!-- PANELES DE CONTROL SEGÚN MODO -->
+  <main class="main-content">
+
+    <!-- 1. PANEL MODO NORMAL -->
+    <section id="panelNormal" class="mode-panel panel-normal">
+      <div class="panel-banner">
+        <div class="banner-info">
+          <span class="banner-badge">🟢 MODO PRINCIPAL: TECLADO BÁSICO (DO-RE-MI)</span>
+          <p class="banner-desc">
+            Teclado simplificado de <strong>10 notas naturales</strong> (Do, Re, Mi, Fa, Sol, La, Si, Do, Re, Mi). ¡Ideal para tocar sin saber música! Toca con el <strong>ratón</strong> o con las teclas <strong>1 a 0</strong> (o <strong>A a Ñ</strong>) de tu ordenador.
+          </p>
+        </div>
+        <div class="banner-controls">
+          <!-- Selector rápido de instrumento en modo básico -->
+          <div class="quick-inst-wrap" title="Cambiar sonido rápido">
+            <span class="qi-label">Sonido:</span>
+            <div class="qi-buttons" id="quickInstNormal">
+              <button class="qi-btn active" data-inst="grand-piano" title="Piano de Cola">🎹 Piano</button>
+              <button class="qi-btn" data-inst="flute" title="Flauta Dulce">🪈 Flauta</button>
+              <button class="qi-btn" data-inst="guitar" title="Guitarra Acústica">🎸 Guitarra</button>
+              <button class="qi-btn" data-inst="drums" title="Batería y Percusión">🥁 Batería</button>
+              <button class="qi-btn" data-inst="trumpet" title="Trompeta">🎺 Trompeta</button>
+            </div>
+          </div>
+          <button id="btnKeyCountToggle" class="btn-pill" title="Alternar entre 8 notas (Do a Do) y 10 notas (Do a Mi)">
+            🎹 8 Notas (Do a Do)
+          </button>
+          <button id="btnColorsToggle" class="btn-pill active" title="Alternar colores divertidos en las teclas">
+            🎨 Notas de Colores
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PANEL MODO COMPLETO -->
+    <section id="panelCompleto" class="mode-panel panel-completo" style="display: none;">
+      <div class="panel-banner">
+        <div class="banner-info">
+          <span class="banner-badge">🔵 MODO AVANZADO: TECLADO COMPLETO</span>
+          <p class="banner-desc">
+            Teclado cromático completo con sostenidos y bemoles (teclas blancas y negras ♯/♭). ¡Toca acordes con el ratón o con las teclas de tu ordenador (blancas abajo, negras arriba)!
+          </p>
+        </div>
+        <div class="banner-controls">
+          <div class="quick-inst-wrap" title="Cambiar sonido">
+            <span class="qi-label">Sonido:</span>
+            <div class="qi-buttons" id="quickInstCompleto">
+              <button class="qi-btn active" data-inst="grand-piano">🎹 Piano</button>
+              <button class="qi-btn" data-inst="flute">🪈 Flauta</button>
+              <button class="qi-btn" data-inst="guitar">🎸 Guitarra</button>
+              <button class="qi-btn" data-inst="drums">🥁 Batería</button>
+            </div>
+          </div>
+          <div class="octave-controls">
+            <button id="fullOctaveDown" class="btn-pill" title="Bajar una octava">◄ Octava -</button>
+            <span id="fullOctaveLabel" class="octave-indicator">Octavas 4 - 5</span>
+            <button id="fullOctaveUp" class="btn-pill" title="Subir una octava">Octava + ►</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PANEL MODO INSTRUMENTOS / CAMBIAR SONIDO -->
+    <section id="panelInstruments" class="mode-panel panel-instruments" style="display: none;">
+      <div class="instruments-showcase">
+        <div class="panel-banner">
+          <div class="banner-info">
+            <span class="banner-badge">🎺 MODO INSTRUMENTOS: CAMBIAR SONIDO</span>
+            <p class="banner-desc">
+              Selecciona cualquier instrumento para cambiar el timbre de todo el teclado: <strong>Flauta</strong>, <strong>Batería</strong>, <strong>Guitarra</strong>, <strong>Piano</strong> y más. ¡Haz clic en cualquiera para escuchar su sonido!
+            </p>
+          </div>
+        </div>
+
+        <!-- Tarjetas Interactivas de Instrumentos -->
+        <div class="instrument-cards-grid" id="instrumentCardsGrid">
+          <button class="instrument-card active" data-instrument="grand-piano" title="Piano acústico clásico">
+            <span class="ic-icon">🎹</span>
+            <div class="ic-info">
+              <span class="ic-name">Piano de Cola</span>
+              <span class="ic-desc">Acústico clásico y brillante</span>
+            </div>
+            <span class="ic-tag">Estándar</span>
+          </button>
+          <button class="instrument-card" data-instrument="flute" title="Flauta dulce">
+            <span class="ic-icon">🪈</span>
+            <div class="ic-info">
+              <span class="ic-name">Flauta Dulce</span>
+              <span class="ic-desc">Suave con aire y vibrato natural</span>
+            </div>
+            <span class="ic-tag">Viento</span>
+          </button>
+          <button class="instrument-card" data-instrument="guitar" title="Guitarra acústica de madera">
+            <span class="ic-icon">🎸</span>
+            <div class="ic-info">
+              <span class="ic-name">Guitarra Acústica</span>
+              <span class="ic-desc">Punteo con resonancia de madera</span>
+            </div>
+            <span class="ic-tag">Cuerda</span>
+          </button>
+          <button class="instrument-card" data-instrument="drums" title="Batería con pads de percusión">
+            <span class="ic-icon">🥁</span>
+            <div class="ic-info">
+              <span class="ic-name">Batería & Percusión</span>
+              <span class="ic-desc">Bombo, caja, platillos y pads táctiles</span>
+            </div>
+            <span class="ic-tag">Percusión</span>
+          </button>
+          <button class="instrument-card" data-instrument="trumpet" title="Trompeta de metal">
+            <span class="ic-icon">🎺</span>
+            <div class="ic-info">
+              <span class="ic-name">Trompeta</span>
+              <span class="ic-desc">Brillante, enérgica y metálica</span>
+            </div>
+            <span class="ic-tag">Metal</span>
+          </button>
+          <button class="instrument-card" data-instrument="rhodes" title="Piano eléctrico Rhodes vintage">
+            <span class="ic-icon">⚡</span>
+            <div class="ic-info">
+              <span class="ic-name">Piano Eléctrico</span>
+              <span class="ic-desc">Rhodes FM vintage y aterciopelado</span>
+            </div>
+            <span class="ic-tag">Eléctrico</span>
+          </button>
+          <button class="instrument-card" data-instrument="organ" title="Órgano de iglesia">
+            <span class="ic-icon">⛪</span>
+            <div class="ic-info">
+              <span class="ic-name">Órgano de Tubos</span>
+              <span class="ic-desc">Solemne, majestuoso y potente</span>
+            </div>
+            <span class="ic-tag">Teclado</span>
+          </button>
+          <button class="instrument-card" data-instrument="strings" title="Cuerdas de orquesta">
+            <span class="ic-icon">🎻</span>
+            <div class="ic-info">
+              <span class="ic-name">Cuerdas Sinfónicas</span>
+              <span class="ic-desc">Violines orquestales envolventes</span>
+            </div>
+            <span class="ic-tag">Orquesta</span>
+          </button>
+          <button class="instrument-card" data-instrument="retro" title="Chiptune de 8 bits">
+            <span class="ic-icon">👾</span>
+            <div class="ic-info">
+              <span class="ic-name">Retro 8-Bit</span>
+              <span class="ic-desc">Sonido arcade clásico y nostálgico</span>
+            </div>
+            <span class="ic-tag">Chiptune</span>
+          </button>
+          <button class="instrument-card" data-instrument="musicbox" title="Xilófono o caja de música">
+            <span class="ic-icon">🔔</span>
+            <div class="ic-info">
+              <span class="ic-name">Xilófono / Campana</span>
+              <span class="ic-desc">Campanillas cristalinas y percusivas</span>
+            </div>
+            <span class="ic-tag">Cristal</span>
+          </button>
+        </div>
+
+        <!-- SET DE PADS DE BATERÍA (Activo en modo percusión) -->
+        <div id="drumKitSection" class="drum-kit-section" style="display: none;">
+          <div class="drum-kit-header">
+            <div class="dkh-info">
+              <h3 class="dk-title">🥁 Set de Batería Interactivo (Drum Pads)</h3>
+              <p class="dk-desc">Haz clic en cada pad con el <strong>ratón</strong> o presiona las teclas <strong>1-9</strong> (o <strong>Q, W, E, R, A, S, D, F, G</strong>) de tu ordenador.</p>
+            </div>
+            <span class="dk-live-badge">🔴 MODO PERCUSIÓN ACTIVO</span>
+          </div>
+          <div class="drum-pads-grid" id="drumPadsGrid">
+            <button class="drum-pad pad-kick" data-drum="kick" data-key="1" data-altkey="q">
+              <span class="dp-key">1 / Q</span>
+              <span class="dp-icon">🥁</span>
+              <span class="dp-name">BOMBO</span>
+            </button>
+            <button class="drum-pad pad-snare" data-drum="snare" data-key="2" data-altkey="w">
+              <span class="dp-key">2 / W</span>
+              <span class="dp-icon">🪘</span>
+              <span class="dp-name">CAJA</span>
+            </button>
+            <button class="drum-pad pad-hihat-closed" data-drum="hihat-closed" data-key="3" data-altkey="e">
+              <span class="dp-key">3 / E</span>
+              <span class="dp-icon">🥢</span>
+              <span class="dp-name">HI-HAT CERRADO</span>
+            </button>
+            <button class="drum-pad pad-hihat-open" data-drum="hihat-open" data-key="4" data-altkey="r">
+              <span class="dp-key">4 / R</span>
+              <span class="dp-icon">🥢</span>
+              <span class="dp-name">HI-HAT ABIERTO</span>
+            </button>
+            <button class="drum-pad pad-clap" data-drum="clap" data-key="5" data-altkey="a">
+              <span class="dp-key">5 / A</span>
+              <span class="dp-icon">👏</span>
+              <span class="dp-name">PALMAS</span>
+            </button>
+            <button class="drum-pad pad-tom-low" data-drum="tom-low" data-key="6" data-altkey="s">
+              <span class="dp-key">6 / S</span>
+              <span class="dp-icon">🪘</span>
+              <span class="dp-name">TOM GRAVE</span>
+            </button>
+            <button class="drum-pad pad-tom-high" data-drum="tom-high" data-key="7" data-altkey="d">
+              <span class="dp-key">7 / D</span>
+              <span class="dp-icon">🪘</span>
+              <span class="dp-name">TOM AGUDO</span>
+            </button>
+            <button class="drum-pad pad-crash" data-drum="crash" data-key="8" data-altkey="f">
+              <span class="dp-key">8 / F</span>
+              <span class="dp-icon">💥</span>
+              <span class="dp-name">PLATILLO CRASH</span>
+            </button>
+            <button class="drum-pad pad-cowbell" data-drum="cowbell" data-key="9" data-altkey="g">
+              <span class="dp-key">9 / G</span>
+              <span class="dp-icon">🔔</span>
+              <span class="dp-name">CENCERRO</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Consola de Efectos y Ajustes -->
+        <div class="synth-console">
+          <div class="synth-top-row">
+            <!-- Selector desplegable alternativo -->
+            <div class="synth-group">
+              <label for="instrumentSelect" class="synth-label">Instrumento</label>
+              <select id="instrumentSelect" class="synth-select">
+                <option value="grand-piano">🎹 Piano de Cola Acústico</option>
+                <option value="flute">🪈 Flauta Dulce</option>
+                <option value="guitar">🎸 Guitarra Acústica</option>
+                <option value="drums">🥁 Batería & Percusión</option>
+                <option value="trumpet">🎺 Trompeta Metal</option>
+                <option value="rhodes">⚡ Piano Eléctrico Rhodes</option>
+                <option value="organ">⛪ Órgano de Tubos</option>
+                <option value="strings">🎻 Cuerdas Sinfónicas</option>
+                <option value="retro">👾 8-Bit Retro Chiptune</option>
+                <option value="musicbox">🔔 Xilófono / Campana</option>
+              </select>
+            </div>
+
+            <!-- Pedal de Sustain -->
+            <div class="synth-group">
+              <span class="synth-label">Pedal</span>
+              <button id="sustainBtn" class="btn-synth-toggle" title="Mantener notas sonando (Barra Espaciadora)">
+                🎚️ Sustain
+              </button>
+            </div>
+
+            <!-- Efectos: Reverb, Chorus, Delay -->
+            <div class="synth-group">
+              <label for="reverbSelect" class="synth-label">Reverberación</label>
+              <select id="reverbSelect" class="synth-select">
+                <option value="hall">Auditorio (Hall)</option>
+                <option value="room">Habitación (Room)</option>
+                <option value="cathedral">Catedral</option>
+                <option value="off">Apagado</option>
+              </select>
+            </div>
+
+            <div class="synth-group">
+              <span class="synth-label">Efectos</span>
+              <div class="fx-buttons">
+                <button id="chorusBtn" class="btn-synth-mini" title="Activar modulación Chorus">Chorus</button>
+                <button id="delayBtn" class="btn-synth-mini" title="Activar eco Delay">Eco</button>
+              </div>
+            </div>
+
+            <!-- Transposición de Octavas -->
+            <div class="synth-group">
+              <span class="synth-label">Transposición</span>
+              <div class="octave-stepper">
+                <button id="btnOctaveDown" class="btn-step">-</button>
+                <span id="octaveDisplay" class="step-val">0</span>
+                <button id="btnOctaveUp" class="btn-step">+</button>
+              </div>
+            </div>
+
+            <!-- Volumen Maestro -->
+            <div class="synth-group">
+              <label for="volumeSlider" class="synth-label">Volumen</label>
+              <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.85" class="synth-slider">
+            </div>
+          </div>
+
+          <!-- Fila de Metrónomo y Grabadora -->
+          <div class="synth-bottom-row">
+            <!-- Metrónomo -->
+            <div class="tool-card metronome-card">
+              <div class="tool-header">
+                <span class="tool-title">⏱️ Metrónomo</span>
+                <div id="metroLed" class="metro-led" title="Pulso"></div>
+              </div>
+              <div class="tool-body">
+                <button id="metroBtn" class="btn-pill btn-accent">▶ Iniciar</button>
+                <button id="btnBpmMinus" class="btn-step" title="Bajar 5 BPM">-</button>
+                <input type="range" id="bpmSlider" min="40" max="240" value="100" class="synth-slider">
+                <button id="btnBpmPlus" class="btn-step" title="Subir 5 BPM">+</button>
+                <span id="bpmVal" class="tool-val">100 BPM</span>
+                <select id="metroBeats" class="synth-select-mini" title="Compás">
+                  <option value="4">4/4</option>
+                  <option value="3">3/4</option>
+                  <option value="2">2/4</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Grabadora -->
+            <div class="tool-card recorder-card">
+              <div class="tool-header">
+                <span class="tool-title">🎙️ Grabadora de Melodías</span>
+                <span id="recStatus" class="rec-status">Listo para grabar</span>
+              </div>
+              <div class="tool-body">
+                <button id="btnRec" class="btn-pill btn-record">🔴 Grabar</button>
+                <div class="saved-recordings-dropdown">
+                  <details class="rec-details">
+                    <summary class="rec-summary">📂 Mis Canciones Guardadas</summary>
+                    <ul id="savedRecordingsList" class="saved-rec-list"></ul>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PANEL MODO CANCIONES (APRENDIZAJE CON TECLAS BRILLANTES) -->
+    <section id="panelSongs" class="mode-panel panel-songs" style="display: none;">
+      <!-- Barra del Reproductor de la Canción Actual -->
+      <div id="songPlayerBar" class="song-player-bar" style="display: none;">
+        <div class="sp-left">
+          <div class="sp-info">
+            <h3 id="currentSongTitle" class="sp-title">Canción</h3>
+            <span id="currentSongArtist" class="sp-artist">Artista</span>
+          </div>
+          <div class="sp-submodes">
+            <button id="btnSongRhythm" class="btn-submode active" title="Las teclas se iluminan al compás del ritmo y tienes que tocarlas a tiempo">
+              ✨ Ritmo en Vivo
+            </button>
+            <button id="btnSongStep" class="btn-submode" title="La tecla se ilumina brillante y espera a que la toques">
+              🎓 Paso a Paso
+            </button>
+            <button id="btnSongWaterfall" class="btn-submode" title="Notas cayendo estilo cascada">
+              🎮 Modo Cascada
+            </button>
+            <button id="btnSongDemo" class="btn-submode" title="Escucha cómo suena">
+              🎧 Demostración
+            </button>
+          </div>
+        </div>
+
+        <div class="sp-center">
+          <div id="songStepHint" class="sp-hint">Toca la tecla brillante para comenzar</div>
+        </div>
+
+        <div class="sp-right">
+          <div class="sp-score-block">
+            <span class="sp-score-label">Puntos:</span>
+            <span id="songScoreVal" class="sp-score-num">0</span>
+            <span id="songComboVal" class="sp-combo">0x</span>
+          </div>
+          <button id="btnSongExit" class="btn-pill btn-del" title="Salir de esta canción">✕ Salir</button>
+        </div>
+      </div>
+
+      <!-- Cuadrícula de Canciones Disponibles -->
+      <div class="songs-gallery-wrap">
+        <div class="gallery-header">
+          <h2 class="gallery-title">🎶 Biblioteca de Canciones Famosas</h2>
+          <p class="gallery-subtitle">Selecciona cualquier canción. Las <strong>teclas se iluminarán</strong> indicándote qué nota y qué tecla pulsar en tu ordenador o tocar con el ratón.</p>
+          <div class="song-filters" id="songCategoryFilters">
+            <button class="filter-chip active" data-cat="all">🌟 Todas las Canciones</button>
+            <button class="filter-chip" data-cat="Principiantes">👶 Para Principiantes</button>
+            <button class="filter-chip" data-cat="Rock">⚡ Rock</button>
+            <button class="filter-chip" data-cat="Pop">🕺 Pop & Disco</button>
+            <button class="filter-chip" data-cat="Videojuegos">🍄 Videojuegos & Cine</button>
+            <button class="filter-chip" data-cat="Clásica">🎼 Clásica</button>
+          </div>
+        </div>
+        <div id="songsList" class="songs-grid"></div>
+      </div>
+    </section>
+
+    <!-- LIENZO DE CASCADA DE NOTAS (SYNTHESIA) -->
+    <div id="waterfallWrap" class="waterfall-wrap" style="display: none;">
+      <canvas id="waterfallCanvas"></canvas>
+    </div>
+
+    <!-- ÁREA DEL PIANO INTERACTIVO -->
+    <div class="piano-stage">
+      <div class="piano-frame">
+        <div class="wood-top-rim">
+          <span class="felt-strip"></span>
+        </div>
+        <div id="pianoKeyboard" class="piano-keyboard mode-normal" aria-label="Teclado de piano">
+          <!-- Teclas inyectadas por JavaScript -->
+        </div>
+        <div class="piano-bottom-lip"></div>
+      </div>
+      <p class="touch-hint">Toca las teclas con los dedos o usa el teclado de tu ordenador (1-0 o letras)</p>
+    </div>
+
+  </main>
+
+  <!-- MODAL DE FINALIZACIÓN DE CANCIÓN -->
+  <div id="songFinishModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-trophy">🏆</div>
+      <h2 class="modal-title">¡Canción Completada!</h2>
+      <h3 id="modalSongTitle" class="modal-song-name">Star Wars</h3>
+      <div id="modalStars" class="modal-stars">⭐⭐⭐</div>
+
+      <div class="modal-stats">
+        <div class="stat-box">
+          <span class="stat-label">Puntuación</span>
+          <span id="modalScore" class="stat-val">1250 pts</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Precisión</span>
+          <span id="modalAccuracy" class="stat-val">98%</span>
+        </div>
+      </div>
+
+      <div class="modal-buttons">
+        <button id="btnModalRetry" class="btn-pill btn-accent">🔄 Repetir Canción</button>
+        <button id="btnModalNext" class="btn-pill btn-primary">🎵 Elegir Otra Canción</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/audio-engine.js"></script>
+  <script src="js/songs-data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
