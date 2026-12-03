@@ -114,7 +114,14 @@ class KingStickman {
         <ellipse cx="36" cy="43" rx="3" ry="2" fill="#ff7675" opacity="0.6" />
         <ellipse cx="64" cy="43" rx="3" ry="2" fill="#ff7675" opacity="0.6" />
 
-        <!-- Corona de Oro con Joyas -->
+        <!-- Corona de Oro con Joyas (o Gorro Navideño del Rey en Adviento) -->
+        ${(window.LeoAdvent && window.LeoAdvent.hasReward('chess_winter_theme')) ? `
+        <g class="king-crown">
+          <path d="M 32 28 Q 50 4 72 22 L 66 29 Z" fill="#e62e4d" stroke="#991b30" stroke-width="2" />
+          <rect x="31" y="26" width="38" height="6" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+          <circle cx="72" cy="22" r="4.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+        </g>
+        ` : `
         <g class="king-crown" transform="translate(0, 0)">
           <!-- Base de la corona -->
           <path d="M 33 28 L 33 22 L 40 26 L 50 18 L 60 26 L 67 22 L 67 28 Z" 
@@ -128,6 +135,7 @@ class KingStickman {
           <circle cx="50" cy="29" r="1.4" fill="#e74c3c" />
           <circle cx="58" cy="29" r="1.2" fill="#ffffff" />
         </g>
+        `}
       </svg>
     `;
   }

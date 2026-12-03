@@ -8,7 +8,10 @@ class ProfileSystem {
   static STORAGE_KEY = 'leoland_chess_profiles_data';
   static ACTIVE_KEY = 'leoland_chess_active_profile_id';
 
-  static AVATARS = ['👑', '🦁', '⚡', '⭐', '🚀', '🦄', '🤖', '🧙‍♂️', '🔥', '🐯', '🦅', '🎯', '🐱', '🐼', '🦊'];
+  static AVATARS = [
+    '👑', '🦁', '⚡', '⭐', '🚀', '🦄', '🤖', '🧙‍♂️', '🔥', '🐯', '🦅', '🎯', '🐱', '🐼', '🦊',
+    ...(window.LeoAdvent && window.LeoAdvent.hasReward('chess_winter_theme') ? ['🎅', '🦌', '⛄', '🎄'] : [])
+  ];
 
   constructor() {
     this.profiles = this.loadAllProfiles();

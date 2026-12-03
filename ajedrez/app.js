@@ -3233,4 +3233,17 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     });
   }
+
+  // Tema Invernal del Calendario de Adviento (Día 12)
+  const btnXmasChess = document.getElementById('btn-xmas-chess');
+  if (window.LeoAdvent && window.LeoAdvent.hasReward('chess_winter_theme')) {
+    document.body.classList.add('theme-xmas');
+    if (btnXmasChess) {
+      btnXmasChess.style.display = '';
+      btnXmasChess.addEventListener('click', () => {
+        const on = document.body.classList.toggle('theme-xmas');
+        btnXmasChess.textContent = on ? '🎄 Navidad: ON' : '🎄 Navidad: OFF';
+      });
+    }
+  }
 });

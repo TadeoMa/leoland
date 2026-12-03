@@ -45,6 +45,36 @@ const FOOD_TYPES = {
       { label: 'Habilidad especial', value: 'Ninguna' }
     ]
   },
+  ...(window.LeoAdvent && window.LeoAdvent.hasReward('sushi_xmas_salmon') ? {
+    xmasSalmon: {
+      id: 'xmasSalmon',
+      name: 'Nigiri de Salmón Navideño',
+      icon: '🎅',
+      shape: 'nigiri',
+      hasFace: true,
+      hasSantaHat: true,
+      speedMultiplier: 1.18,
+      jumpMultiplier: 1.12,
+      spinOnJump: true,
+      canDoubleJump: true,
+      extraLives: 1,
+      canAccelerate: false,
+      canWhirlwind: true,
+      whirlwindCharges: 3,
+      whirlwindDuration: 3.5,
+      whirlwindColor1: '#FF3355',
+      whirlwindColor2: '#2EE67A',
+      whirlwindBannerColor: '#FFD700',
+      bodyColor: '#FFFFFF',
+      topColor: '#FF6B3D',
+      desc: '🎄 ¡Recompensa del Calendario de Adviento! El clásico nigiri de salmón con su gorrito de Navidad, mucho más poderoso.',
+      stats: [
+        { label: 'Velocidad y Salto', value: '+18% velocidad, +12% salto y Doble Salto' },
+        { label: 'Resistencia', value: '+1 Vida extra por intento' },
+        { label: 'Habilidad especial', value: '3 Torbellinos Invernales (tecla D)' }
+      ]
+    }
+  } : {}),
   butterfish: {
     id: 'butterfish',
     name: 'Nigiri de pez mantequilla',
@@ -2151,6 +2181,39 @@ const LEVELS = [
    (no dependen de haber completado ningún nivel de la campaña). Superarlas
    desbloquea un personaje que no forma parte de la progresión normal. */
 const EVENTS = [
+  ...(window.LeoAdvent && window.LeoAdvent.hasReward('sushi_xmas_level') ? [{
+    id: 'xmas_polar_express',
+    name: '🎄 Navidad · Expreso del Polo Norte',
+    baseScrollSpeed: 325,
+    length: 8600,
+    theme: 'snow',
+    goalColor: '#e62e4d',
+    obstacles: [
+      { x: 540, type: 'spike' },
+      { x: 860, type: 'gap', width: 95 },
+      { x: 1220, type: 'enemy' },
+      { x: 1560, type: 'bigspike' },
+      { x: 1920, type: 'spike' },
+      { x: 2240, type: 'gap', width: 105 },
+      { x: 2620, type: 'enemy' },
+      { x: 2700, type: 'enemy' },
+      { x: 3060, type: 'bigspike' },
+      { x: 3420, type: 'spike' },
+      { x: 3760, type: 'gap', width: 100 },
+      { x: 4140, type: 'enemy' },
+      { x: 4500, type: 'bigspike' },
+      { x: 4860, type: 'spike' },
+      { x: 5200, type: 'gap', width: 110 },
+      { x: 5600, type: 'enemy' },
+      { x: 5680, type: 'enemy' },
+      { x: 6050, type: 'bigspike' },
+      { x: 6420, type: 'spike' },
+      { x: 6780, type: 'gap', width: 100 },
+      { x: 7180, type: 'enemy' },
+      { x: 7560, type: 'bigspike' },
+      { x: 7940, type: 'spike' }
+    ]
+  }] : []),
   {
     id: 'event_wasabi',
     name: 'Evento · La ira del wasabi',
@@ -2553,6 +2616,11 @@ class SushiDashGame {
     } catch (e) { /* datos corruptos, se ignoran */ }
 
     let selectedFood = localStorage.getItem('sushi_selected_food') || 'nigiri';
+    if (window.LeoAdvent && window.LeoAdvent.hasReward('sushi_xmas_salmon')) {
+      if (!unlocked.includes('xmasSalmon')) unlocked.push('xmasSalmon');
+    } else {
+      unlocked = unlocked.filter(id => id !== 'xmasSalmon');
+    }
     if (!unlocked.includes(selectedFood) || !FOOD_TYPES[selectedFood]) selectedFood = 'nigiri';
 
     return { unlockedFoods: unlocked, completedLevels, completedEvents, selectedFood };
@@ -5628,6 +5696,36 @@ class SushiDashGame {
     // carita (solo las variantes "S")
     if (food.hasFace) {
       this.drawCuteFace(ctx, size / 2, size * 0.22, size);
+    }
+
+    // Gorrito de Navidad para el Nigiri de Salmón Navideño
+    if (food.hasSantaHat) {
+      ctx.save();
+      // Copa roja del gorrito inclinada con estilo
+      ctx.fillStyle = '#E62E4D';
+      ctx.beginPath();
+      ctx.moveTo(size * 0.16, size * 0.08);
+      ctx.quadraticCurveTo(size * 0.48, -size * 0.34, size * 0.84, size * 0.02);
+      ctx.lineTo(size * 0.78, size * 0.12);
+      ctx.closePath();
+      ctx.fill();
+
+      // Borde blanco esponjoso
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(size * 0.12, size * 0.02, size * 0.68, size * 0.13, size * 0.06);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Pompón blanco en la punta
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(size * 0.85, size * 0.03, size * 0.09, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
     }
   }
 

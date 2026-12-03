@@ -17,6 +17,12 @@
   --font-main: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
 }
 
+body.theme-xmas {
+  --color-board-light: #e6f6ff;
+  --color-board-dark: #3b7ea8;
+  background: radial-gradient(circle at 50% 15%, #12355b 0%, #071426 100%);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

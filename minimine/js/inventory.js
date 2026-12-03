@@ -32,6 +32,19 @@ const Inventory = {
         this.addItem('sword', 1);
         this.addItem('shovel', 1);
         this.addItem('pickaxe', 1);
+        this._syncAdventItems();
+    },
+
+    _syncAdventItems() {
+        const hasXmasSword = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('minimine_cane_wings'));
+        if (hasXmasSword) {
+            const owned = this.slots.some(s => s && s.id === 'xmas_cane_sword') ||
+                          this.houseStorage.some(s => s && s.id === 'xmas_cane_sword');
+            if (!owned) this.addItem('xmas_cane_sword', 1);
+        } else {
+            this.slots = this.slots.filter(s => s && s.id !== 'xmas_cane_sword');
+            this.houseStorage = this.houseStorage.filter(s => s && s.id !== 'xmas_cane_sword');
+        }
     },
 
     addItem(id, count = 1) {
@@ -118,6 +131,9 @@ const Inventory = {
         
         // Keep basic tools always
         const alwaysKeep = ['axe', 'sword', 'shovel', 'pickaxe'];
+        if (window.LeoAdvent && window.LeoAdvent.hasReward('minimine_cane_wings')) {
+            alwaysKeep.push('xmas_cane_sword');
+        }
         
         this.slots = this.slots.filter(item => {
             return alwaysKeep.includes(item.id) || keptIds.has(item.id);
@@ -149,7 +165,9 @@ const Inventory = {
         this.slots = data.slots || [];
         this.hotbar = Array.isArray(data.hotbar) && data.hotbar.length ? data.hotbar.slice(0, 9) : this._defaultHotbar();
         this.selectedSlot = Number.isInteger(data.selectedSlot) ? data.selectedSlot : 0;
-        this.houseStorage = data.houseStorage || [];
+        this.houseStorage = (data.houseStorage || []).filter(Boolean);
+        this.slots = (this.slots || []).filter(Boolean);
+        this._syncAdventItems();
         this._normalizeHotbar();
     },
 };

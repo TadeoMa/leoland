@@ -361,7 +361,57 @@ class ChessPuzzles {
             hint: 'La torre en c8 da mate gracias a la oposición del Rey blanco en e6.'
           }
         ]
-      }
+      },
+      ...(window.LeoAdvent && window.LeoAdvent.hasReward('chess_xmas_puzzles') ? [{
+        level: 6,
+        name: '🎄 Especial Navidad: El Regalo del Rey',
+        icon: '🎁',
+        desc: 'Retos exclusivos del Calendario de Adviento (disponibles hasta el 1 de febrero).',
+        puzzles: [
+          {
+            id: 'xmas-1',
+            title: 'La Estrella Polar',
+            fen: '6k1/5ppp/8/8/8/8/5PPP/4Q1K1 w - - 0 1',
+            turn: 'w',
+            moves: [{ from: 'e1', to: 'e8' }],
+            speech: '🎄 ¡Feliz Navidad! Lleva tu Dama hasta la octava fila para brillar como la Estrella Polar: ¡De8#!',
+            hint: 'Mueve la Dama de e1 a e8 para dar mate del pasillo.'
+          },
+          {
+            id: 'xmas-2',
+            title: 'El Trineo Real',
+            fen: '7k/5Qpp/8/6N1/8/8/6PP/6K1 w - - 0 1',
+            turn: 'w',
+            moves: [{ from: 'f7', to: 'f8' }],
+            speech: '🦌 ¡Tu caballo reno vigila f7! Desliza la Dama a f8 para un jaque mate navideño.',
+            hint: 'Mueve la Dama de f7 a f8 apoyada por el caballo.'
+          },
+          {
+            id: 'xmas-3',
+            title: 'Dos Bastones de Caramelo',
+            fen: '4k3/R7/8/8/8/8/6PP/1R4K1 w - - 0 1',
+            turn: 'w',
+            moves: [{ from: 'b1', to: 'b8' }],
+            speech: '🍬 ¡Tus dos torres trabajan en equipo! Sube la torre de b1 a b8 para cerrar el regalo.',
+            hint: 'Mate de la escalera con Tb8#.'
+          },
+          {
+            id: 'xmas-4',
+            title: 'Campanada de Nochebuena (Mate en 2)',
+            fen: 'r5k1/5ppp/8/8/4Q3/8/5PPP/4R1K1 w - - 0 1',
+            turn: 'w',
+            moves: [
+              { from: 'e4', to: 'e8' },
+              { from: 'e1', to: 'e8' }
+            ],
+            botReplies: [
+              { from: 'a8', to: 'e8' }
+            ],
+            speech: '🔔 ¡Gran final navideño! Entrega tu Dama en e8 y remata con la Torre en e8.',
+            hint: '1. De8+ Txe8 2. Txe8#.'
+          }
+        ]
+      }] : [])
     ];
   }
 
