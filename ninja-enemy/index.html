@@ -1,170 +1,358 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Ninja Enemy</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ninja Enemy — Arcade Beat 'Em Up | LeoLand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Chakra+Petch:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261203a">
 </head>
 <body>
 
-<div id="screen-menu" class="screen active">
-  <div class="card menu-card">
-    <a href="../ninja-party/index.html" class="btn-back-hub" style="display:block;margin:0 0 10px;color:#3B4CCB;font-weight:700;font-size:0.8rem;text-decoration:none;">← Ninja Party</a>
-    <p class="collection-tag">NINJA ENEMY</p>
-    <h1 class="title">🥷 NINJA ENEMY</h1>
-    <p class="subtitle">Un beat 'em up 2.5D al estilo tortugas ninja: avanza por largos callejones en perspectiva combinando katana, estrellas ninja, cuchillas y puños cargados que lanzan a los rivales por los aires, hasta enfrentar a 4 jefes distintos. 10 niveles.</p>
+  <!-- PANTALLA DE INICIO JAPONESA (INTERIOR DE CASA ABIERTA AL JARDÍN, BOSQUE Y MONTAÑA) -->
+  <div id="screen-menu" class="screen active">
+    <!-- Lienzo 16-Bit en vivo: interior de casa japonesa, linterna andon, jardín, fuente de bambú, bosque y montaña -->
+    <canvas id="titleSceneCanvas" class="title-scene-cv" width="688" height="384" aria-hidden="true"></canvas>
+    <div class="title-vignette"></div>
 
-    <div class="character-select">
-      <p class="character-label">Color del ninja</p>
-      <div class="color-swatches">
-        <button class="swatch" data-color="gray" style="background:#54545c" aria-label="Gris"></button>
-        <button class="swatch" data-color="blue" style="background:#243447" aria-label="Azul"></button>
-        <button class="swatch" data-color="pink" style="background:#8a3d63" aria-label="Rosa"></button>
-        <button class="swatch" data-color="purple" style="background:#3d2c63" aria-label="Morado"></button>
+    <!-- Barra superior integrada en las vigas de madera hinoki -->
+    <nav class="top-nav">
+      <div class="nav-links">
+        <a href="../index.html" class="pill-btn">← LeoLand</a>
+        <a href="../ninja-party/index.html" class="pill-btn">🥋 Ninja Party</a>
+      </div>
+      <div class="nav-actions">
+        <div id="menuCoinBoard" class="coin-scoreboard" aria-live="polite" title="Monedas acumuladas">
+          <span class="coin-glyph" aria-hidden="true">🪙</span>
+          <span class="coin-label">MONEDAS</span>
+          <strong id="menuCoinValue">0</strong>
+        </div>
+        <span id="inputDeviceBadge" class="pill-device-badge" title="Dispositivo de control activo">⌨️ Teclado PC</span>
+        <button id="btnInstructions" class="pill-btn" type="button">📜 Controles</button>
+        <button id="btnSettings" class="pill-btn" type="button">⚙️ Ajustes</button>
+        <button id="btnMuteMenu" class="pill-btn" type="button">🔊 Sonido: ON</button>
+      </div>
+    </nav>
+
+    <!-- VISTA 1: PORTADA PANORÁMICA LIMPIA (Casa japonesa, jardín, bosque y montaña sin personajes pegados) -->
+    <div id="titleHeroStage" class="title-hero-stage">
+      <header class="japanese-crest">
+        <div class="crest-top-row">
+          <span class="hanko-seal" aria-hidden="true">忍</span>
+          <span class="arcade-tag">⛩️ MORADA DEL CLAN SHINOBI</span>
+        </div>
+        <h1 class="main-logo">NINJA ENEMY</h1>
+      </header>
+
+      <!-- Pie sobre el tatami en primer plano con accesos a Dojo, Habilidades/Armas y Tienda -->
+      <footer class="tatami-cta-bar">
+        <div class="tatami-btn-row">
+          <button id="btnOpenDojo" class="btn-arcade btn-lacquer" type="button">⛩️ SHINOBIS Y NIVELES</button>
+          <button id="btnOpenArmory" class="btn-arcade btn-secondary" type="button">⚔️ HABILIDADES Y ARMAS</button>
+          <button id="btnOpenShop" class="btn-arcade btn-secondary" type="button">🪙 TIENDA DEL CLAN</button>
+          <button id="btnQuickPlay" class="btn-arcade btn-primary" type="button">▶ JUGAR</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- VISTA 2: SALÓN DEL DOJO (Selección de los 4 Shinobis + Nivel 1 / Nivel 2) -->
+    <div id="dojoPanel" class="menu-container dojo-panel">
+      <div class="dojo-header">
+        <button id="btnBackToTitle" class="pill-btn btn-view-garden" type="button">🏯 ← Paisaje</button>
+        <div class="room-tabs">
+          <button class="pill-btn room-tab active" data-open-panel="dojo" type="button">⛩️ Shinobis y Niveles</button>
+          <button class="pill-btn room-tab" data-open-panel="armory" type="button">⚔️ Habilidades y Armas</button>
+          <button class="pill-btn room-tab" data-open-panel="shop" type="button">🪙 Tienda</button>
+        </div>
+        <span class="dojo-seal-mini" aria-hidden="true">道場</span>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="pill-btn sub-tab active" data-sub-group="dojo" data-sub-target="hero" type="button">🥷 Shinobi</button>
+        <button class="pill-btn sub-tab" data-sub-group="dojo" data-sub-target="level" type="button">🗺️ Misión</button>
+      </div>
+
+      <!-- SELECTOR DE LOS 4 SHINOBIS -->
+      <section class="roster-block" data-sub-group="dojo" data-sub-id="hero">
+        <div class="heroes-grid">
+          <button class="hero-card selected" data-select="azul" type="button">
+            <span class="sprite-status ready">⚡ RELÁMPAGO</span>
+            <canvas class="hero-preview-cv" width="116" height="118" data-hero="azul"></canvas>
+            <span class="hero-title" style="color:#7cc8ff">NINJA KENJI</span>
+            <span class="hero-desc">Fuerte y equilibrado</span>
+          </button>
+
+          <button class="hero-card" data-select="negro" type="button">
+            <span class="sprite-status ready">🔥 LLAMA</span>
+            <canvas class="hero-preview-cv" width="116" height="118" data-hero="negro"></canvas>
+            <span class="hero-title" style="color:#ff756b">NINJA KAITEN</span>
+            <span class="hero-desc">Ágil y veloz · Cinta Roja</span>
+          </button>
+
+          <button class="hero-card" data-select="rosa" type="button">
+            <span class="sprite-status ready">🌸 VENDAVAL</span>
+            <canvas class="hero-preview-cv" width="116" height="118" data-hero="rosa"></canvas>
+            <span class="hero-title" style="color:#ff94c8">NINJA SAKURA</span>
+            <span class="hero-desc">Kunoichi ágil · Coleta rubia</span>
+          </button>
+
+          <button class="hero-card" data-select="morado" type="button">
+            <span class="sprite-status ready">🔮 SOMBRA</span>
+            <canvas class="hero-preview-cv" width="116" height="118" data-hero="morado"></canvas>
+            <span class="hero-title" style="color:#d3a6ff">NINJA MORADA</span>
+            <span class="hero-desc">Kunoichi atlética · Pelo negro</span>
+          </button>
+
+          <button class="hero-card" data-select="kata" type="button">
+            <span class="sprite-status ready">🐾 GARRAS</span>
+            <canvas class="hero-preview-cv" width="116" height="118" data-hero="kata"></canvas>
+            <span class="hero-title" style="color:#f8fafc">NINJA GATO</span>
+            <span class="hero-desc">Gato blanco · Garras letales</span>
+          </button>
+
+          <button class="hero-card" data-select="dino" type="button">
+            <span class="sprite-status ready">🦖 COLETAZO</span>
+            <canvas class="hero-preview-cv" width="116" height="118" data-hero="dino"></canvas>
+            <span class="hero-title" style="color:#7bf179">NINJA DINO</span>
+            <span class="hero-desc">Patada frontal y Coletazo</span>
+          </button>
+
+          <button class="hero-card" data-select="elfo" id="heroCardElfo" type="button" style="display:none">
+            <span class="sprite-status ready">🎄 ADVIENTO</span>
+            <canvas class="hero-preview-cv" width="116" height="118" data-hero="elfo"></canvas>
+            <span class="hero-title" style="color:#6aff9c">NINJA ELFO</span>
+            <span class="hero-desc">Veloz · Bastón Mágico Polar</span>
+          </button>
+        </div>
+
+        <!-- FICHA DE CARACTERÍSTICAS Y HABILIDAD + BOTÓN PARA CONFIRMAR SELECCIÓN -->
+        <div id="heroInfoPanel" class="hero-info-panel" aria-live="polite">
+          <div class="hero-info-copy">
+            <div class="hero-info-top">
+              <strong id="heroInfoName" class="hero-info-name">NINJA KENJI</strong>
+              <span id="heroInfoBadge" class="hero-info-badge">💪 MÁS FUERTE · SIN HABILIDAD ESPECIAL</span>
+            </div>
+            <p id="heroInfoDesc" class="hero-info-desc">Es un pelín más fuerte que los demás en sus golpes. No tiene habilidad especial.</p>
+          </div>
+          <button id="btnConfirmHero" class="btn-arcade btn-confirm-hero" type="button">✓ SELECCIONADO</button>
+        </div>
+      </section>
+
+      <!-- SELECTOR DE NIVEL -->
+      <section class="arsenal-block sub-hidden" data-sub-group="dojo" data-sub-id="level">
+        <div id="levelSelectGrid" class="levels-grid"></div>
+      </section>
+
+      <!-- Resumen de arsenal (oculto: ya se ve en la sala de Habilidades y Armas) -->
+      <section class="arsenal-block" style="display:none">
+        <div id="menuArsenalStrip" class="arsenal-strip"></div>
+      </section>
+
+      <div class="start-row">
+        <button id="btnPlayLevel1" class="btn-arcade btn-lacquer" type="button">⚔️ PARTIR A LA MISIÓN</button>
+        <p id="bestScoreLabel" class="record-note">Nivel 1 listo · Empiezas con Puñetazos y Patadas</p>
       </div>
     </div>
 
-    <div id="levelList" class="level-list"></div>
+    <!-- VISTA 3: SALA DE HABILIDADES ESPECIALES, ARMAS Y EQUIPO (Mismo formato de tarjetas seleccionables) -->
+    <div id="armoryPanel" class="menu-container armory-panel">
+      <div class="dojo-header">
+        <button class="pill-btn btn-view-garden" data-open-panel="title" type="button">🏯 ← Paisaje</button>
+        <div class="room-tabs">
+          <button class="pill-btn room-tab" data-open-panel="dojo" type="button">⛩️ Shinobis y Niveles</button>
+          <button class="pill-btn room-tab active" data-open-panel="armory" type="button">⚔️ Habilidades y Armas</button>
+          <button class="pill-btn room-tab" data-open-panel="shop" type="button">🪙 Tienda</button>
+        </div>
+        <span class="dojo-seal-mini" aria-hidden="true">武具</span>
+      </div>
 
-    <div class="menu-buttons">
-      <button id="btnInstructions" class="btn btn-secondary">Instrucciones</button>
-      <button id="btnSettings" class="btn btn-secondary">Ajustes</button>
-      <button id="btnMuteQuick" class="btn btn-secondary">Sonido: ON</button>
+      <div class="sub-tabs">
+        <button class="pill-btn sub-tab active" data-sub-group="armory" data-sub-target="skills" type="button">✨ Habilidades</button>
+        <button class="pill-btn sub-tab" data-sub-group="armory" data-sub-target="weapons" type="button">🗡️ Armas</button>
+        <button class="pill-btn sub-tab" data-sub-group="armory" data-sub-target="gear" type="button">🐾 Compañeros</button>
+      </div>
+
+      <p id="armoryFeedbackMsg" class="shop-feedback">Pasa el ratón por encima de una mejora o elígela para ver qué hace.</p>
+
+      <section class="arsenal-block" data-sub-group="armory" data-sub-id="skills">
+        <div id="armorySkillsGrid" class="loadout-grid"></div>
+      </section>
+
+      <section class="arsenal-block sub-hidden" data-sub-group="armory" data-sub-id="weapons">
+        <div id="armoryWeaponsGrid" class="loadout-grid"></div>
+      </section>
+
+      <section class="arsenal-block sub-hidden" data-sub-group="armory" data-sub-id="gear">
+        <div id="armoryGearGrid" class="loadout-grid"></div>
+      </section>
     </div>
 
-    <p class="wip-note">10 niveles largos de dificultad creciente y un jefe final. Tu progreso se guarda en este navegador.</p>
-  </div>
-</div>
+    <!-- VISTA 4: TIENDA DEL MERCADER (Solo artículos realmente hechos) -->
+    <div id="shopPanel" class="menu-container shop-panel">
+      <div class="dojo-header">
+        <button class="pill-btn btn-view-garden" data-open-panel="title" type="button">🏯 ← Paisaje</button>
+        <div class="room-tabs">
+          <button class="pill-btn room-tab" data-open-panel="dojo" type="button">⛩️ Shinobis y Niveles</button>
+          <button class="pill-btn room-tab" data-open-panel="armory" type="button">⚔️ Habilidades y Armas</button>
+          <button class="pill-btn room-tab active" data-open-panel="shop" type="button">🪙 Tienda</button>
+        </div>
+        <div class="coin-scoreboard">
+          <span class="coin-glyph" aria-hidden="true">🪙</span>
+          <span class="coin-label">TUS MONEDAS</span>
+          <strong id="shopCoinValue">0</strong>
+        </div>
+      </div>
 
-<div id="screen-game" class="screen">
-  <div class="progress-track">
-    <div id="progressFill" class="progress-fill"></div>
-  </div>
-  <div class="game-hud">
-    <div class="hud-left">
-      <span id="hudLevelName">1</span>
-      <span id="hudHearts">❤️❤️❤️</span>
-    </div>
-    <div class="hud-right">
-      <span id="hudScore">⭐ 0</span>
-      <span id="hudTime">⏱️ 0:00</span>
-      <button id="btnPause" class="btn btn-icon" aria-label="Pausa">⏸</button>
-      <button id="btnMenuFromGame" class="btn btn-icon" aria-label="Menú">✕</button>
-    </div>
-  </div>
-  <div class="canvas-wrap">
-    <canvas id="gameCanvas" width="800" height="480"></canvas>
-    <div id="flashOverlay" class="flash-overlay"></div>
-    <div id="gameToast" class="game-toast"></div>
-
-    <div class="touch-only touch-dpad">
-      <button id="btnTouchUp" class="touch-btn dpad-up" type="button" aria-label="Arriba">▲</button>
-      <button id="btnTouchLeft" class="touch-btn dpad-left" type="button" aria-label="Izquierda">◀</button>
-      <button id="btnTouchRight" class="touch-btn dpad-right" type="button" aria-label="Derecha">▶</button>
-      <button id="btnTouchDown" class="touch-btn dpad-down" type="button" aria-label="Abajo">▼</button>
-    </div>
-    <div class="touch-only touch-actions">
-      <button id="btnTouchKatana" class="touch-btn touch-btn-atk atk-katana" type="button" aria-label="Katana">🗡️</button>
-      <button id="btnTouchShuriken" class="touch-btn touch-btn-atk atk-shuriken" type="button" aria-label="Lanzar shuriken">⭐</button>
-      <button id="btnTouchBlade" class="touch-btn touch-btn-atk atk-blade" type="button" aria-label="Cuchillas ninja">🔪</button>
-      <button id="btnTouchPunch" class="touch-btn touch-btn-atk atk-punch" type="button" aria-label="Puños cargados">👊</button>
+      <p id="shopFeedbackMsg" class="shop-feedback">Pasa el ratón por encima de una mascota para ver qué hace.</p>
+      <div id="shopItemsGrid" class="shop-grid"></div>
     </div>
   </div>
-  <p class="touch-hint">▲▼◀▶ mover · 🗡️ katana · ⭐ shuriken · 🔪 cuchillas · 👊 mantener y soltar = puño que lanza por los aires</p>
-</div>
 
-<div id="screen-pause" class="screen overlay-screen">
-  <div class="card">
-    <h2>PAUSA</h2>
-    <div class="stack-buttons">
-      <button id="btnResume" class="btn btn-primary">Reanudar</button>
-      <button id="btnRestartLevel" class="btn btn-secondary">Reiniciar nivel</button>
-      <button id="btnPauseInstructions" class="btn btn-secondary">Instrucciones</button>
-      <button id="btnPauseMenu" class="btn btn-secondary">Menú</button>
+  <!-- PANTALLA DE JUEGO -->
+  <div id="screen-game" class="screen">
+    <div class="game-header">
+      <div class="gh-left">
+        <span id="hudStageTitle" class="stage-badge">NIVEL 1-1 · BARRIO CARMESÍ</span>
+        <div id="weaponBar" class="weapon-bar" aria-label="Armas desbloqueadas"></div>
+      </div>
+      <div class="gh-right">
+        <div id="hudCoinBoard" class="coin-scoreboard coin-scoreboard-hud" aria-live="polite" title="Monedas totales (+ ganadas en esta partida)">
+          <span class="coin-glyph" aria-hidden="true">🪙</span>
+          <strong id="hudCoinValue">0</strong>
+          <small id="hudCoinGain" class="coin-gain-tag">+0</small>
+        </div>
+        <button id="btnCrtHud" class="icon-btn" type="button" title="Filtro CRT">📺 CRT: OFF</button>
+        <button id="btnSoundHud" class="icon-btn" type="button" title="Sonido">🔊</button>
+        <button id="btnPauseHud" class="icon-btn" type="button" title="Pausa">⏸</button>
+        <button id="btnExitHud" class="icon-btn" type="button" title="Menú">✕</button>
+      </div>
+    </div>
+
+    <div class="canvas-stage">
+      <canvas id="gameCanvas" width="640" height="360" tabindex="0"></canvas>
+      <div id="crtOverlay" class="crt-scanlines"></div>
+
+      <!-- CONTROLES TÁCTILES MÓVIL -->
+      <div class="touch-controls">
+        <div class="dpad-wrap">
+          <button class="dpad-key dpad-u" data-dpad="up" type="button">▲</button>
+          <button class="dpad-key dpad-l" data-dpad="left" type="button">◀</button>
+          <button class="dpad-key dpad-r" data-dpad="right" type="button">▶</button>
+          <button class="dpad-key dpad-d" data-dpad="down" type="button">▼</button>
+        </div>
+        <div class="action-wrap">
+          <button id="touchSpecial" class="act-key act-spec" type="button"><span>✨</span><small>TÉCNICA</small></button>
+          <button id="touchThrow" class="act-key act-thr" type="button"><span>🎯</span><small>PROYECTAR</small></button>
+          <button id="touchJump" class="act-key act-jmp" type="button"><span>⤴️</span><small>SALTO</small></button>
+          <button id="touchKick" class="act-key act-kck" type="button"><span>🦶</span><small>PATADA</small></button>
+          <button id="touchPunch" class="act-key act-pnc" type="button"><span>👊</span><small>PUÑO</small></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leyenda dinámica: Teclado PC o Mando Xbox (se oculta sola en modo táctil) -->
+    <div id="kbFooter" class="controls-footer kb-hints">
+      <span><strong>Flechas / WASD</strong> Mover (doble toque = Correr)</span>
+      <span><strong>Z / J</strong> Golpe / Katana</span>
+      <span><strong>X / K</strong> Patada / Aéreo</span>
+      <span><strong>Espacio</strong> Salto</span>
+      <span><strong>C / L</strong> Lanzar</span>
+      <span><strong>1-2</strong> Cambiar Arma</span>
+    </div>
+
+    <div id="padFooter" class="controls-footer pad-hints">
+      <span><strong>🕹️ Stick / Cruceta</strong> Mover (+ <strong>LT</strong> Correr)</span>
+      <span><b class="xb-btn xb-x">X</b> Golpe / Katana</span>
+      <span><b class="xb-btn xb-y">Y</b> Patada / Aéreo</span>
+      <span><b class="xb-btn xb-a">A</b> Salto</span>
+      <span><b class="xb-btn xb-b">B</b> / <strong>RT</strong> Lanzar</span>
+      <span><strong>RB</strong> Arma</span>
+      <span><strong>Start</strong> Pausa</span>
     </div>
   </div>
-</div>
 
-<div id="screen-levelcomplete" class="screen overlay-screen">
-  <div class="card">
-    <h2>🚪 ¡Nivel superado!</h2>
-    <p id="lcScore" class="lc-stat"></p>
-    <p id="lcTime" class="lc-stat"></p>
-    <p id="lcRecord" class="lc-record" style="display:none;">🏆 ¡Nuevo récord!</p>
-    <div class="stack-buttons">
-      <button id="btnRetryLevel" class="btn btn-secondary">Repetir nivel</button>
-      <button id="btnNextLevel" class="btn btn-primary">Siguiente nivel</button>
+  <!-- MODAL CONTROLES -->
+  <div id="modal-instructions" class="modal-overlay">
+    <div class="modal-box">
+      <h2>📜 MANUAL DE COMBATE (TECLADO · XBOX · TÁCTIL)</h2>
+      <ul class="help-list">
+        <li><strong>Detección Inteligente:</strong> En móviles/tablets aparecen automáticamente los <strong>botones táctiles</strong>; en ordenador se usan las <strong>teclas</strong>, y al pulsar cualquier botón de un <strong>mando Xbox</strong> se activa el modo mando con vibración.</li>
+        <li><strong>Combo + Remate Elemental (<code>Z</code>/<code>J</code> · Xbox <code>X</code> · 👊):</strong> Encadena 3 golpes para desatar el impacto elemental único de tu ninja.</li>
+        <li><strong>Patada y Malabarismo Aéreo (<code>X</code>/<code>K</code> · Xbox <code>Y</code> · 🦶):</strong> Levanta rivales y vuelve a golpearlos en el aire para encadenar combos aéreos.</li>
+        <li><strong>Salto y Correr (<code>Espacio</code> y doble toque · Xbox <code>A</code> y <code>LT</code>):</strong> Salta sobre ataques y corre para embestir.</li>
+        <li><strong>Lanzamiento Arrollador (<code>C</code>/<code>L</code> · Xbox <code>B</code> o <code>RT</code> · 🎯):</strong> Lanza rodando a un rival cercano para derribar como bolos a toda la fila.</li>
+        <li><strong>Armas y Cofres (<code>1–5</code> · Xbox <code>LB</code>/<code>RB</code>):</strong> Abre Cofres de Tesoro para ganar Oro, Pociones y Ramen; en el Nivel 1 peleas a Puños y Patadas y desbloquearás nuevas armas en los siguientes niveles.</li>
+      </ul>
+      <button id="btnCloseInstructions" class="btn-arcade btn-primary" type="button">¡ENTENDIDO!</button>
     </div>
   </div>
-</div>
 
-<div id="screen-gameover" class="screen overlay-screen">
-  <div class="card">
-    <h2>💥 Te han derrotado</h2>
-    <p id="goInfo" class="lc-stat"></p>
-    <div class="stack-buttons">
-      <button id="btnRetryFromOver" class="btn btn-primary">Reintentar nivel</button>
-      <button id="btnOverMenu" class="btn btn-secondary">Menú</button>
+  <!-- MODAL AJUSTES -->
+  <div id="modal-settings" class="modal-overlay">
+    <div class="modal-box modal-sm">
+      <h2>⚙️ AJUSTES</h2>
+      <label class="vol-row">
+        <span>Volumen</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="70">
+      </label>
+      <div class="btn-stack">
+        <button id="btnToggleMuteModal" class="btn-arcade btn-secondary" type="button">🔊 Sonido: ON</button>
+        <button id="btnToggleCrt" class="btn-arcade btn-secondary" type="button">Filtro CRT 16-Bit: OFF</button>
+        <button id="btnCloseSettings" class="btn-arcade btn-primary" type="button">CERRAR</button>
+      </div>
     </div>
   </div>
-</div>
 
-<div id="screen-victory" class="screen overlay-screen">
-  <div class="card">
-    <h2>🥷🏆 ¡NINJA ENEMY completado! 🏆🥷</h2>
-    <p class="lc-stat">Has derrotado al Maestro Sombra y limpiado los 10 niveles.</p>
-    <p id="vicScore" class="lc-stat"></p>
-    <div class="stack-buttons">
-      <button id="btnVictoryMenu" class="btn btn-primary">Volver al menú</button>
+  <!-- MODAL PAUSA -->
+  <div id="modal-pause" class="modal-overlay">
+    <div class="modal-box modal-sm">
+      <h2>⏸ PAUSA</h2>
+      <div class="btn-stack">
+        <button id="btnResume" class="btn-arcade btn-primary" type="button">▶ CONTINUAR</button>
+        <button id="btnRestartPause" class="btn-arcade btn-secondary" type="button">🔄 REINICIAR NIVEL</button>
+        <button id="btnExitPause" class="btn-arcade btn-secondary" type="button">🏠 VOLVER AL MENÚ</button>
+      </div>
     </div>
   </div>
-</div>
 
-<div id="screen-settings" class="screen overlay-screen">
-  <div class="card">
-    <h2>Ajustes</h2>
-    <label class="setting-row">
-      <span>Volumen</span>
-      <input type="range" id="volumeRange" min="0" max="100" value="60">
-    </label>
-    <div class="stack-buttons">
-      <button id="btnToggleSound" class="btn btn-secondary">Sonido: ON</button>
-      <button id="btnToggleVibration" class="btn btn-secondary">Vibración: ON</button>
-      <button id="btnCloseSettings" class="btn btn-primary">Cerrar</button>
+  <!-- MODAL NIVEL SUPERADO -->
+  <div id="modal-complete" class="modal-overlay">
+    <div class="modal-box modal-sm">
+      <h2 id="completeHeading">🏆 ¡NIVEL SUPERADO!</h2>
+      <p id="completeSub" class="modal-sub">Has triunfado y asegurado el botín para el clan.</p>
+      <div id="completeStats" class="stats-panel"></div>
+      <div class="btn-stack">
+        <button id="btnNextLevelComplete" class="btn-arcade btn-lacquer" type="button">⛩️ JUGAR NIVEL 2 · SENDA DE LAS KATANAS</button>
+        <button id="btnReplayComplete" class="btn-arcade btn-primary" type="button">▶ REPETIR NIVEL</button>
+        <button id="btnMenuComplete" class="btn-arcade btn-secondary" type="button">🥷 VOLVER AL DOJO / TIENDA</button>
+      </div>
     </div>
   </div>
-</div>
 
-<div id="screen-instructions" class="screen overlay-screen">
-  <div class="card">
-    <h2>Instrucciones</h2>
-    <ol class="instructions-list">
-      <li>Ninja Enemy es un <strong>beat 'em up 2.5D</strong> al estilo tortugas ninja: avanzas por un callejón largo con scroll, pudiendo moverte también arriba/abajo dentro de esa franja de profundidad. Usa <strong>↑ ↓ ← →</strong> (o A/S para izquierda y abajo).</li>
-      <li><strong>Espacio</strong>: corta con la <strong>katana</strong>, un golpe cuerpo a cuerpo de alcance medio.</li>
-      <li><strong>E</strong>: lanza <strong>estrellas ninja (shurikens)</strong> a distancia (con una breve recarga).</li>
-      <li><strong>T</strong>: usa las <strong>cuchillas ninja</strong>, como la katana pero más cortas y más dañinas, puro cuerpo a cuerpo.</li>
-      <li><strong>W</strong>: <strong>carga los puños</strong> manteniendo pulsado. Al soltar, golpeas al enemigo y lo <strong>lanzas por los aires</strong>; cuanto más tiempo cargues, más lejos vuela.</li>
-      <li><strong>En móvil/táctil:</strong> usa la cruz direccional ▲▼◀▶ para moverte, 🗡️ katana, ⭐ shuriken, 🔪 cuchillas y 👊 mantener pulsado para cargar el puño y soltar para golpear.</li>
-      <li>Elige el <strong>color de tu ninja</strong> (gris, azul, rosa o morado) desde el menú principal.</li>
-      <li>El camino se corta con una <strong>barrera</strong> cada cierto tramo: aparece una oleada de rivales y no puedes avanzar más allá hasta derrotarlos a todos, igual que en los clásicos arcade de ninjas.</li>
-      <li>Corta las <strong>cajas de madera</strong> con la katana o rómpelas con un shuriken para ganar puntos.</li>
-      <li>Recoge las <strong>monedas</strong> caminando sobre ellas.</li>
-      <li>Evita el contacto directo con los enemigos y sus estrellas: si te tocan, pierdes una vida y quedas invencible unos instantes.</li>
-      <li>Si te quedas sin vidas, repites el nivel. Llega al <strong>final del callejón</strong> tras limpiar todas las oleadas para superarlo.</li>
-      <li>Hay <strong>10 niveles largos</strong>. Los niveles 3, 6 y 9 terminan con un jefe propio (Ronin de Acero, Kunoichi Veneno y Titán Blindado) y el nivel 10 con el enfrentamiento final contra el <strong>Maestro Sombra</strong>. Se guarda tu progreso y tu mejor puntuación/tiempo por nivel.</li>
-    </ol>
-    <button id="btnCloseInstructions" class="btn btn-primary">Entendido</button>
+  <!-- MODAL DERROTA -->
+  <div id="modal-gameover" class="modal-overlay">
+    <div class="modal-box modal-sm">
+      <h2>💥 CAÍDO EN COMBATE</h2>
+      <p class="modal-sub">¡Abre Cofres de Tesoro y rompe cajas para conseguir Pociones Carmesí, Ramen y Oro!</p>
+      <div id="gameOverStats" class="stats-panel"></div>
+      <div class="btn-stack">
+        <button id="btnRetryGameOver" class="btn-arcade btn-primary" type="button">🔄 REINTENTAR NIVEL</button>
+        <button id="btnMenuGameOver" class="btn-arcade btn-secondary" type="button">🏠 VOLVER AL MENÚ</button>
+      </div>
+    </div>
   </div>
-</div>
 
-<script src="js/config.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/levels.js"></script>
-<script src="js/physics.js"></script>
-<script src="js/entities.js"></script>
-<script src="js/rendering.js"></script>
-<script src="js/input.js"></script>
-<script src="js/game.js"></script>
+  <script src="../advent.js"></script>
+  <script src="js/config.js?v=20261203b"></script>
+  <script src="js/assets.js?v=20261203b"></script>
+  <script src="js/audio.js?v=20261203b"></script>
+  <script src="js/input.js?v=20261203b"></script>
+  <script src="js/levels.js?v=20261203b"></script>
+  <script src="js/entities.js?v=20261203b"></script>
+  <script src="js/combat.js?v=20261203b"></script>
+  <script src="js/renderer.js?v=20261203b"></script>
+  <script src="js/game.js?v=20261203b"></script>
 </body>
 </html>

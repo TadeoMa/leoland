@@ -49,7 +49,7 @@ const projects = [
   },
   {
     nombre: "Ninja Enemy",
-    imagen: "img/projects/ninja-enemy.svg",
+    imagen: "img/projects/ninja-enemy.png",
     enlace: "ninja-enemy/index.html",
     enable: true
   },

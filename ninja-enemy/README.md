@@ -1,82 +1,112 @@
-# 🥷 Ninja Enemy
+# 🥷 Ninja Enemy — Documento de Diseño y Arquitectura Técnica (16-Bit PNG)
 
-Un beat 'em up **2.5D** al estilo tortugas ninja: un ninja corriente y moliente, con el color que elijas, avanza por **10 callejones largos con scroll**, en perspectiva de banda (puede moverse en profundidad, no solo a los lados). Combina **katana**, **estrellas ninja**, **cuchillas** y **puños cargados** que lanzan a los rivales por los aires para limpiar cada oleada que corta el paso, hasta enfrentarse a **4 jefes distintos** repartidos por la campaña.
+Beat 'em up de acción 2.5D (*belt-scroller*) con **identidad propia** creado para **LeoLand** (`../index.html`) y **Ninja Party** (`../ninja-party/index.html`). Combina un apartado visual **Pixel-Art de 16 bits con *sprites* y escenarios `.png` reales** con una dirección jugable personal inspirada en la progresión, el botín y el combate expresivo de ***Castle Crashers*** y ***Lost Castle 2*** (**desmarcado de cualquier clon de *TMNT***).
 
-## Características
+> **📌 Para continuar el proyecto en otra sesión de IA:** Lee primero este `README.md` para entender la arquitectura, reglas cerradas y pipeline gráfico, y a continuación revisa **[PENDIENTES_Y_MEJORAS.md](PENDIENTES_Y_MEJORAS.md)** donde está detallado el estado exacto actual, las siguientes tareas prioritarias y las mejoras planificadas.
 
-- 10 niveles largos con scroll horizontal (de 46 a 127 celdas de ancho), generados de forma procedural determinista (misma semilla → mismo diseño siempre), cada vez más largos y con más oleadas.
-- Perspectiva **2.5D**: el jugador y los enemigos se mueven libremente en las 8 direcciones dentro de una banda de profundidad, estrecha a propósito (arriba/abajo = más lejos/más cerca); los sprites se escalan según su posición en esa banda y se dibujan ordenados por profundidad, como en los clásicos arcade de ninjas.
-- El camino se corta con **barreras de oleada**: cada tramo, bastante seguidos entre sí, aparecen varios rivales y no se puede avanzar hasta derrotarlos a todos, igual que en un beat 'em up clásico.
-- **Ninja personalizable**: elige el color de tu personaje —gris, azul, rosa o morado— desde el menú principal.
-- Cuatro formas de atacar:
-  - **Katana** (`Espacio`): golpe cuerpo a cuerpo de alcance medio.
-  - **Estrellas ninja** (`E`): proyectil a distancia con recarga breve.
-  - **Cuchillas ninja** (`T`): como la katana pero más cortas y más dañinas, cuerpo a cuerpo puro.
-  - **Puños cargados** (`W`): se cargan manteniendo pulsado y golpean al soltar, **lanzando al enemigo por los aires**; cuanto más se carga, más lejos vuela.
-- 3 tipos de enemigos regulares —matón (ataca si te acercas), perseguidor (te persigue sin descanso) y lanzador (mantiene las distancias y te lanza shurikens)— más **4 jefes distintos**, cada uno con su propio diseño, color, velocidad y ataques: Ronin de Acero (nivel 3), Kunoichi Veneno (nivel 6), Titán Blindado (nivel 9) y, como enfrentamiento final, el Maestro Sombra (nivel 10). Todos alternan fases de acoso y ataques a distancia, con una segunda fase más agresiva a partir de la mitad de su vida.
-- Cajas de madera rompibles (con katana, cuchillas, shuriken o puños) y monedas coleccionables.
-- Fondo con parallax (skyline en dos capas) que se desplaza con la cámara para reforzar la sensación de profundidad.
-- Progreso, mejor puntuación y mejor tiempo por nivel guardados en `localStorage`.
-- Sonido y vibración procedurales (Web Audio API / `navigator.vibrate`), con ajustes de volumen, sonido y vibración.
-- Controles por teclado y por pantalla táctil (soporta ratón y touch por igual).
+---
 
-## Cómo jugar
+## 1. Dirección Visual Elegida (Validada)
 
-- Mover en las 4 direcciones (incluye avanzar/retroceder en la banda de profundidad): `↑` `↓` `←` `→` (también `A`/`S` para izquierda y abajo).
-- Katana (cuerpo a cuerpo, alcance medio): `Espacio`.
-- Estrellas ninja (a distancia, con recarga): `E`.
-- Cuchillas ninja (cuerpo a cuerpo corto, más daño): `T`.
-- Puños cargados (mantener para cargar, soltar para golpear y lanzar por los aires): `W`.
-- En móvil: cruz direccional táctil ▲▼◀▶ para moverte, 🗡️ katana, ⭐ shuriken, 🔪 cuchillas y 👊 mantener pulsado y soltar para el puño cargado.
-- Al cruzar cada tramo puede aparecer una barrera con una oleada de enemigos: derrótalos a todos para que se abra el paso. Llega al final del callejón (o derrota al jefe en los niveles 3, 6, 9 y 10) para superar el nivel. Evita el contacto con los enemigos y sus estrellas: pierdes una vida y quedas invencible unos instantes. Sin vidas, repites el nivel.
+La dirección definitiva del proyecto es **Pixel-Art 16-Bit con *sprites* y escenarios `.png` reales**:
 
-## Requisitos / instalación
+* **Resolución interna del motor `<canvas>`:** `640 × 360` píxeles (relación panorámica `16:9`), escalada al contenedor mediante CSS `image-rendering: pixelated; image-rendering: crisp-edges;`.
+* **Post-procesado retro opcional:** Capa CSS superpuesta de líneas de escaneo (**CRT Scanlines** + viñeteado suave) conmutable desde el menú y durante la partida.
+* **Ordenación de profundidad 2.5D (*Painter's Algorithm*):** Todos los actores del mundo (jugadores, enemigos, cofres, cajas, bocas de incendio, proyectiles y botín) comparten una coordenada `y` de suelo y una altura aérea `z` (para saltos, malabarismos aéreos y rebote de objetos). En cada fotograma se ordenan de menor a mayor `y` antes de pintarse, con su sombra elíptica proyectada siempre en `(x, y)`.
 
-Ninguno: HTML5 + CSS3 + JavaScript vanilla, sin dependencias ni build step. Basta con abrir `index.html` o servir la carpeta como archivos estáticos.
+---
 
-## Estructura de archivos
+## 2. Pipeline Técnico de Arte `.png` (Generación, Croma y Recorte BFS 2D)
 
-```
+### 2.1. Reglas para generar hojas de *sprites* (`spritesheets`)
+1. **Fondo croma uniforme:** Generar siempre los personajes y objetos sobre **verde puro plano (`#00FF00`)**, especificando explícitamente **sin sombras en el suelo, sin líneas de horizonte y sin texto**.
+2. **Disposición en tira horizontal:** Máximo **4 poses bien separadas por imagen** en una sola fila horizontal (`derecha` para héroes, `izquierda` para enemigos) manteniendo proporciones consistentes.
+3. **Estilo gráfico:** Pixel-Art arcade de 16 bits con contorno oscuro definido de `1px`, sombreado rico de 3–4 tonos por material y siluetas limpias.
+
+### 2.2. Procesamiento automático a `.png` RGBA transparente (Cero Halo Verde)
+Los scripts reutilizables `tools/slice_spritesheet.ps1` (para tiras de animación de 4 frames alineadas al pie trasero) y `tools/slice_poses.ps1` (para poses independientes, objetos y jefes) aplican:
+1. **Eliminación de croma y despill antiparasitario:** Elimina `#00FF00` y corrige los artefactos JPEG de borde para evitar cualquier halo verdoso.
+2. **Segmentación por componentes conexas 2D (BFS de 8 vecinos):** Separa cada pose sin fusionar fotogramas aunque un puño extendido o maza comparta columna vertical `X` con otro elemento vecino, reescalando con `InterpolationMode.NearestNeighbor`.
+
+### 2.3. Reglas para escenarios `.png` y ejecución local `file://`
+* Escenarios de `640 × 360` píxeles con ~52% superior arquitectónico y ~48% inferior despejado como calzada transitable 2.5D.
+* **Prohibido usar `ctx.getImageData()` sobre imágenes locales:** Para que el juego funcione abriendo `index.html` directamente mediante `file://` sin errores `SecurityError` (*tainted canvas*), `js/assets.js` realiza recortes y flashes de daño únicamente mediante `drawImage`, `globalCompositeOperation = 'source-atop'` y `ctx.filter`.
+
+---
+
+## 3. Diseño Jugable y Sello Propio del Proyecto
+
+### 3.1. Los 4 Shinobis Elegibles y su Afinidad Elemental
+Cada uno de los **4 protagonistas tiene su propio diseño corporal, rostro, silueta `.png` y remate elemental en el 3.er golpe del combo**:
+1. **Ninja Kenji (`azul` — Chico Fuerte/Equilibrado):** Chaleco y máscara en azul real · Remate ***Relámpago Azul***.
+2. **Ninja Kaiten (`negro` — Chico Ágil/Delgado con Cinta Roja):** Complexión fibrosa, rostro distinto, traje negro sigilo y cinta carmesí · Remate ***Llama Carmesí***.
+3. **Ninja Sakura (`rosa` — Chica Esbelta y Ágil):** Coleta alta rubia dorada y traje shinobi rosa magenta · Remate ***Vendaval Sakura***.
+4. **Kunoichi Morada (`morado` — Chica Atlética y Potente):** Cabello negro azabache corto en puntas y traje morado imperial · Remate ***Cristal Sombra***.
+
+### 3.2. Progresión de Armas por Nivel (Regla Estricta)
+Todos los ninjas **comienzan desarmados** en el Nivel 1 y desbloquean cada arma **únicamente cuando existe y se alcanza su nivel correspondiente** (`isWeaponAvailable()` en `js/game.js` comprueba `Math.min(saveData.unlockedLevel, LEVELS.length) >= weapon.unlockLevel`):
+1. **Nivel 1 — Puñetazos y Patadas** *(Disponible desde el inicio; superar el Nivel 1 NO desbloquea la Katana mientras el Nivel 2 aún no se haya creado).*
+2. **Nivel 2 — Katana** *(Se consigue en el Nivel 2).*
+3. **Nivel 3 — Shuriken** *(Se consigue en el Nivel 3).*
+4. **Nivel 4 — Cuchillas Ninja** *(Se consigue en el Nivel 4).*
+5. **Nivel 5 — Nunchakus** *(Se consigue en el Nivel 5).*
+
+### 3.3. Sistema de Combate, Botín y Controles
+* **Combo + Remate Elemental (`Z` o `J`):** Combo de 3 golpes reproduciendo los fotogramas `.png` reales y liberando una explosión elemental en el 3.er impacto.
+* **Patada y Malabarismo Aéreo (`X` o `K`):** Golpe pesado capaz de elevar rivales ligeros; golpear enemigos mientras están en el aire los mantiene flotando y suma combos `¡AÉREO xN!` al estilo *Castle Crashers*.
+* **Salto y Patada Voladora (`Espacio` + `Z`/`X`)** y **Sprint con doble toque (`→ →` / `← ←`)**.
+* **Lanzamiento Arrollador (`C` o `L`):** Agarra a un enemigo cercano y lo proyecta rodando por el suelo para arrollar como bolos (`¡PLENO!`) a toda la fila de rivales.
+* **Cofres de Tesoro y Botín Saltarín:** Cofres en ruta y cofres que caen del cielo tras superar oleadas; al golpearlos se abren soltando fuentes saltarinas de **Monedas de Oro** (acumuladas en perfil), **Pociones Carmesí** (`+10` Vida + Energía) y **Ramen Caliente** (`+6` Vida).
+* **Restricción expresa de diseño:** **NO incluir nunca ataque especial giratorio tipo «huracán / torbellino»** (descartado expresamente por el usuario).
+
+### 3.4. Regla Obligatoria de Cambio de Pantalla: Zonas, Puertas y Vallas Colisionables
+* **Prohibido pegar escenarios distintos lado a lado con líneas divisorias:** Nunca unir `bg_street.png` y `bg_boss.png` (ni futuros escenarios) en una misma tira continua ni pintar franjas/líneas para tapar costuras.
+* **Estructura por sub-pantallas (`zones[]` en `js/levels.js`):** Cada nivel se compone de una lista ordenada de zonas independientes (`zoneIdx = 0, 1, ...`), cada una con su propio fondo `bgKey`, longitud `length`, oleadas `waves`, objetos `props`, **vallas bloqueadoras (`barriers`)** y **punto de salida (`exitPortal`)**.
+* **Transición siempre mediante Puerta u Objeto de Paso (`exitPortal`):** Al final de una pantalla (p. ej. al final de *Street*), el cambio a la siguiente pantalla (*Boss* u otra zona) se produce **únicamente avanzando hacia delante a través de una puerta abierta** (`gate_closed.png` → `gate_open.png`) u otro acceso equivalente en niveles futuros (arco *torii*, escalera de piedra, puente levadizo, entrada a cueva, etc.). La puerta permanece cerrada y sólida hasta derrotar a los enemigos de la pantalla actual, abriéndose automáticamente con aviso visual (`⛩️ ENTRA A LA PUERTA ➔`) y fundido suave (`world.zoneTransition`).
+* **Bloqueo físico de paso no permitido (`barriers` + `resolveObstacles` en `js/entities.js`):** Alrededor de cada puerta o límite de escenario se colocan objetos colisionables reales (`barrier_fence.png` — vallas de piedra y madera, muros, rocas o barandillas) con caja física 2.5D `(x, y, halfW, halfY)` que **impiden físicamente** tanto al jugador como a los enemigos avanzar o rodear por fuera del camino permitido.
+
+### 3.5. Nivel 1 Actual: *Barrio Nocturno Carmesí* (`2 Zonas`)
+* **Pantalla 1 (`street` — `bg_street.png`):** 3 oleadas con bloqueos de cámara, emboscadas de humo ninja, cajas, barriles explosivos, bocas de incendio, cofres de tesoro y cierre final con **Vallas de Piedra/Madera** (`barrier_fence.png`) + **Portón Japonés** (`gate_closed.png` / `gate_open.png`).
+* **Pantalla 2 (`boss` — `bg_boss.png`):** Se accede cruzando el portón al final de la calle; santuario superior delimitado por vallas donde aguarda el jefe final **👹 General Kiba-Oni** (`boss_idle.png` y `boss_attack.png`) junto a su escolta.
+
+---
+
+## 4. Estructura Real del Proyecto
+
+```text
 ninja-enemy/
-├── index.html         # Pantallas del juego (menú con selector de color, juego, pausa, nivel superado, game over, victoria, ajustes, instrucciones)
-├── styles.css          # Estilos, selector de color, barra de progreso, aviso en pantalla y controles táctiles
-├── js/
-│   ├── config.js         # Constantes, banda de profundidad, paletas del ninja, estado global
-│   ├── audio.js           # Sonido procedural y vibración
-│   ├── levels.js          # Metadatos de los 10 niveles, roster de jefes y generador procedural de callejones y oleadas
-│   ├── physics.js         # Movimiento en 8 direcciones, colisiones, banda de profundidad, cámara y las 4 acciones de ataque
-│   ├── entities.js        # Jugador, enemigos, jefes, shurikens, cajas, partículas, IA y físicas del lanzamiento por los aires
-│   ├── rendering.js       # Dibujo con scroll, parallax, perspectiva de profundidad, colores del ninja y jefes
-│   ├── input.js           # Teclado y controles táctiles
-│   └── game.js            # Pantallas, selector de color, bucle principal, persistencia y flujo de niveles
-└── README.md
+├── index.html                 # Portada japonesa animada, salón del Dojo, HUD, modales y controles adaptativos
+├── styles.css                 # Estética japonesa (hinoki, laca carmesí y oro), escalado pixelado y CRT
+├── README.md                  # Arquitectura técnica, regla de puertas/vallas y guía para sesiones futuras
+├── PENDIENTES_Y_MEJORAS.md    # Estado actual, siguientes prioridades (animaciones, Nivel 2+) y evolución
+├── tools/
+│   ├── slice_spritesheet.ps1  # Limpieza croma #00FF00 + recorte BFS 2D para tiras animadas de 4 frames
+│   └── slice_poses.ps1        # Limpieza croma #00FF00 + recorte BFS 2D para poses sueltas, puertas, vallas y jefes
+├── img/
+│   ├── stages/                # bg_title.png (casa japonesa, jardín, bosque y monte), bg_street, bg_boss, bg_bamboo, bg_forge
+│   ├── heroes/                # 20 archivos PNG: azul_*, negro_*, rosa_*, morado_* (punch_strip, run_strip, kick, katana...)
+│   ├── enemies/               # foot*, kunoichi*, brute*, boss_*, kensei_* (poses y tiras animadas mirando a la izq.)
+│   ├── pets/                  # Tiras PNG animadas de 2 frames: dog_strip, cat_strip, sushi_strip, koala_strip, maki_strip
+│   ├── props/                 # gate_closed.png, gate_open.png, barrier_fence.png, katana_altar*, chest_*, potion, ramen...
+│   └── preview/               # Visor comparativo ver_sprites.html con combo y carrera de 4 frames de los 4 protagonistas
+└── js/
+    ├── config.js              # Constantes 640x360, fichas elementales de los 4 ninjas, armas y SaveManager (con oro)
+    ├── assets.js              # Precarga de los 54 PNGs, recorte de tiras y flash de daño compatible con file://
+    ├── audio.js               # Sintetizador Web Audio API 16-bit (koto/shakuhachi en portada + temas de acción/jefe)
+    ├── input.js               # Detección automática Táctil/Teclado + soporte completo de Mando Xbox con vibración
+    ├── levels.js              # Niveles divididos en zones[] independientes conectadas por exitPortal y barriers[]
+    ├── entities.js            # Físicas 2.5D, colisión sólida contra vallas/puertas, air juggle e IA de Kiba-Oni
+    ├── combat.js              # Combos con remate elemental, apertura de cofres, fuentes de botín y lanzamiento bolo
+    ├── renderer.js            # Pintado 2.5D por zona (sin costuras ni líneas), puertas, vallas, cofres y HUD con Oro
+    └── game.js                # Bucle 60fps, carga de zonas, transición al cruzar puertas, cofres y guardado
 ```
 
-## Paleta
+---
 
-Definida en `styles.css` (`:root`): rojo vincha (`--color-primary`), verde de paso libre (`--color-accent-1`), amarillo moneda (`--color-accent-2`) y morado perseguidor (`--color-accent-3`), sobre fondo blanco/crema en las tarjetas y degradado morado oscuro nocturno en el body. Los cuatro colores del ninja jugable (gris, azul, rosa, morado) están definidos en `config.js` (`NINJA_COLOR_PRESETS`).
+## 5. Notas Técnicas Críticas para Otra IA
 
-## Sonidos
-
-Todos generados con osciladores de Web Audio API (sin archivos externos): katana, cuchillas, puño (carga e impacto), aterrizaje tras salir volando, shuriken, impacto de shuriken, enemigo derrotado, moneda, caja rota, golpe recibido, paso libre, clic de menú, nivel superado, victoria final, game over, y varios propios de los jefes (rugido, ataque, cambio de fase). Silenciables desde el menú o los ajustes; volumen ajustable.
-
-## Almacenamiento local
-
-- `ninjaenemy_unlocked`: número de niveles desbloqueados.
-- `ninjaenemy_best_score_<n>` / `ninjaenemy_best_time_<n>`: mejor puntuación y mejor tiempo por nivel.
-- `ninjaenemy_settings`: sonido, vibración, volumen y color del ninja elegido.
-
-## Sistema de puntuación
-
-- Moneda recogida: **+10**.
-- Caja de madera rota: **+5**.
-- Enemigo regular derrotado (con cualquier ataque): **+30**.
-- Jefe de capítulo o jefe final derrotado: **+300**.
-
-## Niveles y jefes
-
-Cada uno de los 10 niveles se genera con un generador procedural determinista (semilla fija por nivel) que reparte obstáculos, cajas y monedas a lo largo de un callejón con scroll cada vez más largo, dividido en varios tramos con barreras de oleada (de 2 tramos en el nivel 1 hasta 9 en el último). Los niveles 3, 6 y 9 añaden, al final del callejón, la arena de un jefe de capítulo (Ronin de Acero, Kunoichi Veneno y Titán Blindado respectivamente), y el nivel 10 cierra la campaña con el enfrentamiento final contra el Maestro Sombra.
-
-## Versión
-
-3.0.0 — 2026-09-27. Ninja personalizable (4 colores), sistema de combate con cuatro ataques (katana, estrellas, cuchillas y puños cargados que lanzan por los aires) y 4 jefes distintos repartidos en la campaña (capítulos en los niveles 3, 6 y 9, y jefe final en el 10).
+1. **Transiciones entre pantallas SIEMPRE con Puerta/Acceso + Vallas (`zones[]`):** Al crear el Nivel 2, 3, 4, 5+, definir cada sub-escenario como un objeto dentro de `level.zones[]` (`js/levels.js`). Colocar siempre un `exitPortal` al final de cada sub-escenario (puerta, portón, escalinata, entrada de mazmorra, puente, etc.) y rodearlo de `barriers` colisionables (vallas, rocas, muros) que cubran desde `WALK_TOP (210)` hasta `WALK_BOTTOM (344)` para que el personaje nunca pueda salirse ni avanzar por donde no debe. Jamás pegar dos fondos distintos en horizontal ni dibujar líneas divisorias.
+2. **Recorte BFS 2D obligatorio:** Usar siempre `tools/slice_spritesheet.ps1` o `tools/slice_poses.ps1` (nunca proyección 1D por columnas) para evitar que puños o armas solapados en `X` fusionen fotogramas contiguos.
+3. **Orientación nativa de los `.png`:** Todos los héroes (`img/heroes/*`) miran a la **derecha (`+1`)**; todos los enemigos y jefes (`img/enemies/*`) miran a la **izquierda (`-1`)**. Si el generador entrega un enemigo o puerta lateral orientada al revés, invertirla con `RotateNoneFlipX` al exportar.
+4. **Sin `getImageData()`:** Mantener `js/assets.js` libre de lectura de píxeles para no romper la ejecución directa desde `file://`.
+5. **Clave de guardado:** `leoland_ninja_enemy_v1` en `localStorage` (`js/config.js`), que persiste `selectedHero`, `unlockedLevel`, `gold`, `bestScores`, `volume`, `muted` y `crtEnabled`.

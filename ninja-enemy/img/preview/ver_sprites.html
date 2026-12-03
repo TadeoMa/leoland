@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Vista Previa — Los 6 Shinobis Jugables (.PNG)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0d091c;
+      color: #f4f2ff;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; color: #ffe135; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 1020px;
+      width: 100%;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #181230;
+      border: 2px solid #3c2e6b;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    canvas, img {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .stage-pair {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      align-items: flex-end;
+      margin-bottom: 8px;
+    }
+    .mini-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      color: #b8aed8;
+    }
+    .strip-box {
+      margin-top: 6px;
+      background: #110c22;
+      padding: 8px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .strip-box img {
+      height: 82px;
+      width: auto;
+    }
+    .label {
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Los 6 Shinobis de Ninja Enemy — Todos los Movimientos (.PNG)</h1>
+  <div class="grid">
+    <div class="card">
+      <span class="label" style="color:#5cb8ff">1. NINJA KENJI (Relámpago Azul)</span>
+      <div class="stage-pair">
+        <div class="mini-col"><canvas id="cvP0" width="152" height="176"></canvas><span>Combo</span></div>
+        <div class="mini-col"><canvas id="cvR0" width="164" height="176"></canvas><span>Carrera (4f)</span></div>
+        <div class="mini-col"><img src="../heroes/azul_kick.png" alt="Patada Kenji" style="height:128px;width:auto"><span>Patada</span></div>
+        <div class="mini-col"><img src="../heroes/azul_katana.png" alt="Katana Kenji" style="height:142px;width:auto"><span>Katana</span></div>
+      </div>
+      <div class="strip-box"><img id="imgP0" src="../heroes/azul_punch_strip.png" alt="Combo Kenji"></div>
+      <div class="strip-box"><img id="imgR0" src="../heroes/azul_run_strip.png" alt="Carrera Kenji"></div>
+    </div>
+    <div class="card">
+      <span class="label" style="color:#ff5263">2. NINJA KAITEN (Llama Carmesí · Cinta Roja)</span>
+      <div class="stage-pair">
+        <div class="mini-col"><canvas id="cvP1" width="152" height="176"></canvas><span>Combo</span></div>
+        <div class="mini-col"><canvas id="cvR1" width="164" height="176"></canvas><span>Carrera (4f)</span></div>
+        <div class="mini-col"><img src="../heroes/negro_kick.png" alt="Patada Kaiten" style="height:128px;width:auto"><span>Patada</span></div>
+        <div class="mini-col"><img src="../heroes/negro_katana.png" alt="Katana Kaiten" style="height:142px;width:auto"><span>Katana</span></div>
+      </div>
+      <div class="strip-box"><img id="imgP1" src="../heroes/negro_punch_strip.png" alt="Combo Kaiten"></div>
+      <div class="strip-box"><img id="imgR1" src="../heroes/negro_run_strip.png" alt="Carrera Kaiten"></div>
+    </div>
+    <div class="card">
+      <span class="label" style="color:#ff70b5">3. NINJA SAKURA (Vendaval Sakura · Coleta Rubia)</span>
+      <div class="stage-pair">
+        <div class="mini-col"><canvas id="cvP2" width="152" height="176"></canvas><span>Combo</span></div>
+        <div class="mini-col"><canvas id="cvR2" width="164" height="176"></canvas><span>Carrera (4f)</span></div>
+        <div class="mini-col"><img src="../heroes/rosa_kick.png" alt="Patada Sakura" style="height:128px;width:auto"><span>Patada</span></div>
+        <div class="mini-col"><img src="../heroes/rosa_katana.png" alt="Katana Sakura" style="height:142px;width:auto"><span>Katana</span></div>
+      </div>
+      <div class="strip-box"><img id="imgP2" src="../heroes/rosa_punch_strip.png" alt="Combo Sakura"></div>
+      <div class="strip-box"><img id="imgR2" src="../heroes/rosa_run_strip.png" alt="Carrera Sakura"></div>
+    </div>
+    <div class="card">
+      <span class="label" style="color:#c48aff">4. NINJA MORADA (Cristal Sombra · Pelo Azabache)</span>
+      <div class="stage-pair">
+        <div class="mini-col"><canvas id="cvP3" width="152" height="176"></canvas><span>Combo</span></div>
+        <div class="mini-col"><canvas id="cvR3" width="164" height="176"></canvas><span>Carrera (4f)</span></div>
+        <div class="mini-col"><img src="../heroes/morado_kick.png" alt="Patada Morada" style="height:128px;width:auto"><span>Patada</span></div>
+        <div class="mini-col"><img src="../heroes/morado_katana.png" alt="Katana Morada" style="height:142px;width:auto"><span>Katana</span></div>
+      </div>
+      <div class="strip-box"><img id="imgP3" src="../heroes/morado_punch_strip.png" alt="Combo Morada"></div>
+      <div class="strip-box"><img id="imgR3" src="../heroes/morado_run_strip.png" alt="Carrera Morada"></div>
+    </div>
+    <div class="card">
+      <span class="label" style="color:#f8fafc">5. NINJA GATO (Gato Blanco · Traje Negro · Garras Letales)</span>
+      <div class="stage-pair">
+        <div class="mini-col"><canvas id="cvP4" width="164" height="176"></canvas><span>Garras (4f)</span></div>
+        <div class="mini-col"><canvas id="cvR4" width="164" height="176"></canvas><span>Carrera (4f)</span></div>
+        <div class="mini-col"><canvas id="cvK4" width="164" height="176"></canvas><span>Patada (4f)</span></div>
+        <div class="mini-col"><canvas id="cvS4" width="164" height="176"></canvas><span>Katana (4f)</span></div>
+      </div>
+      <div class="strip-box"><img id="imgP4" src="../heroes/kata_punch_strip.png" alt="Garras Ninja Gato"></div>
+      <div class="strip-box"><img id="imgR4" src="../heroes/kata_run_strip.png" alt="Carrera Ninja Gato"></div>
+      <div class="strip-box"><img id="imgK4" src="../heroes/kata_kick_strip.png" alt="Patada Ninja Gato"></div>
+      <div class="strip-box"><img id="imgS4" src="../heroes/kata_katana_strip.png" alt="Katana Ninja Gato"></div>
+    </div>
+    <div class="card">
+      <span class="label" style="color:#7bf179">6. NINJA DINO (Patada Frontal + Coletazo · Máscara Negra)</span>
+      <div class="stage-pair">
+        <div class="mini-col"><canvas id="cvP5" width="164" height="176"></canvas><span>Coletazo (4f)</span></div>
+        <div class="mini-col"><canvas id="cvR5" width="164" height="176"></canvas><span>Carrera (4f)</span></div>
+        <div class="mini-col"><canvas id="cvK5" width="164" height="176"></canvas><span>Patada frontal (4f)</span></div>
+        <div class="mini-col"><canvas id="cvS5" width="164" height="176"></canvas><span>Katana (4f)</span></div>
+      </div>
+      <div class="strip-box"><img id="imgP5" src="../heroes/dino_punch_strip.png" alt="Combo Ninja Dino"></div>
+      <div class="strip-box"><img id="imgR5" src="../heroes/dino_run_strip.png" alt="Carrera Ninja Dino"></div>
+      <div class="strip-box"><img id="imgK5" src="../heroes/dino_kick_strip.png" alt="Patada frontal Ninja Dino"></div>
+      <div class="strip-box"><img id="imgS5" src="../heroes/dino_katana_strip.png" alt="Katana Ninja Dino"></div>
+    </div>
+    <div class="card">
+      <span class="label" style="color:#38bdf8">⚔️ JEFE NIVEL 2 — SHŌGUN RAIDEN-KURO (Fuerza x3)</span>
+      <div class="stage-pair">
+        <div class="mini-col"><img src="../enemies/kensei_idle.png" alt="Shogun Idle" style="height:156px;width:auto"><span>Guardia</span></div>
+        <div class="mini-col"><img src="../enemies/kensei_attack.png" alt="Shogun Ataque" style="height:156px;width:auto"><span>Tajo Doble</span></div>
+      </div>
+      <div class="strip-box"><img src="../enemies/kensei_walk_strip.png" alt="Marcha Shogun"></div>
+    </div>
+  </div>
+
+  <script>
+    const items = [0, 1, 2, 3, 4, 5].map(i => {
+      const cvP = document.getElementById('cvP' + i);
+      const cvR = document.getElementById('cvR' + i);
+      const cvK = document.getElementById('cvK' + i);
+      const cvS = document.getElementById('cvS' + i);
+      const ctxP = cvP.getContext('2d');
+      const ctxR = cvR.getContext('2d');
+      const ctxK = cvK ? cvK.getContext('2d') : null;
+      const ctxS = cvS ? cvS.getContext('2d') : null;
+      ctxP.imageSmoothingEnabled = false;
+      ctxR.imageSmoothingEnabled = false;
+      if (ctxK) ctxK.imageSmoothingEnabled = false;
+      if (ctxS) ctxS.imageSmoothingEnabled = false;
+      return {
+        cvP, cvR, cvK, cvS,
+        imgP: document.getElementById('imgP' + i),
+        imgR: document.getElementById('imgR' + i),
+        imgK: document.getElementById('imgK' + i),
+        imgS: document.getElementById('imgS' + i),
+        ctxP,
+        ctxR,
+        ctxK,
+        ctxS,
+        offset: i * 2
+      };
+    });
+
+    const seq = [0, 0, 0, 1, 2, 2, 3, 0];
+    const moveSeq = [0, 1, 2, 2, 3, 0, 0];
+    let tick = 0;
+
+    function drawStripFrame(ctx, cv, img, frameIdx) {
+      if (!ctx || !cv || !img || !img.complete || !img.naturalWidth) return;
+      const cw = img.naturalWidth / 4;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, frameIdx * cw, 0, cw, img.naturalHeight, 0, 0, cv.width, cv.height);
+    }
+
+    function loop() {
+      tick++;
+      items.forEach(it => {
+        drawStripFrame(it.ctxP, it.cvP, it.imgP, seq[(Math.floor(tick / 8) + it.offset) % seq.length]);
+        drawStripFrame(it.ctxR, it.cvR, it.imgR, (Math.floor(tick / 6) + it.offset) % 4);
+        drawStripFrame(it.ctxK, it.cvK, it.imgK, moveSeq[(Math.floor(tick / 8) + it.offset) % moveSeq.length]);
+        drawStripFrame(it.ctxS, it.cvS, it.imgS, moveSeq[(Math.floor(tick / 8) + it.offset + 2) % moveSeq.length]);
+      });
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
