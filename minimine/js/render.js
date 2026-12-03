@@ -534,6 +534,17 @@ const Renderer = {
         this.ctx.lineTo(this.width, this.height);
         this.ctx.closePath();
         this.ctx.fill();
+
+        // Nieve mágica navideña (Día 9 del Calendario de Adviento)
+        if (window.LeoAdvent && window.LeoAdvent.hasReward('minimine_gift_pack')) {
+            const t = Date.now() * 0.04;
+            this.ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+            for (let i = 0; i < 55; i++) {
+                const sx = ((i * 113 - camera.x * 0.35 + Math.sin(t * 0.03 + i) * 14) % this.width + this.width) % this.width;
+                const sy = (i * 67 + t * (1 + (i % 3) * 0.35)) % this.height;
+                this.ctx.fillRect(sx, sy, (i % 3 === 0) ? 3 : 2, (i % 3 === 0) ? 3 : 2);
+            }
+        }
     },
 
     _renderWorld(camera) {
@@ -618,9 +629,10 @@ const Renderer = {
         this.ctx.fill();
 
         // Wings (behind)
-        if (p.hasWings) {
+        const xmasWings = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('minimine_cane_wings'));
+        if (p.hasWings || xmasWings) {
             const wingOff = Math.sin(Date.now() * 0.008) * 4;
-            const wingSprite = Player.wingSpeed <= -5 ? 'golden_wings' : 'wings';
+            const wingSprite = (p.hasWings && Player.wingSpeed <= -5) ? 'golden_wings' : (xmasWings ? 'golden_wings' : 'wings');
             const ws = Sprites.get(wingSprite);
             if (ws) {
                 this.ctx.drawImage(ws, p.x - 16, p.y + 2 + wingOff, p.width + 32, 32);
@@ -649,6 +661,23 @@ const Renderer = {
                 this.ctx.fillStyle = '#F5CBA7';
                 this.ctx.fillRect(p.x + 5, p.y, p.width - 10, 14);
             }
+        }
+
+        // Gorrito navideño de Papá Noel (Día 9)
+        if (window.LeoAdvent && window.LeoAdvent.hasReward('minimine_gift_pack')) {
+            const cx = p.x + p.width / 2;
+            this.ctx.fillStyle = '#E62E4D';
+            this.ctx.beginPath();
+            this.ctx.moveTo(cx - 9, p.y);
+            this.ctx.lineTo(cx + 2, p.y - 11);
+            this.ctx.lineTo(cx + 9, p.y);
+            this.ctx.closePath();
+            this.ctx.fill();
+            this.ctx.fillStyle = '#FFFFFF';
+            this.ctx.fillRect(cx - 10, p.y - 2, 20, 3);
+            this.ctx.beginPath();
+            this.ctx.arc(cx + 2, p.y - 11, 2.5, 0, Math.PI * 2);
+            this.ctx.fill();
         }
 
         // Tool with swing animation

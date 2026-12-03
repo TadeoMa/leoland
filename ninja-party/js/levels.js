@@ -31,10 +31,23 @@ const LEVEL_META = [
 
 const TOTAL_LEVELS = LEVEL_META.length; // 20
 
+if (window.LeoAdvent && window.LeoAdvent.hasReward('ninjaparty_xmas_boss')) {
+  LEVEL_META.push({
+    name: 'Fortaleza del Shogún de Hielo',
+    world: '🎄 N-1',
+    theme: 'snow',
+    skyTop: '#0E2448',
+    skyBottom: '#4A89C2',
+    groundColor: '#9AB2C4',
+    groundTop: '#FFFFFF',
+    isXmasSpecial: true
+  });
+}
+
 LEVEL_META.forEach((m, idx) => {
-  m.seed = 2000 + idx * 37;
-  m.zone = Math.floor(idx / 4);       // 0..4, una por jefe
-  m.levelInZone = idx % 4;             // 0..3, dificultad dentro de la zona
+  m.seed = m.isXmasSpecial ? 20261225 : (2000 + idx * 37);
+  m.zone = m.isXmasSpecial ? 3 : Math.floor(idx / 4);       // 0..4, una por jefe
+  m.levelInZone = m.isXmasSpecial ? 3 : (idx % 4);          // 0..3, dificultad dentro de la zona
 });
 
 // ---- PRNG determinista (mulberry32) ----

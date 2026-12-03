@@ -104,7 +104,22 @@
   function renderLevelList() {
     const unlocked = store.getUnlocked();
     el.levelList.innerHTML = '';
-    LEVEL_META.forEach((m, i) => {
+
+    // Si está desbloqueado el nivel especial de Navidad (Día 20), mostrarlo arriba del todo
+    if (LEVEL_META.length > TOTAL_LEVELS && LEVEL_META[TOTAL_LEVELS].isXmasSpecial) {
+      const xm = LEVEL_META[TOTAL_LEVELS];
+      const xItem = document.createElement('div');
+      xItem.className = 'level-item';
+      xItem.style.borderColor = '#ffd65a';
+      xItem.innerHTML = `<span class="level-num">${xm.world}</span>
+        <span class="level-ability">${xm.name}</span>
+        <span class="level-best">❄️ Adviento</span>`;
+      xItem.onclick = () => { audioMgr.play('click'); startLevel(TOTAL_LEVELS); };
+      el.levelList.appendChild(xItem);
+    }
+
+    for (let i = 0; i < TOTAL_LEVELS; i++) {
+      const m = LEVEL_META[i];
       const isUnlocked = i < unlocked;
       const item = document.createElement('div');
       item.className = 'level-item' + (isUnlocked ? '' : ' locked');
@@ -114,7 +129,7 @@
         <span class="level-best">${best ? '🥕 ' + best : (isUnlocked ? 'Sin jugar' : '')}</span>`;
       if (isUnlocked) item.onclick = () => { audioMgr.play('click'); startLevel(i); };
       el.levelList.appendChild(item);
-    });
+    }
   }
 
   // ---- Flujo de niveles ----
@@ -124,7 +139,8 @@
     frameCount = 0;
     animFrame = 0;
     score = 0;
-    lives = MAX_LIVES;
+    const hasSantaRabbit = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('ninjaparty_santa_rabbit'));
+    lives = MAX_LIVES + (hasSantaRabbit ? 1 : 0);
     levelStartTime = performance.now();
 
     buildLevel(idx);
@@ -184,14 +200,18 @@
     if (gameState !== 'game') return;
     const idx = currentLevel;
     const timeSec = (performance.now() - levelStartTime) / 1000;
-    const newBestScore = store.setBestScore(idx, score);
-    const newBestTime = store.setBestTime(idx, timeSec);
-    store.setUnlocked(idx + 2);
+    let newBestScore = false;
+    let newBestTime = false;
+    if (idx < TOTAL_LEVELS) {
+      newBestScore = store.setBestScore(idx, score);
+      newBestTime = store.setBestTime(idx, timeSec);
+      store.setUnlocked(idx + 2);
+    }
 
     audioMgr.play('levelcomplete');
     audioMgr.vibrate([40, 30, 40]);
 
-    if (idx >= TOTAL_LEVELS - 1) {
+    if (idx === TOTAL_LEVELS - 1) {
       gameState = 'victory';
       el.vicScore.textContent = `🥕 Zanahorias totales en la última partida: ${score}`;
       showOverlay('victory');

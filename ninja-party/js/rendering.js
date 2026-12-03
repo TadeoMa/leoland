@@ -48,7 +48,8 @@ function drawPlayer(x, y, dir, frame, katanaOut) {
   else { ctx.fillRect(cx - 12, s - 4, 8, 4); ctx.fillRect(cx + 4, s - 4, 8, 4); }
 
   // gi (cuerpo): túnica que se ensancha hacia abajo
-  ctx.fillStyle = COLORS.gi;
+  const xmasRabbit = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('ninjaparty_santa_rabbit'));
+  ctx.fillStyle = xmasRabbit ? '#D92648' : COLORS.gi;
   ctx.beginPath();
   ctx.moveTo(cx - 6, s / 2 - 6);
   ctx.quadraticCurveTo(cx - 13, s / 2 + 6, cx - 11, s - 8);
@@ -56,19 +57,19 @@ function drawPlayer(x, y, dir, frame, katanaOut) {
   ctx.quadraticCurveTo(cx + 13, s / 2 + 6, cx + 6, s / 2 - 6);
   ctx.closePath();
   ctx.fill();
-  ctx.fillStyle = COLORS.giDark;
+  ctx.fillStyle = xmasRabbit ? '#FFFFFF' : COLORS.giDark;
   ctx.beginPath();
   ctx.moveTo(cx - 2, s / 2 - 4); ctx.lineTo(cx - 4, s - 8); ctx.lineTo(cx, s - 8); ctx.lineTo(cx + 1, s / 2 - 4);
   ctx.fill();
 
   // mangas / brazos
-  ctx.fillStyle = COLORS.gi;
+  ctx.fillStyle = xmasRabbit ? '#D92648' : COLORS.gi;
   ctx.beginPath(); ctx.ellipse(cx - 11, s / 2 + 3, 4, 7, 0.5, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = COLORS.rabbitFurShade;
   ctx.beginPath(); ctx.arc(cx - 13, s / 2 + 9, 3, 0, Math.PI * 2); ctx.fill();
 
   // faja
-  ctx.fillStyle = COLORS.sash;
+  ctx.fillStyle = xmasRabbit ? '#FFD65A' : COLORS.sash;
   ctx.fillRect(cx - 10, s / 2 - 1, 20, 4);
   ctx.fillStyle = COLORS.katanaHilt;
   ctx.fillRect(cx - 2, s / 2 - 2, 4, 6);
@@ -108,6 +109,20 @@ function drawPlayer(x, y, dir, frame, katanaOut) {
   ctx.fillStyle = '#fff';
   ctx.beginPath(); ctx.arc(cx + 2.4, s / 2 - 10.5, 0.5, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(cx + 8.4, s / 2 - 10.5, 0.5, 0, Math.PI * 2); ctx.fill();
+
+  // Gorrito de Coneja Noel entre las orejas
+  if (xmasRabbit) {
+    ctx.fillStyle = '#E62E4D';
+    ctx.beginPath();
+    ctx.moveTo(cx - 4, s / 2 - 16);
+    ctx.lineTo(cx + 2, s / 2 - 27);
+    ctx.lineTo(cx + 9, s / 2 - 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(cx - 5, s / 2 - 17, 15, 3);
+    ctx.beginPath(); ctx.arc(cx + 2, s / 2 - 28, 2.5, 0, Math.PI * 2); ctx.fill();
+  }
 
   if (katanaOut) {
     ctx.save();
@@ -797,13 +812,15 @@ function drawCarrot(x, y) {
 
 function drawShuriken(x, y) {
   const rot = frameCount * 0.5;
+  const xmasSnowflake = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('ninjaparty_santa_rabbit'));
   ctx.save();
   ctx.translate(x + 8, y + 8);
   ctx.rotate(rot);
-  ctx.fillStyle = '#FF8F3D';
-  for (let i = 0; i < 4; i++) {
+  ctx.fillStyle = xmasSnowflake ? '#7EEEFF' : '#FF8F3D';
+  const blades = xmasSnowflake ? 6 : 4;
+  for (let i = 0; i < blades; i++) {
     ctx.save();
-    ctx.rotate((Math.PI / 2) * i);
+    ctx.rotate(((Math.PI * 2) / blades) * i);
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.lineTo(9, 2);
@@ -812,7 +829,7 @@ function drawShuriken(x, y) {
     ctx.fill();
     ctx.restore();
   }
-  ctx.fillStyle = '#4FA84A';
+  ctx.fillStyle = xmasSnowflake ? '#FFFFFF' : '#4FA84A';
   ctx.beginPath(); ctx.arc(0, 0, 2.5, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }

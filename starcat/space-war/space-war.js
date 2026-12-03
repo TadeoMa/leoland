@@ -41,7 +41,8 @@ class Player {
         ctx.save();
         
         // Nave principal
-        ctx.fillStyle = '#ff69b4';
+        const xmasShip = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('starcat_santa_ship'));
+        ctx.fillStyle = xmasShip ? '#e62e4d' : '#ff69b4';
         ctx.beginPath();
         ctx.moveTo(this.x + this.width / 2, this.y);
         ctx.lineTo(this.x + this.width, this.y + this.height);
@@ -50,7 +51,7 @@ class Player {
         ctx.fill();
         
         // Brillo
-        ctx.fillStyle = '#ffb6c1';
+        ctx.fillStyle = xmasShip ? '#ffffff' : '#ffb6c1';
         ctx.beginPath();
         ctx.moveTo(this.x + this.width / 2, this.y + 10);
         ctx.lineTo(this.x + this.width - 15, this.y + this.height - 10);
@@ -106,6 +107,22 @@ class Player {
         ctx.lineTo(this.x + this.width - 15, this.y + this.height);
         ctx.fill();
         
+        if (xmasShip) {
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#e62e4d';
+            ctx.beginPath();
+            ctx.moveTo(this.x + this.width / 2 - 11, this.y + 4);
+            ctx.lineTo(this.x + this.width / 2 + 2, this.y - 14);
+            ctx.lineTo(this.x + this.width / 2 + 12, this.y + 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(this.x + this.width / 2 - 12, this.y + 2, 24, 4);
+            ctx.beginPath();
+            ctx.arc(this.x + this.width / 2 + 2, this.y - 14, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
         ctx.restore();
     }
 
@@ -126,7 +143,13 @@ class Player {
     }
 
     shoot() {
-        this.bullets.push(new Bullet(this.x + this.width / 2 - 3, this.y, -10, '#ffd700'));
+        const xmasShip = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('starcat_santa_ship'));
+        if (xmasShip) {
+            this.bullets.push(new Bullet(this.x + this.width / 2 - 12, this.y + 4, -11, '#ff2e55'));
+            this.bullets.push(new Bullet(this.x + this.width / 2 + 6, this.y + 4, -11, '#2ee67a'));
+        } else {
+            this.bullets.push(new Bullet(this.x + this.width / 2 - 3, this.y, -10, '#ffd700'));
+        }
         this.canShoot = false;
         setTimeout(() => this.canShoot = true, this.shootCooldown);
     }
@@ -320,6 +343,7 @@ class Particle {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
+        
         ctx.restore();
     }
 }
@@ -346,16 +370,19 @@ function createStars() {
 
 // Dibujar fondo estrellado
 function drawStars() {
-    stars.forEach(star => {
-        star.y += star.speed;
+    const xmasShip = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('starcat_santa_ship'));
+    stars.forEach((star, i) => {
+        star.y += star.speed * (xmasShip && i % 3 === 0 ? 1.8 : 1);
         if (star.y > canvas.height) {
             star.y = 0;
             star.x = Math.random() * canvas.width;
         }
         
-        ctx.fillStyle = `rgba(255, 255, 255, ${0.3 + star.brightness * 0.7})`;
+        ctx.fillStyle = (xmasShip && i % 4 === 0)
+            ? 'rgba(190, 240, 255, 0.9)'
+            : `rgba(255, 255, 255, ${0.3 + star.brightness * 0.7})`;
         ctx.beginPath();
-        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.arc(star.x, star.y, star.size + (xmasShip && i % 4 === 0 ? 0.8 : 0), 0, Math.PI * 2);
         ctx.fill();
     });
 }

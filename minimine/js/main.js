@@ -33,6 +33,7 @@ const Game = {
         World.generate();
         Player.reset();
         Player.init();
+        if (typeof Player.applyAdventGiftIfReady === 'function') Player.applyAdventGiftIfReady();
         Inventory.init();
         Enemies.init();
         Combat.init();
@@ -252,6 +253,7 @@ const Game = {
         World.generate();
         Player.reset();
         Player.init();
+        if (typeof Player.applyAdventGiftIfReady === 'function') Player.applyAdventGiftIfReady();
         Inventory.init();
         Enemies.init();
         Combat.init();

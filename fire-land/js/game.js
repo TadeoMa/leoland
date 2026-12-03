@@ -191,9 +191,13 @@
     { id: 'wall',    req: 'wall',    name: 'Muro de Fuego',     shortName: 'Muro',      icon: '🛡️', keyNum: 5, desc: 'Columna de llamas defensiva' },
     { id: 'quad',    req: 'quad',    name: 'Disparo Cuádruple', shortName: 'Cuádruple', icon: '💥', keyNum: 6, desc: '4 proyectiles en abanico ancho' },
     { id: 'inferno', req: 'inferno', name: 'Lanzallamas',       shortName: 'Llamas',    icon: '🔥', keyNum: 7, desc: 'Chorro continuo de fuego demoledor' },
+    { id: 'xmas',    req: 'xmas',    name: 'Cañón Polar',       shortName: 'Polar',     icon: '❄️', keyNum: 8, desc: '🎄 Ráfaga triple helada y estrellas doradas' },
   ];
 
   function isGunUnlocked(gunReq, level) {
+    if (gunReq === 'xmas') {
+      return Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('fireland_polar_cannon'));
+    }
     const idx = ABILITIES.findIndex(a => a.key === gunReq);
     return idx > -1 && idx < level;
   }
@@ -314,6 +318,11 @@
       shieldMax: 1,
     };
     if (has('shield')) { game.shieldMax = has('shield2') ? 2 : 1; game.shield = game.shieldMax; }
+    if (window.LeoAdvent && window.LeoAdvent.hasReward('fireland_xmas_level')) {
+      game.shieldMax = Math.max(game.shieldMax, 1);
+      game.shield = Math.max(game.shield, 1);
+      game.xmasDrone = { y: H / 2 - 44, t: 0.4 };
+    }
     if (has('solar')) game.solarReady = true;
   }
 
@@ -337,7 +346,7 @@
 
     // Selección de modo de pistola con teclas 1-7 y Q/E
     if (screens.game.classList.contains('active') && (game.state === 'play' || paused)) {
-      if (['1', '2', '3', '4', '5', '6', '7'].includes(k)) {
+      if (['1', '2', '3', '4', '5', '6', '7', '8'].includes(k)) {
         selectGunSlot(parseInt(k, 10));
       } else if (k === 'q') {
         cycleGunMode(-1);
@@ -570,6 +579,21 @@
         }
       }
     }
+    if (g.xmasDrone) {
+      const dr = g.xmasDrone;
+      dr.y += ((p.y - 48) - dr.y) * Math.min(1, dt * 6);
+      dr.t -= dt;
+      if (dr.t <= 0) {
+        const target = nearestEnemy(PLAYER_X, dr.y);
+        if (target) {
+          const ang = Math.atan2(target.y - dr.y, target.x - PLAYER_X);
+          const bolt = makeBall(PLAYER_X + 12, dr.y, ang, 10, dmgBase() * 0.75, { slow: true });
+          bolt.type = 'xmas';
+          g.projectiles.push(bolt);
+          dr.t = 0.65;
+        } else dr.t = 0.25;
+      }
+    }
 
     // --- núcleo solar (mejorable a recargable / automático) ---
     const repeatable = has('solarcharge') || has('sungod');
@@ -674,6 +698,14 @@
       if (has('beamsweep')) angles = [-0.5, -0.28, -0.1, 0.1, 0.28, 0.5];
       for (const a of angles) g.projectiles.push(makeBeam(px, py, a, d, opts));
       audio.beam();
+    } else if (mode === 'xmas') {
+      const angles = [-0.18, 0, 0.18];
+      for (const a of angles) {
+        const pr = makeBall(px, py, a, 10.5, d * 1.25, { ...opts, slow: true });
+        pr.type = 'xmas';
+        g.projectiles.push(pr);
+      }
+      audio.shoot();
     } else if (mode === 'quad') {
       const angles = [-0.3, -0.1, 0.1, 0.3];
       for (const a of angles) g.projectiles.push(makeBall(px, py, a, 9, d, opts));
@@ -1330,6 +1362,23 @@
         ctx.beginPath(); ctx.arc(PLAYER_X + 10, dr.y, 3, 0, 7); ctx.fill();
       }
     }
+    if (g.xmasDrone) {
+      ctx.fillStyle = '#a86b3e';
+      roundRect(PLAYER_X - 12, g.xmasDrone.y - 8, 24, 16, 5); ctx.fill();
+      ctx.fillStyle = '#ff1744';
+      ctx.beginPath(); ctx.arc(PLAYER_X + 11, g.xmasDrone.y, 3.5, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#ffd65a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(PLAYER_X - 2, g.xmasDrone.y - 8); ctx.lineTo(PLAYER_X - 6, g.xmasDrone.y - 16); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(PLAYER_X + 4, g.xmasDrone.y - 8); ctx.lineTo(PLAYER_X + 8, g.xmasDrone.y - 16); ctx.stroke();
+    }
+    if (g.xmasMission) {
+      ctx.fillStyle = 'rgba(220, 245, 255, 0.8)';
+      for (let s = 0; s < 45; s++) {
+        const sx = ((s * 97 - g.t * 45) % W + W) % W;
+        const sy = (s * 53 + g.t * (35 + (s % 4) * 12)) % GROUND_Y;
+        ctx.fillRect(sx, sy, 2.5, 2.5);
+      }
+    }
 
     // jugador (pistola de fuego)
     drawPlayer();
@@ -1572,6 +1621,15 @@
       ctx.lineTo(pr.x + 4, pr.y);
       ctx.lineTo(pr.x + 10, pr.y + 14);
       ctx.closePath(); ctx.fill();
+    } else if (pr.type === 'xmas') {
+      const grd = ctx.createRadialGradient(pr.x, pr.y, 1, pr.x, pr.y, pr.r + 6);
+      grd.addColorStop(0, '#ffffff');
+      grd.addColorStop(0.5, '#4ae8ff');
+      grd.addColorStop(1, 'rgba(74,232,255,0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r + 6, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffd65a';
+      ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r * 0.55, 0, 7); ctx.fill();
     } else {
       const grd = ctx.createRadialGradient(pr.x, pr.y, 1, pr.x, pr.y, pr.r + 4);
       grd.addColorStop(0, '#fff3c4');
@@ -1588,6 +1646,13 @@
   function drawEnemy(e) {
     ctx.save();
     ctx.translate(e.x, e.y);
+    if (game && game.xmasMission) {
+      ctx.fillStyle = '#e62e4d';
+      ctx.beginPath(); ctx.moveTo(-10, -18); ctx.lineTo(0, -32); ctx.lineTo(10, -18); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-11, -20, 22, 4);
+      ctx.beginPath(); ctx.arc(0, -33, 3, 0, 7); ctx.fill();
+    }
     const flash = e.hitFlash > 0;
     const bodyCol = flash ? '#fff' : (e.slowT > 0 ? '#6d8ea0' : '#90a4ae');
 
@@ -1720,6 +1785,22 @@
   function renderMenu() {
     const progress = store.getProgress();
     el.levelList.innerHTML = '';
+
+    if (window.LeoAdvent && window.LeoAdvent.hasReward('fireland_xmas_level')) {
+      const xItem = document.createElement('button');
+      xItem.className = 'level-item';
+      xItem.style.borderColor = '#ffd65a';
+      xItem.innerHTML =
+        '<span class="level-num">🎄 Navidad</span>' +
+        '<span class="level-ability">Taller Polar + Reno Dron</span>' +
+        '<span class="level-best">Especial Adviento</span>';
+      xItem.addEventListener('click', () => {
+        audio.ensureContext();
+        startLevel(Math.min(TOTAL_LEVELS, Math.max(3, progress)));
+        if (game) game.xmasMission = true;
+      });
+      el.levelList.appendChild(xItem);
+    }
     for (let i = 1; i <= TOTAL_LEVELS; i++) {
       const locked = i > progress;
       const item = document.createElement('button');

@@ -99,10 +99,11 @@ function spawnFood() {
 
 // Dibujar fondo con grid
 function drawBackground() {
+    const blizzard = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('snake_blizzard_level'));
     // Gradiente de fondo
     const gradient = ctx.createLinearGradient(0, 0, CANVAS_SIZE, CANVAS_SIZE);
-    gradient.addColorStop(0, '#0a0a1a');
-    gradient.addColorStop(1, '#1a0a2e');
+    gradient.addColorStop(0, blizzard ? '#06182c' : '#0a0a1a');
+    gradient.addColorStop(1, blizzard ? '#0e365c' : '#1a0a2e');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
     
@@ -119,10 +120,21 @@ function drawBackground() {
         ctx.lineTo(CANVAS_SIZE, i);
         ctx.stroke();
     }
+
+    if (blizzard) {
+        const t = Date.now() * 0.03;
+        ctx.fillStyle = 'rgba(220, 245, 255, 0.72)';
+        for (let i = 0; i < 32; i++) {
+            const sx = (i * 53 + Math.sin(t * 0.04 + i) * 12 + CANVAS_SIZE) % CANVAS_SIZE;
+            const sy = (i * 37 + t * (1 + (i % 3) * 0.4)) % CANVAS_SIZE;
+            ctx.fillRect(sx, sy, 2.5, 2.5);
+        }
+    }
 }
 
-// Dibujar serpiente con efecto neón
+// Dibujar serpiente con efecto neón (o Bastón de Caramelo en Adviento)
 function drawSnake() {
+    const candySkin = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('snake_candy_skin'));
     snake.forEach((segment, index) => {
         const x = segment.x * GRID_SIZE;
         const y = segment.y * GRID_SIZE;
@@ -135,19 +147,25 @@ function drawSnake() {
         
         ctx.save();
         
-        // Sombra/brillo neón
-        ctx.shadowBlur = 20;
-        ctx.shadowColor = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
-        
-        // Cuerpo
-        const gradient = ctx.createRadialGradient(
-            x + size/2, y + size/2, 0,
-            x + size/2, y + size/2, size
-        );
-        gradient.addColorStop(0, `hsl(${hue}, ${saturation}%, ${lightness + 20}%)`);
-        gradient.addColorStop(1, `hsl(${hue}, ${saturation}%, ${lightness}%)`);
-        
-        ctx.fillStyle = gradient;
+        if (candySkin) {
+            const isRed = index % 2 === 0;
+            ctx.shadowBlur = 16;
+            ctx.shadowColor = isRed ? '#ff2a4b' : '#ffffff';
+            ctx.fillStyle = isRed ? '#ff2a4b' : '#f8fbff';
+        } else {
+            // Sombra/brillo neón
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+            
+            // Cuerpo
+            const gradient = ctx.createRadialGradient(
+                x + size/2, y + size/2, 0,
+                x + size/2, y + size/2, size
+            );
+            gradient.addColorStop(0, `hsl(${hue}, ${saturation}%, ${lightness + 20}%)`);
+            gradient.addColorStop(1, `hsl(${hue}, ${saturation}%, ${lightness}%)`);
+            ctx.fillStyle = gradient;
+        }
         ctx.beginPath();
         ctx.roundRect(x + 1, y + 1, size, size, index === 0 ? 8 : 5);
         ctx.fill();
@@ -194,6 +212,21 @@ function drawSnake() {
             ctx.arc(eyeX1, eyeY1, 2, 0, Math.PI * 2);
             ctx.arc(eyeX2, eyeY2, 2, 0, Math.PI * 2);
             ctx.fill();
+
+            if (candySkin) {
+                ctx.fillStyle = '#e62e4d';
+                ctx.beginPath();
+                ctx.moveTo(x + 2, y + 2);
+                ctx.lineTo(x + size / 2, y - 8);
+                ctx.lineTo(x + size - 2, y + 2);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(x + 1, y, size - 2, 3);
+                ctx.beginPath();
+                ctx.arc(x + size / 2, y - 8, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
         }
         
         ctx.restore();
@@ -231,6 +264,20 @@ function drawFood() {
     ctx.fill();
     
     ctx.restore();
+
+    if (window.xmasBonusGift) {
+        const gx = window.xmasBonusGift.x * GRID_SIZE;
+        const gy = window.xmasBonusGift.y * GRID_SIZE;
+        ctx.save();
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = '#ffd65a';
+        ctx.fillStyle = '#ffd65a';
+        ctx.fillRect(gx + 2, gy + 2, GRID_SIZE - 4, GRID_SIZE - 4);
+        ctx.fillStyle = '#e62e4d';
+        ctx.fillRect(gx + 8, gy + 2, 4, GRID_SIZE - 4);
+        ctx.fillRect(gx + 2, gy + 8, GRID_SIZE - 4, 4);
+        ctx.restore();
+    }
 }
 
 // Actualizar partículas
@@ -283,8 +330,26 @@ function moveSnake() {
         }
         
         spawnFood();
+        if (window.LeoAdvent && window.LeoAdvent.hasReward('snake_blizzard_level') && !window.xmasBonusGift && Math.random() < 0.45) {
+            window.xmasBonusGift = {
+                x: Math.floor(Math.random() * (CANVAS_SIZE / GRID_SIZE)),
+                y: Math.floor(Math.random() * (CANVAS_SIZE / GRID_SIZE))
+            };
+        }
     } else {
         snake.pop();
+    }
+
+    if (window.xmasBonusGift && head.x === window.xmasBonusGift.x && head.y === window.xmasBonusGift.y) {
+        score += 30;
+        scoreEl.textContent = score;
+        createParticles(head.x * GRID_SIZE + 10, head.y * GRID_SIZE + 10, 24);
+        window.xmasBonusGift = null;
+        if (gameSpeed < 115) {
+            gameSpeed = Math.min(115, gameSpeed + 8);
+            clearInterval(gameLoop);
+            gameLoop = setInterval(gameUpdate, gameSpeed);
+        }
     }
 }
 

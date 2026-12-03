@@ -147,7 +147,7 @@ function resolveCollisionY() {
             const key = `${tileY},${tx}`;
             if (levelMap[tileY][tx] === 3 && questionBoxes.has(key)) {
                 questionBoxes.delete(key);
-                score += 10;
+                score += (window.LeoAdvent && window.LeoAdvent.hasReward('dino_reindeer_skin')) ? 20 : 10;
                 playSound('coin');
                 particles.push({
                     x: tx * TILE + 8, y: tileY * TILE - 16,

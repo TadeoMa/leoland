@@ -188,8 +188,9 @@ function update() {
     const distance = Math.sqrt(dx * dx + dy * dy);
     
     if (distance > 0) {
-        monster.x += (dx / distance) * monster.speed;
-        monster.y += (dy / distance) * monster.speed;
+        const frozenMult = (monster.freezeUntil && Date.now() < monster.freezeUntil) ? 0.22 : 1;
+        monster.x += (dx / distance) * monster.speed * frozenMult;
+        monster.y += (dy / distance) * monster.speed * frozenMult;
     }
     
     // Comprobar invencibilidad
@@ -224,6 +225,9 @@ function update() {
             cake.collected = true;
             score++;
             lives++;
+            if (window.LeoAdvent && window.LeoAdvent.hasReward('starcat_yeti_mode')) {
+                monster.freezeUntil = Date.now() + 2400;
+            }
             updateUI();
             
             // Crear nueva tarta
@@ -344,6 +348,23 @@ function drawCat(x, y, size, invincible) {
     ctx.moveTo(size / 4, size / 5);
     ctx.lineTo(size / 1.5, size / 4);
     ctx.stroke();
+
+    if (window.LeoAdvent && window.LeoAdvent.hasReward('starcat_yeti_mode')) {
+        // Bufanda y gorrito navideño del gato
+        ctx.fillStyle = '#e62e4d';
+        ctx.fillRect(-size / 2.6, size / 5, size / 1.3, size / 7);
+        ctx.beginPath();
+        ctx.moveTo(-size / 3, -size / 3);
+        ctx.lineTo(0, -size * 0.78);
+        ctx.lineTo(size / 3, -size / 3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-size / 2.8, -size / 3 - 2, size / 1.4, 5);
+        ctx.beginPath();
+        ctx.arc(0, -size * 0.78, 4, 0, Math.PI * 2);
+        ctx.fill();
+    }
     
     ctx.restore();
 }
@@ -351,19 +372,21 @@ function drawCat(x, y, size, invincible) {
 function drawMonster(x, y, size) {
     ctx.save();
     ctx.translate(x, y);
+    const yetiMode = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('starcat_yeti_mode'));
+    const isFrozen = Boolean(monster.freezeUntil && Date.now() < monster.freezeUntil);
     
     // Sombra/aura
-    ctx.shadowColor = '#ff0000';
+    ctx.shadowColor = yetiMode ? '#4ae8ff' : '#ff0000';
     ctx.shadowBlur = 20;
     
     // Cuerpo
-    ctx.fillStyle = '#2d5a2d';
+    ctx.fillStyle = yetiMode ? (isFrozen ? '#7eeeff' : '#dceeff') : '#2d5a2d';
     ctx.beginPath();
     ctx.ellipse(0, 0, size / 2, size / 2.2, 0, 0, Math.PI * 2);
     ctx.fill();
     
     // Manchas
-    ctx.fillStyle = '#1a3d1a';
+    ctx.fillStyle = yetiMode ? '#9ec9eb' : '#1a3d1a';
     ctx.beginPath();
     ctx.arc(-size / 5, -size / 6, size / 8, 0, Math.PI * 2);
     ctx.fill();
@@ -432,13 +455,14 @@ function drawMonster(x, y, size) {
 function drawCake(x, y, size) {
     ctx.save();
     ctx.translate(x, y);
+    const yetiMode = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('starcat_yeti_mode'));
     
     // Brillo
-    ctx.shadowColor = '#ffcc00';
+    ctx.shadowColor = yetiMode ? '#4ae8ff' : '#ffcc00';
     ctx.shadowBlur = 15;
     
-    // Base de la tarta
-    ctx.fillStyle = '#d2691e';
+    // Base de la tarta / Roscón navideño
+    ctx.fillStyle = yetiMode ? '#e09f3e' : '#d2691e';
     ctx.beginPath();
     ctx.ellipse(0, size / 6, size / 2, size / 4, 0, 0, Math.PI * 2);
     ctx.fill();

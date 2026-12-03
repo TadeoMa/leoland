@@ -98,8 +98,9 @@ const Player = {
 
         // Jump / fly
         if (Input.isJump()) {
-            if (this.hasWings) {
-                this.vy = this.wingSpeed;
+            const xmasWings = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('minimine_cane_wings'));
+            if (this.hasWings || xmasWings) {
+                this.vy = this.hasWings ? this.wingSpeed : -4.6;
                 AudioManager.play('SFX_JUMP');
             } else if (this.onGround) {
                 this.vy = CONFIG.PLAYER.JUMP_FORCE;
@@ -370,7 +371,18 @@ const Player = {
             diamonds: this.diamonds,
             emeralds: this.emeralds,
             materials: this.materials,
+            xmasPackClaimed: Boolean(this.xmasPackClaimed),
         };
+    },
+
+    applyAdventGiftIfReady() {
+        if (window.LeoAdvent && window.LeoAdvent.hasReward('minimine_gift_pack') && !window.LeoAdvent.isGrantApplied('minimine_gift_pack')) {
+            this.money = (this.money || 0) + 500;
+            this.diamonds = (this.diamonds || 0) + 15;
+            this.emeralds = (this.emeralds || 0) + 8;
+            this.xmasPackClaimed = true;
+            window.LeoAdvent.markGrantApplied('minimine_gift_pack');
+        }
     },
 
     fromSaveData(data) {
@@ -379,5 +391,6 @@ const Player = {
         this.dead = false;
         this.vx = 0;
         this.vy = 0;
+        this.applyAdventGiftIfReady();
     },
 };

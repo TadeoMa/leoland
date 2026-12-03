@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Operación Polo Norte 🛷 | LeoLand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="icon" href="../img/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pantalla de bloqueo / fin de temporada (1 de febrero) -->
+  <div id="gate-screen" class="gate-screen" hidden>
+    <div class="gate-card">
+      <div class="gate-icon" id="gate-icon">❄️</div>
+      <h1 id="gate-title">Evento Finalizado</h1>
+      <p id="gate-msg"></p>
+      <a href="../index.html" class="arcade-btn arcade-btn--gold">🚀 Volver a LeoLand</a>
+    </div>
+  </div>
+
+  <!-- Contenedor principal del juego -->
+  <div id="app" class="game-shell" hidden>
+    <header class="top-bar">
+      <a href="../index.html" class="back-link">◀ LeoLand</a>
+      <h1 class="game-logo">🛷 OPERACIÓN POLO NORTE</h1>
+      <button type="button" id="btn-sound" class="icon-btn" title="Sonido">🔊</button>
+    </header>
+
+    <div class="stage-wrap">
+      <canvas id="game-canvas" width="800" height="480"></canvas>
+
+      <!-- Menú Principal -->
+      <div id="menu-overlay" class="overlay">
+        <div class="panel">
+          <div class="seasonal-pill">🎄 JUEGO EXCLUSIVO · HASTA EL 31 DE ENERO</div>
+          <h2 class="panel-title">¡Reparto Galáctico de Navidad!</h2>
+          <p class="panel-desc">
+            Pilota el Trineo-Cohete de Leo, lanza regalos en las chimeneas iluminadas y destruye meteoritos de hielo y drones Grinch.
+          </p>
+
+          <div class="sleigh-selector" id="sleigh-selector">
+            <button type="button" class="sleigh-btn active" data-sleigh="classic">🛷 Trineo Cohete</button>
+            <button type="button" class="sleigh-btn" data-sleigh="golden" id="btn-golden-sleigh" hidden>🌟 Trineo Dorado (Día 24)</button>
+          </div>
+
+          <div class="levels-row" id="levels-row"></div>
+
+          <div class="controls-hint">
+            <span>🕹️ Flechas / WASD: Volar</span>
+            <span>🎁 Espacio / Z: Soltar regalo</span>
+            <span>❄️ X / Enter: Láser polar</span>
+          </div>
+          <p class="best-score-line" id="best-score-line">🏆 Récord: 0 pts</p>
+        </div>
+      </div>
+
+      <!-- Pantalla Fin de Nivel / Game Over -->
+      <div id="result-overlay" class="overlay" hidden>
+        <div class="panel">
+          <div class="result-icon" id="result-icon">🎉</div>
+          <h2 class="panel-title" id="result-title">¡Nivel Completado!</h2>
+          <p class="panel-desc" id="result-desc"></p>
+          <div class="result-actions">
+            <button type="button" class="arcade-btn arcade-btn--green" id="btn-next">▶ Siguiente</button>
+            <button type="button" class="arcade-btn arcade-btn--gold" id="btn-retry">🔄 Reintentar</button>
+            <button type="button" class="arcade-btn" id="btn-menu">🏠 Niveles</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles táctiles para móvil / tablet -->
+    <div class="touch-controls" id="touch-controls">
+      <div class="dpad">
+        <button type="button" class="t-btn" data-dir="up">▲</button>
+        <div class="dpad-mid">
+          <button type="button" class="t-btn" data-dir="left">◀</button>
+          <button type="button" class="t-btn" data-dir="right">▶</button>
+        </div>
+        <button type="button" class="t-btn" data-dir="down">▼</button>
+      </div>
+      <div class="action-pad">
+        <button type="button" class="t-btn t-btn--gift" id="t-gift">🎁 REGALO</button>
+        <button type="button" class="t-btn t-btn--laser" id="t-laser">❄️ LÁSER</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../advent.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

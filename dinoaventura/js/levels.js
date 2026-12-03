@@ -13,6 +13,9 @@ const LEVELS = [
     { name: 'Noche Helada', world: '4-2', width: 190, skyTop: '#1A237E', skyBottom: '#3F51B5', groundColor: '#B0BEC5', groundTop: '#ECEFF1', theme: 'ice' },
     { name: 'Volcán Ardiente', world: '5-1', width: 200, skyTop: '#B71C1C', skyBottom: '#E53935', groundColor: '#4E342E', groundTop: '#FF6F00', theme: 'lava' },
     { name: 'Castillo Final', world: '5-2', width: 220, skyTop: '#212121', skyBottom: '#424242', groundColor: '#555', groundTop: '#888', theme: 'castle' },
+    ...(window.LeoAdvent && window.LeoAdvent.hasReward('dino_xmas_level') ? [
+        { name: 'Polo Norte', world: '🎄 N-1', width: 195, skyTop: '#0B1D48', skyBottom: '#2B5B9E', groundColor: '#90CAF9', groundTop: '#FFFFFF', theme: 'ice', isXmasBonus: true }
+    ] : [])
 ];
 
 // ---- Mapa del nivel (tilemap) ----
@@ -106,7 +109,18 @@ function buildLevel(levelIdx) {
         case 7: buildLevel7(); break;
         case 8: buildLevel8(); break;
         case 9: buildLevel9(); break;
+        case 10: buildLevelXmas(); break;
     }
+}
+
+function buildLevelXmas() {
+    addGaps([[36,37],[74,76],[116,118],[152,154]]);
+    addQuestionBlocks([12,18,24,44,50,64,84,90,104,126,134,162,170]);
+    addBricks([[16,9],[17,9],[19,9],[42,8],[43,8],[45,8],[82,8],[83,8],[85,8],[124,8],[125,8],[127,8]]);
+    addPlatforms([[30,10,4],[68,9,5],[108,8,5],[146,9,5]]);
+    addStairs(176, 8);
+    addPipes([{x:26,height:2},{x:58,height:3},{x:98,height:2},{x:138,height:3}]);
+    addFlag(186);
 }
 
 function buildLevel0() { addGaps([[68,69],[86,87],[152,153]]); addQuestionBlocks([16,21,22,23,78,94,106,109,112,129,170]); addBricks([[20,9],[24,9],[77,9],[79,9],[80,9],[91,5],[92,5],[93,5],[94,5],[95,5],[96,5],[97,5],[98,5],[100,9],[101,9],[102,9],[118,9],[119,9],[120,9],[128,9],[130,9],[129,5],[140,9],[141,9],[142,9],[143,9]]); addStairs(190, 8); addPipes([{x:28,height:2},{x:38,height:3},{x:46,height:4},{x:57,height:2},{x:115,height:2},{x:160,height:3},{x:175,height:2}]); addFlag(200); }

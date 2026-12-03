@@ -172,6 +172,14 @@ const CONFIG = {
             description: 'Alas mejoradas. Vuelo más rápido.',
             wingSpeed: -5,
         },
+        xmas_cane_sword: {
+            name: 'Espada Bastón de Caramelo',
+            icon: '🍬⚔️',
+            damage: 8,
+            type: 'weapon',
+            speed: 210,
+            description: '🎄 Arma navideña irrompible. Daño: 8',
+        },
     },
 
     // =====================

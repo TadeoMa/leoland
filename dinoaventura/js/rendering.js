@@ -48,13 +48,40 @@ function drawDino(x, y, dir, frame, tongueOut) {
     ctx.beginPath();
     ctx.arc(s / 2 + 10, s / 2 - 14, 2.5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#E65100';
-    for (let i = 0; i < 3; i++) {
+    const xmasDino = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('dino_reindeer_skin'));
+    if (xmasDino) {
+        // Nariz roja brillante de Rodolfo y cuernos de reno + gorrito
+        ctx.fillStyle = '#FF1744';
         ctx.beginPath();
-        ctx.moveTo(s / 2 + 1 + i * 5, s / 2 - 16);
-        ctx.lineTo(s / 2 + 4 + i * 5, s / 2 - 22);
-        ctx.lineTo(s / 2 + 7 + i * 5, s / 2 - 16);
+        ctx.arc(s / 2 + 19, s / 2 - 11, 3, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = '#8D5524';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(s / 2 + 5, s / 2 - 17); ctx.lineTo(s / 2 + 2, s / 2 - 26);
+        ctx.moveTo(s / 2 + 11, s / 2 - 17); ctx.lineTo(s / 2 + 14, s / 2 - 26);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#E62E4D';
+        ctx.beginPath();
+        ctx.moveTo(s / 2 + 1, s / 2 - 17);
+        ctx.lineTo(s / 2 + 8, s / 2 - 26);
+        ctx.lineTo(s / 2 + 14, s / 2 - 17);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(s / 2 + 8, s / 2 - 26, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+    } else {
+        ctx.fillStyle = '#E65100';
+        for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.moveTo(s / 2 + 1 + i * 5, s / 2 - 16);
+            ctx.lineTo(s / 2 + 4 + i * 5, s / 2 - 22);
+            ctx.lineTo(s / 2 + 7 + i * 5, s / 2 - 16);
+            ctx.fill();
+        }
     }
     if (tongueOut) {
         ctx.fillStyle = '#E53935';
@@ -167,6 +194,19 @@ function drawBrickTile(x, y) {
 
 function drawQuestionTile(x, y, key) {
     const active = questionBoxes.has(key);
+    const xmasGift = Boolean(window.LeoAdvent && window.LeoAdvent.hasReward('dino_reindeer_skin'));
+    if (xmasGift && active) {
+        ctx.fillStyle = '#E62E4D';
+        ctx.fillRect(x, y, TILE, TILE);
+        ctx.fillStyle = '#FFD65A';
+        ctx.fillRect(x + TILE / 2 - 3, y, 6, TILE);
+        ctx.fillRect(x, y + TILE / 2 - 3, TILE, 6);
+        ctx.strokeStyle = '#FFD65A';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + 1, y + 1, TILE - 2, TILE - 2);
+        ctx.lineWidth = 1;
+        return;
+    }
     ctx.fillStyle = active ? COLORS.question : '#888';
     ctx.fillRect(x, y, TILE, TILE);
     ctx.strokeStyle = active ? '#FF8F00' : '#555';

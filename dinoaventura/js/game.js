@@ -63,7 +63,7 @@ function showLevelSelect() {
     const grid = document.getElementById('levelGrid');
     grid.innerHTML = '';
     LEVELS.forEach((lvl, i) => {
-        const selectable = DEBUG || i < unlockedLevels;
+        const selectable = DEBUG || lvl.isXmasBonus || i < unlockedLevels;
         const btn = document.createElement('button');
         btn.id = `lvlbtn-${i}`;
         btn.className = 'level-btn' + (selectable ? ' unlocked' : ' locked');
@@ -81,10 +81,10 @@ function showLevelSelect() {
 }
 
 function refreshLevelSelectCursor() {
-    LEVELS.forEach((_, i) => {
+    LEVELS.forEach((lvl, i) => {
         const btn = document.getElementById(`lvlbtn-${i}`);
         if (!btn) return;
-        const selectable = DEBUG || i < unlockedLevels;
+        const selectable = DEBUG || lvl.isXmasBonus || i < unlockedLevels;
         btn.className = 'level-btn' + (selectable ? ' unlocked' : ' locked');
         if (i === levelSelectCursor) btn.className += ' current';
     });

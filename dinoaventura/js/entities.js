@@ -175,9 +175,11 @@ function checkWin() {
     const tx = Math.floor((dino.x + dino.w / 2) / TILE);
     for (let y = 5; y <= 12; y++) {
         if (tx >= 0 && tx < LEVEL_WIDTH && levelMap[y][tx] === 6) {
-            if (currentLevel === 9) {
+            if (currentLevel === 9 || (LEVELS[currentLevel] && LEVELS[currentLevel].isXmasBonus)) {
                 gameState = 'win';
-                document.getElementById('winScore').textContent = `Monedas: ${score} | Nivel Final completado`;
+                document.getElementById('winScore').textContent = LEVELS[currentLevel].isXmasBonus
+                    ? `🎄 ¡Polo Norte superado! Monedas: ${score}`
+                    : `Monedas: ${score} | Nivel Final completado`;
                 document.getElementById('winScreen').style.display = 'block';
             } else {
                 currentLevel++;
