@@ -66,21 +66,11 @@
     <span class="edge-plus edge-plus--bottom" aria-hidden="true">+</span>
     <span class="edge-plus edge-plus--left" aria-hidden="true">+</span>
     <span class="edge-plus edge-plus--right" aria-hidden="true">+</span>
-    <!-- <h2 class="section-title">¿Quién soy yo?</h2> -->
     <h2 class="section-title">¡Bienvenido a LeoLand!</h2>
     <div class="about-content">
-      <div class="about-avatar">
-        <!-- <img src="img/avatarv2.png" alt="Leo" width="120" height="160" /> -->
-        <!-- <img src="img/avatarv3.png" alt="Leo" width="120" height="160" />
-        <img src="img/avatarv4.png" alt="Leo" width="136" height="134" /> -->
+      <div class="about-avatar" id="leo-avatar-box">
         <img src="img/avatarv5.png" alt="Leo" width="111" height="110" />
       </div>
-      <!-- <div class="about-bubble">
-        ¡Hola! Soy Leo.<br />
-        Me gusta la programación,<br />
-        los videojuegos y explorar el espacio.<br />
-        ¡Vamos a jugar juntos!
-      </div> -->
       <div class="about-bubble">
         ¡Hola! Soy Leo.<br />
         Me gusta la programación,<br />
@@ -88,6 +78,20 @@
         ¡Vamos a jugar juntos!
       </div>
     </div>
+  </section>
+
+  <!-- CALENDARIO DE ADVIENTO (Se oculta y borra automáticamente el 1 de febrero) -->
+  <section id="adviento" class="section-box advent-section" hidden>
+    <div class="advent-lights" id="advent-lights" aria-hidden="true"></div>
+    <div class="advent-header">
+      <h2 class="section-title advent-title">🎄 Calendario de Adviento</h2>
+      <span class="advent-progress-pill" id="advent-progress">🎁 0 / 24</span>
+    </div>
+    <p class="advent-subtitle" id="advent-subtitle">
+      ¡Abre una sorpresa cada día de diciembre! Recompensas, niveles navideños y un juego secreto. Todo desaparece el 1 de febrero.
+    </p>
+    <div class="advent-toast" id="advent-toast" hidden></div>
+    <div class="advent-grid" id="advent-grid"></div>
   </section>
 
   <!-- MIS PROYECTOS -->
@@ -113,6 +117,23 @@
   <p>&copy; 2026 LeoLand &mdash; Hecho con 💜 por Leo</p>
 </footer>
 
+<!-- MODAL SORPRESA DE ADVIENTO -->
+<div class="advent-modal-backdrop" id="advent-modal" hidden>
+  <div class="advent-modal-box" role="dialog" aria-modal="true" aria-labelledby="advent-modal-title">
+    <button type="button" class="advent-modal-close" id="advent-modal-close" aria-label="Cerrar">✕</button>
+    <div class="advent-modal-day" id="advent-modal-day">DÍA 1</div>
+    <div class="advent-modal-icon" id="advent-modal-icon">🎁</div>
+    <div class="advent-modal-game" id="advent-modal-game">LEOLAND</div>
+    <h3 class="advent-modal-title" id="advent-modal-title">¡Sorpresa!</h3>
+    <p class="advent-modal-desc" id="advent-modal-desc"></p>
+    <div class="advent-modal-actions">
+      <a href="#" class="advent-btn advent-btn--play" id="advent-modal-play" target="_blank" rel="noopener">🎮 ¡Jugar ahora!</a>
+      <button type="button" class="advent-btn advent-btn--ok" id="advent-modal-ok">¡Genial!</button>
+    </div>
+  </div>
+</div>
+
+<script src="advent.js"></script>
 <script src="projects.js"></script>
 <script src="main.js"></script>
 
