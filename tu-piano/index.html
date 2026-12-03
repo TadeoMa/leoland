@@ -43,6 +43,11 @@
         <span class="tab-icon">⭐</span>
         <span class="tab-text">Aprender Canciones</span>
       </button>
+      <button class="mode-tab-btn" data-mode="recordings" id="tabRecordingsBtn" title="Listado de tus grabaciones guardadas para reproducirlas o practicarlas">
+        <span class="tab-icon">🎙️</span>
+        <span class="tab-text">Mis Grabaciones</span>
+        <span id="tabRecBadge" class="tab-rec-badge">0</span>
+      </button>
     </nav>
 
     <div class="header-right">
@@ -216,6 +221,14 @@
             </div>
             <span class="ic-tag">Cristal</span>
           </button>
+          <button class="instrument-card" id="cardSleighBells" data-instrument="sleigh-bells" style="display:none; border-color:#ffd65a;" title="Cascabeles y Celesta de Navidad">
+            <span class="ic-icon">🎄</span>
+            <div class="ic-info">
+              <span class="ic-name">Cascabeles Mágicos</span>
+              <span class="ic-desc">Celesta navideña y cascabeles de trineo</span>
+            </div>
+            <span class="ic-tag">Adviento</span>
+          </button>
         </div>
 
         <!-- SET DE PADS DE BATERÍA (Activo en modo percusión) -->
@@ -362,17 +375,20 @@
               </div>
             </div>
 
-            <!-- Grabadora -->
+            <!-- Grabadora en consola de estudio -->
             <div class="tool-card recorder-card">
               <div class="tool-header">
                 <span class="tool-title">🎙️ Grabadora de Melodías</span>
                 <span id="recStatus" class="rec-status">Listo para grabar</span>
               </div>
               <div class="tool-body">
-                <button id="btnRec" class="btn-pill btn-record">🔴 Grabar</button>
+                <button id="btnRec" class="btn-pill btn-record">🔴 Iniciar Grabar</button>
+                <button id="btnInstStopRec" class="btn-pill" disabled>⏹ Parar</button>
+                <button id="btnInstSaveRec" class="btn-pill" disabled>💾 Guardar</button>
+                <button id="btnInstListRec" class="btn-pill">📂 Listado de Grabaciones</button>
                 <div class="saved-recordings-dropdown">
                   <details class="rec-details">
-                    <summary class="rec-summary">📂 Mis Canciones Guardadas</summary>
+                    <summary class="rec-summary">📂 Acceso Rápido Grabaciones</summary>
                     <ul id="savedRecordingsList" class="saved-rec-list"></ul>
                   </details>
                 </div>
@@ -385,25 +401,68 @@
 
     <!-- 4. PANEL MODO CANCIONES (APRENDIZAJE CON TECLAS BRILLANTES) -->
     <section id="panelSongs" class="mode-panel panel-songs" style="display: none;">
-      <!-- Barra del Reproductor de la Canción Actual -->
-      <div id="songPlayerBar" class="song-player-bar" style="display: none;">
+      <!-- Cuadrícula de Canciones Disponibles -->
+      <div id="songsGalleryWrap" class="songs-gallery-wrap">
+        <div class="gallery-header">
+          <h2 class="gallery-title">🎶 Biblioteca de Canciones Famosas</h2>
+          <p class="gallery-subtitle">Selecciona cualquier canción. Las <strong>teclas se iluminarán</strong> indicándote qué nota y qué tecla pulsar en tu ordenador o tocar con el ratón.</p>
+          <div class="song-filters" id="songCategoryFilters">
+            <button class="filter-chip active" data-cat="all">🌟 Todas las Canciones</button>
+            <button class="filter-chip" id="chipVillancicos" data-cat="Villancicos" style="display:none; border-color:#ffd65a;">🎄 Villancicos</button>
+            <button class="filter-chip" data-cat="Principiantes">👶 Para Principiantes</button>
+            <button class="filter-chip" data-cat="Mis Grabaciones">🎙️ Mis Grabaciones</button>
+            <button class="filter-chip" data-cat="Rock">⚡ Rock</button>
+            <button class="filter-chip" data-cat="Pop">🕺 Pop & Disco</button>
+            <button class="filter-chip" data-cat="Videojuegos">🍄 Videojuegos & Cine</button>
+            <button class="filter-chip" data-cat="Clásica">🎼 Clásica</button>
+          </div>
+        </div>
+        <div id="songsList" class="songs-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. PANEL LISTADO DE GRABACIONES -->
+    <section id="panelRecordings" class="mode-panel panel-recordings" style="display: none;">
+      <div class="recordings-showcase">
+        <div class="panel-banner recordings-banner">
+          <div class="banner-info">
+            <span class="banner-badge">🎙️ MIS GRABACIONES GUARDADAS</span>
+            <p class="banner-desc">
+              Escucha tus melodías grabadas viendo <strong>qué nota suena en cada momento</strong> o pulsa <strong>🎓 Practicar</strong> para aprender y repetir paso a paso las notas que tocaste.
+            </p>
+          </div>
+          <div class="banner-controls">
+            <button id="btnNewRecFromPanel" class="btn-pill btn-record">🔴 Iniciar Nueva Grabación</button>
+            <button id="btnBackFromRecordings" class="btn-pill">🎹 Volver al Modo Normal</button>
+          </div>
+        </div>
+
+        <div id="recordingsListContainer" class="recordings-grid">
+          <!-- Tarjetas de grabaciones inyectadas por JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DEL REPRODUCTOR / MODO PRÁCTICA DE CANCIÓN O GRABACIÓN -->
+    <div id="songPlayerWrap" class="song-player-wrap" style="display: none;">
+      <div id="songPlayerBar" class="song-player-bar">
         <div class="sp-left">
           <div class="sp-info">
             <h3 id="currentSongTitle" class="sp-title">Canción</h3>
             <span id="currentSongArtist" class="sp-artist">Artista</span>
           </div>
           <div class="sp-submodes">
-            <button id="btnSongRhythm" class="btn-submode active" title="Las teclas se iluminan al compás del ritmo y tienes que tocarlas a tiempo">
-              ✨ Ritmo en Vivo
-            </button>
             <button id="btnSongStep" class="btn-submode" title="La tecla se ilumina brillante y espera a que la toques">
               🎓 Paso a Paso
+            </button>
+            <button id="btnSongRhythm" class="btn-submode active" title="Las teclas se iluminan al compás del ritmo y tienes que tocarlas a tiempo">
+              ✨ Ritmo en Vivo
             </button>
             <button id="btnSongWaterfall" class="btn-submode" title="Notas cayendo estilo cascada">
               🎮 Modo Cascada
             </button>
-            <button id="btnSongDemo" class="btn-submode" title="Escucha cómo suena">
-              🎧 Demostración
+            <button id="btnSongDemo" class="btn-submode" title="Escucha cómo suena viendo cada nota iluminarse">
+              🎧 Reproducir / Demo
             </button>
           </div>
         </div>
@@ -418,25 +477,80 @@
             <span id="songScoreVal" class="sp-score-num">0</span>
             <span id="songComboVal" class="sp-combo">0x</span>
           </div>
-          <button id="btnSongExit" class="btn-pill btn-del" title="Salir de esta canción">✕ Salir</button>
+          <button id="btnSongExit" class="btn-pill btn-del" title="Salir del modo práctica">✕ Salir</button>
         </div>
       </div>
+    </div>
 
-      <!-- Cuadrícula de Canciones Disponibles -->
-      <div class="songs-gallery-wrap">
-        <div class="gallery-header">
-          <h2 class="gallery-title">🎶 Biblioteca de Canciones Famosas</h2>
-          <p class="gallery-subtitle">Selecciona cualquier canción. Las <strong>teclas se iluminarán</strong> indicándote qué nota y qué tecla pulsar en tu ordenador o tocar con el ratón.</p>
-          <div class="song-filters" id="songCategoryFilters">
-            <button class="filter-chip active" data-cat="all">🌟 Todas las Canciones</button>
-            <button class="filter-chip" data-cat="Principiantes">👶 Para Principiantes</button>
-            <button class="filter-chip" data-cat="Rock">⚡ Rock</button>
-            <button class="filter-chip" data-cat="Pop">🕺 Pop & Disco</button>
-            <button class="filter-chip" data-cat="Videojuegos">🍄 Videojuegos & Cine</button>
-            <button class="filter-chip" data-cat="Clásica">🎼 Clásica</button>
+    <!-- BARRA DE ESTUDIO DE GRABACIÓN Y VISOR DE NOTAS EN TIEMPO REAL -->
+    <section id="recorderStudioWrap" class="recorder-studio-wrap" aria-label="Grabadora y visor de notas">
+      <div class="recorder-studio-card">
+        <!-- Fila Superior: Botones de Grabación (Iniciar, Parar, Guardar, Listado) -->
+        <div class="rec-studio-top">
+          <div class="rec-studio-brand">
+            <span id="recStudioDot" class="rec-dot"></span>
+            <span id="recStudioTitle" class="rec-studio-label">🎙️ Grabadora</span>
+            <span id="recTimerDisplay" class="rec-timer-badge">00:00</span>
+            <span id="recMainStatus" class="rec-main-status">Listo para grabar lo que toques</span>
+          </div>
+
+          <div class="rec-studio-actions">
+            <button id="btnStartRec" class="btn-rec-ctrl btn-start-rec" title="Iniciar grabación de las notas que toques">
+              <span class="brc-icon">🔴</span>
+              <span class="brc-text">Iniciar Grabar</span>
+            </button>
+            <button id="btnStopRec" class="btn-rec-ctrl btn-stop-rec" disabled title="Parar grabación o reproducción en curso">
+              <span class="brc-icon">⏹</span>
+              <span class="brc-text">Parar</span>
+            </button>
+            <button id="btnPlayRec" class="btn-rec-ctrl btn-play-rec" disabled title="Reproducir grabación viendo cada nota que suena">
+              <span class="brc-icon">▶</span>
+              <span class="brc-text">Reproducir</span>
+            </button>
+            <button id="btnSaveRec" class="btn-rec-ctrl btn-save-rec" disabled title="Guardar la grabación y ponerle un nombre">
+              <span class="brc-icon">💾</span>
+              <span class="brc-text">Guardar y Poner Nombre</span>
+            </button>
+            <button id="btnPracticeRec" class="btn-rec-ctrl btn-practice-rec" disabled title="Practicar las notas de esta grabación paso a paso">
+              <span class="brc-icon">🎓</span>
+              <span class="brc-text">Practicar Notas</span>
+            </button>
+            <button id="btnListRec" class="btn-rec-ctrl btn-list-rec" title="Ir al listado de grabaciones guardadas">
+              <span class="brc-icon">📂</span>
+              <span class="brc-text">Listado de Grabaciones</span>
+              <span id="recCountBadge" class="rec-count-badge">0</span>
+            </button>
           </div>
         </div>
-        <div id="songsList" class="songs-grid"></div>
+
+        <!-- Fila Inferior: Visor de Nota Actual en Tiempo Real + Secuencia de Notas Grabadas -->
+        <div class="rec-studio-bottom">
+          <!-- Visor grande de la nota que se está tocando / reproduciendo en este momento -->
+          <div id="liveNoteMonitor" class="live-note-monitor">
+            <span id="liveNoteModeTag" class="lnm-tag">NOTA EN ESTE MOMENTO</span>
+            <div class="lnm-body">
+              <div id="liveNoteBadge" class="lnm-note-pill">—</div>
+              <div class="lnm-details">
+                <span id="liveNoteNameText" class="lnm-name">Ninguna nota</span>
+                <span id="liveNoteSubText" class="lnm-sub">Toca una tecla o reproduce tu grabación</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tira de notas guardadas en la grabación (para ver y practicar) -->
+          <div class="rec-notes-sequence-box">
+            <div class="rns-header">
+              <span id="recSequenceHeader" class="rns-title">🎼 Notas de la grabación (0 notas):</span>
+              <div class="rns-header-right">
+                <span id="recPlaybackStepInfo" class="rns-step-info"></span>
+                <button id="btnClearRec" class="btn-clear-notes" style="display: none;" title="Borrar notas de la toma actual">🗑️ Limpiar toma</button>
+              </div>
+            </div>
+            <div id="recNotesStrip" class="rec-notes-strip">
+              <span class="rns-placeholder">Pulsa <strong>🔴 Iniciar Grabar</strong> y toca el piano. Aquí se guardarán todas las notas para que puedas verlas, reproducirlas y practicarlas.</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -487,7 +601,33 @@
     </div>
   </div>
 
+  <!-- MODAL PARA GUARDAR GRABACIÓN Y PONERLE NOMBRE -->
+  <div id="saveRecModal" class="modal-overlay">
+    <div class="modal-card save-rec-modal-card">
+      <div class="modal-trophy">💾</div>
+      <h2 id="saveRecModalTitle" class="modal-title">Guardar Grabación</h2>
+      <p id="saveRecModalMeta" class="save-rec-meta">Has tocado 8 notas · 4.2s</p>
+
+      <div class="save-rec-notes-box">
+        <span class="srn-label">Notas guardadas para practicar:</span>
+        <div id="saveRecModalNotes" class="srn-chips"></div>
+      </div>
+
+      <div class="save-rec-field">
+        <label for="recNameInput" class="save-rec-label">Escribe un nombre para tu grabación:</label>
+        <input type="text" id="recNameInput" class="save-rec-input" placeholder="Ej: Mi melodía favorita" maxlength="50" autocomplete="off">
+      </div>
+
+      <div class="modal-buttons">
+        <button id="btnConfirmSaveRec" class="btn-pill btn-accent">💾 Guardar Grabación</button>
+        <button id="btnSaveAndPracticeRec" class="btn-pill btn-primary">🎓 Guardar y Practicar</button>
+        <button id="btnCancelSaveRec" class="btn-pill">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- SCRIPTS -->
+  <script src="../advent.js"></script>
   <script src="js/audio-engine.js"></script>
   <script src="js/songs-data.js"></script>
   <script src="js/game.js"></script>

@@ -290,6 +290,9 @@ class PianoAudioEngine {
       case 'musicbox': // Campana / Marimba brillante
         stopFn = this.synthesizeMusicBox(freq, velocity, now, voiceGain, oscillators);
         break;
+      case 'sleigh-bells': // Cascabeles Mágicos y Celesta de Navidad
+        stopFn = this.synthesizeSleighBells(freq, velocity, now, voiceGain, oscillators);
+        break;
       case 'grand-piano':
       default: // Piano de cola acústico con resonancia de armónicos
         stopFn = this.synthesizeGrandPiano(freq, velocity, now, voiceGain, oscillators);
@@ -1199,6 +1202,44 @@ class PianoAudioEngine {
 
     osc.start(now);
     osc.stop(now + 0.04);
+  }
+
+  /**
+   * Cascabeles Mágicos y Celesta (Recompensa Día 16 del Calendario de Adviento)
+   */
+  synthesizeSleighBells(freq, velocity, now, outputGain, oscillators) {
+    const ctx = this.ctx;
+    const baseFn = this.synthesizeMusicBox(freq, velocity, now, outputGain, oscillators);
+
+    // Brillo de octava alta estilo celesta + pulso de cascabel
+    const shimmer = ctx.createOscillator();
+    const shGain = ctx.createGain();
+    shimmer.type = 'sine';
+    shimmer.frequency.setValueAtTime(freq * 3, now);
+    shGain.gain.setValueAtTime(0.14 * velocity, now);
+    shGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+    shimmer.connect(shGain);
+    shGain.connect(outputGain);
+    shimmer.start(now);
+    shimmer.stop(now + 0.48);
+    oscillators.push(shimmer);
+
+    // Tintineo metálico suave de cascabeles
+    [0, 0.055].forEach(delay => {
+      const bell = ctx.createOscillator();
+      const bg = ctx.createGain();
+      bell.type = 'triangle';
+      bell.frequency.setValueAtTime(3400 + (freq % 500), now + delay);
+      bg.gain.setValueAtTime(0.045 * velocity, now + delay);
+      bg.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.07);
+      bell.connect(bg);
+      bg.connect(outputGain);
+      bell.start(now + delay);
+      bell.stop(now + delay + 0.08);
+      oscillators.push(bell);
+    });
+
+    return baseFn;
   }
 }
 

@@ -72,6 +72,15 @@ Cancionero guiado con más de 19 canciones clasificadas por categoría (*Princip
   * 🎮 **Modo Cascada (Synthesia):** Visualizador de notas cayendo sobre el teclado en tiempo real sobre lienzo Canvas.
   * 🎧 **Demostración:** El piano interpreta la canción automáticamente para que la escuches antes de tocarla.
 
+### 5. 🎙️ Estudio de Grabación y Mis Grabaciones
+* **Barra de Grabación siempre accesible sobre el piano:**
+  * **🔴 Iniciar Grabar:** Comienza a registrar en tiempo real cada nota que toques, su duración y el instrumento utilizado.
+  * **⏹ Parar:** Detiene la grabación activa o la reproducción en curso.
+  * **▶ Reproducir:** Reproduce tu grabación mostrando en todo momento **qué nota está sonando en ese instante** tanto en el **Visor de Nota en Tiempo Real**, como en la **tira de notas de la grabación** y directamente **sobre la tecla iluminada del piano**.
+  * **💾 Guardar y Poner Nombre:** Abre el cuadro de guardado donde puedes asignarle un nombre personalizado a tu grabación y ver todas las notas registradas.
+  * **🎓 Practicar Notas:** Carga las notas guardadas en tu grabación dentro del modo interactivo de práctica (**Paso a Paso**, **Ritmo en Vivo**, **Modo Cascada** o **Demostración**) para que puedas practicar tu propia canción nota por nota.
+  * **📂 Listado de Grabaciones:** Te lleva al panel de **Mis Grabaciones**, donde puedes consultar todas tus melodías guardadas, ver la secuencia completa de notas que tocaste en cada una, reproducirlas, practicarlas, cambiarles el nombre o eliminarlas.
+
 ---
 
 ## 🎮 Controles

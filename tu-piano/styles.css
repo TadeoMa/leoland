@@ -1655,6 +1655,771 @@ html, body {
 }
 
 /* ============================================================
+   ESTUDIO DE GRABACIÓN, VISOR DE NOTAS EN VIVO Y MIS GRABACIONES
+   ============================================================ */
+
+.tab-rec-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 42, 133, 0.25);
+  border: 1px solid rgba(255, 42, 133, 0.5);
+  color: #ff80ab;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.mode-tab-btn.active .tab-rec-badge {
+  background: var(--accent-gold);
+  border-color: #ffe082;
+  color: #120b1c;
+}
+
+.song-player-wrap {
+  max-width: 1240px;
+  width: 100%;
+  margin: 8px auto 0;
+  padding: 0 24px;
+}
+
+.recorder-studio-wrap {
+  max-width: 1240px;
+  width: 100%;
+  margin: 8px auto 10px;
+  padding: 0 24px;
+}
+
+.recorder-studio-card {
+  background: linear-gradient(180deg, rgba(33, 25, 49, 0.92) 0%, rgba(20, 14, 31, 0.96) 100%);
+  border: 1.5px solid rgba(124, 77, 255, 0.35);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.recorder-studio-card.is-recording {
+  border-color: #ff1744;
+  box-shadow: 0 0 24px rgba(255, 23, 68, 0.3), inset 0 0 12px rgba(255, 23, 68, 0.08);
+}
+
+.recorder-studio-card.is-playing {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.28), inset 0 0 12px rgba(0, 229, 255, 0.08);
+}
+
+.rec-studio-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rec-studio-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rec-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #605475;
+  display: inline-block;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.rec-dot.recording {
+  background: #ff1744;
+  box-shadow: 0 0 12px #ff1744;
+  animation: recDotBlink 0.75s infinite alternate;
+}
+
+.rec-dot.playing {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 12px var(--accent-cyan);
+}
+
+@keyframes recDotBlink {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0.35; transform: scale(0.82); }
+}
+
+.rec-studio-label {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.rec-timer-badge {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #0a0612;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--accent-gold);
+}
+
+.rec-main-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.rec-studio-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-rec-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-rec-ctrl:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+}
+
+.btn-rec-ctrl:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-start-rec {
+  background: linear-gradient(135deg, #ff1744 0%, #c51162 100%);
+  border-color: rgba(255, 128, 171, 0.45);
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(255, 23, 68, 0.3);
+}
+
+.btn-start-rec.active-rec {
+  animation: recPulse 0.9s infinite alternate;
+}
+
+.btn-stop-rec:not(:disabled) {
+  background: linear-gradient(135deg, #ff9100 0%, #ff3d00 100%);
+  border-color: #ffd180;
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(255, 61, 0, 0.35);
+}
+
+.btn-play-rec:not(:disabled) {
+  background: linear-gradient(135deg, #00e5ff 0%, #00b0ff 100%);
+  border-color: #80d8ff;
+  color: #041521;
+  font-weight: 800;
+}
+
+.btn-save-rec:not(:disabled) {
+  background: linear-gradient(135deg, #00e676 0%, #00c853 100%);
+  border-color: #b9f6ca;
+  color: #041e0e;
+  font-weight: 800;
+}
+
+.btn-practice-rec:not(:disabled) {
+  background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
+  border-color: #ffe082;
+  color: #160d00;
+  font-weight: 800;
+}
+
+.btn-list-rec {
+  background: rgba(124, 77, 255, 0.22);
+  border-color: rgba(124, 77, 255, 0.5);
+  color: #ede7f6;
+}
+
+.btn-list-rec:hover {
+  background: rgba(124, 77, 255, 0.38);
+  border-color: var(--accent-gold);
+}
+
+.rec-count-badge {
+  background: var(--accent-gold);
+  color: #120b1c;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+/* Fila Inferior: Visor de Nota en Tiempo Real + Secuencia */
+.rec-studio-bottom {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 12px;
+  align-items: stretch;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 820px) {
+  .rec-studio-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+.live-note-monitor {
+  background: #0a0612;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.live-note-monitor.active-note {
+  border-color: var(--live-note-color, var(--accent-cyan));
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.05);
+}
+
+.lnm-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.lnm-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lnm-note-pill {
+  min-width: 58px;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #fff;
+  transition: all 0.1s ease;
+}
+
+.live-note-monitor.active-note .lnm-note-pill {
+  background: var(--live-note-color, var(--accent-cyan));
+  border-color: #fff;
+  color: #0b0614;
+  transform: scale(1.06);
+  box-shadow: 0 0 14px var(--live-note-color, var(--accent-cyan));
+}
+
+.lnm-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lnm-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lnm-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tira de Notas de la Grabación */
+.rec-notes-sequence-box {
+  background: rgba(10, 6, 18, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rns-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rns-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rns-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rns-step-info {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+
+.btn-clear-notes {
+  background: rgba(255, 82, 82, 0.15);
+  border: 1px solid rgba(255, 82, 82, 0.35);
+  color: #ff8a80;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-clear-notes:hover {
+  background: rgba(255, 82, 82, 0.3);
+}
+
+.rec-notes-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 2px;
+  min-height: 36px;
+  scrollbar-width: thin;
+  scrollbar-color: #7c4dff #0a0612;
+}
+
+.rns-placeholder {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.rec-note-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid var(--chip-color, rgba(255, 255, 255, 0.22));
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rec-note-chip:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.rec-note-chip .chip-idx {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.rec-note-chip .chip-solfege {
+  color: #fff;
+  font-weight: 900;
+}
+
+.rec-note-chip .chip-pitch {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-gold);
+}
+
+.rec-note-chip.is-playing-now {
+  background: var(--chip-color, var(--accent-cyan));
+  border-color: #ffffff;
+  color: #090510;
+  transform: scale(1.14) translateY(-2px);
+  box-shadow: 0 0 16px var(--chip-color, var(--accent-cyan));
+  z-index: 2;
+}
+
+.rec-note-chip.is-playing-now .chip-idx,
+.rec-note-chip.is-playing-now .chip-solfege,
+.rec-note-chip.is-playing-now .chip-pitch {
+  color: #090510;
+}
+
+.rec-note-chip.is-played {
+  opacity: 0.65;
+  background: rgba(0, 230, 118, 0.15);
+  border-color: rgba(0, 230, 118, 0.45);
+}
+
+.rec-note-chip.is-practice-target {
+  background: linear-gradient(135deg, #ffd600 0%, #ff9100 100%);
+  border-color: #fff;
+  color: #120b1c;
+  transform: scale(1.12);
+  box-shadow: 0 0 16px rgba(255, 214, 0, 0.85);
+}
+
+.rec-note-chip.is-practice-target .chip-idx,
+.rec-note-chip.is-practice-target .chip-solfege,
+.rec-note-chip.is-practice-target .chip-pitch {
+  color: #120b1c;
+}
+
+/* Destello y etiqueta sobre la tecla del piano durante reproducción de grabación */
+.piano-key.playback-active {
+  z-index: 12 !important;
+  box-shadow: 0 0 28px var(--accent-cyan), 0 0 48px rgba(0, 229, 255, 0.6), inset 0 0 16px rgba(0, 229, 255, 0.75) !important;
+  border-color: #00e5ff !important;
+}
+
+.white-key.playback-active {
+  background: linear-gradient(to bottom, #e0f7fa 0%, #80deea 75%, #00e5ff 100%) !important;
+}
+
+.black-key.playback-active {
+  background: linear-gradient(to bottom, #00e5ff 0%, #0091ea 100%) !important;
+}
+
+.playback-key-tag {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #090510;
+  border: 2px solid var(--accent-cyan);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 900;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 229, 255, 0.7);
+  z-index: 25;
+}
+
+/* ============================================================
+   PANEL LISTADO DE GRABACIONES (#panelRecordings)
+   ============================================================ */
+
+.recordings-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recordings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 14px;
+  max-height: 44vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.recording-card {
+  background: linear-gradient(180deg, rgba(43, 32, 64, 0.9) 0%, rgba(27, 19, 42, 0.95) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.recording-card:hover {
+  border-color: var(--accent-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.recording-card.playing-card {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.3);
+}
+
+.rc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rc-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rc-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rc-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rc-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(124, 77, 255, 0.25);
+  border: 1px solid rgba(124, 77, 255, 0.5);
+  color: #d1c4e9;
+  white-space: nowrap;
+}
+
+.rc-notes-section {
+  background: rgba(9, 5, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rc-notes-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-gold);
+}
+
+.rc-notes-list {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  max-height: 76px;
+  overflow-y: auto;
+}
+
+.rc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.rc-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rc-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+}
+
+.rc-btn-play {
+  background: linear-gradient(135deg, #00e5ff 0%, #00b0ff 100%);
+  color: #031521;
+  border-color: #80d8ff;
+  font-weight: 800;
+}
+
+.rc-btn-practice {
+  background: linear-gradient(135deg, #ffb300 0%, #ff8f00 100%);
+  color: #160c00;
+  border-color: #ffe082;
+  font-weight: 800;
+}
+
+.rc-btn-rename:hover {
+  border-color: var(--accent-cyan);
+}
+
+.rc-btn-delete {
+  background: rgba(255, 82, 82, 0.16);
+  border-color: rgba(255, 82, 82, 0.35);
+  color: #ff8a80;
+  margin-left: auto;
+}
+
+.rc-btn-delete:hover {
+  background: rgba(255, 82, 82, 0.32);
+}
+
+.empty-recordings-box {
+  grid-column: 1 / -1;
+  background: rgba(33, 25, 49, 0.6);
+  border: 1.5px dashed rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.erb-icon {
+  font-size: 2.6rem;
+}
+
+.erb-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.erb-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+
+/* Modal Guardar Grabación y Poner Nombre */
+.save-rec-modal-card {
+  max-width: 480px;
+}
+
+.save-rec-meta {
+  font-size: 0.88rem;
+  color: var(--accent-cyan);
+  margin: 4px 0 12px;
+  font-weight: 700;
+}
+
+.save-rec-notes-box {
+  background: rgba(9, 5, 16, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.srn-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.srn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 90px;
+  overflow-y: auto;
+}
+
+.save-rec-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.save-rec-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.save-rec-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid rgba(124, 77, 255, 0.5);
+  background: #0d0814;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.save-rec-input:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 12px rgba(255, 179, 0, 0.35);
+}
+
+/* ============================================================
    RESPONSIVE DESIGN (MÓVIL Y TABLET)
    ============================================================ */
 
@@ -1709,4 +2474,18 @@ html, body {
   .sp-submodes {
     flex-wrap: wrap;
   }
+}
+
+/* Guirnalda luminosa del Calendario de Adviento (Día 16) */
+.wood-top-rim.xmas-lights {
+  box-shadow: inset 0 0 14px rgba(255, 214, 90, 0.45), 0 0 12px rgba(46, 230, 122, 0.35);
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ff3b5c 0 10px,
+    transparent 10px 26px,
+    #2ee67a 26px 36px,
+    transparent 36px 52px,
+    #ffd65a 52px 62px,
+    transparent 62px 78px
+  );
 }
